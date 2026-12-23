@@ -1,0 +1,137 @@
+# Hillside Vineyard Harvest — Automated Planning Project
+
+This repository contains the PDDL modeling, problem instances, generated plans, and validation workflow for the **Hillside Vineyard Harvest** project (*Automated Planning* course, University of Trento).
+
+---
+
+## Table of Contents
+1. [Project Overview](#project-overview)
+2. [Domain Modeling (`hillside_vineyard_harvest`)](#domain-modeling-hillside_vineyard_harvest)
+3. [Problem 1 (`vineyard-p1-instance`)](#problem-1-vineyard-p1-instance)
+4. [Environment Setup & Execution](#environment-setup--execution)
+5. [Results (Problem 1)](#results-problem-1)
+6. [Plan Validation with VAL](#plan-validation-with-val)
+7. [Next Steps (Problem 2)](#next-steps-problem-2)
+
+---
+
+## Project Overview
+
+The **Hillside Vineyard Harvest** domain models a collaborative robotic harvest in a hillside vineyard composed of flat and steep tracks connecting:
+- **Locations**: `cellar-yard`, `wash-station`, `valley-plot`, `north-terrace`, `south-terrace`, `fermentation-hall`, and `junction`.
+- **Agents**:
+  - **Picker** (`picker`): harvests grape varieties from vineyard rows into clean, empty crates and can traverse both flat and steep tracks.
+  - **Hauler** (`hauler` / `tracked-hauler`): transports crates between locations, pours harvested grapes into fermentation tanks, and washes dirty empty crates at the wash station. Only `tracked-hauler` agents are allowed to traverse steep tracks.
+
+---
+
+## Domain Modeling (`hillside_vineyard_harvest`)
+
+The domain (`domain.pddl`) adheres to classical planning with the following requirements:
+```pddl
+(:requirements :strips :typing :negative-preconditions :equality)
+```
+
+### Types Hierarchy
+- `location`: vineyard plots, cellar yard, wash station, fermentation hall, junction.
+- `vineyard-row`: single harvestable row belonging to a location and containing one grape variety.
+- `crate`: transport container that can be empty/full and clean/dirty.
+- `variety`: grape varieties (e.g., `nebbiolo`, `barbera`, `dolcetto`, `moscato`).
+- `tank`: fermentation tanks located in the fermentation hall.
+- `picker`: harvesting robot.
+- `hauler`: generic transport robot.
+  - `tracked-hauler - hauler`: subtype authorized to traverse steep tracks.
+
+### Predicates
+- **Static topology**: `flat-track-connected`, `steep-track-connected`, `is-wash-station`.
+- **Positions**: `picker-at`, `hauler-at`, `tank-at`, `crate-at`, `vineyard-row-at`.
+- **Row state**: `vineyard-row-harvested`, `vineyard-row-variety`.
+- **Crate state**: `crate-contains-variety`, `is-crate-empty`, `is-crate-clean`.
+- **Tank state**: `tank-contains-variety`.
+- **Hauler state**: `hauler-has-crate`, `is-hauler-empty`.
+
+### Actions
+- **Picker**:
+  - `move-picker-flat` / `move-picker-steep`: move across flat or steep tracks.
+  - `harvest-vineyard-row`: harvest an unharvested row into a clean, empty crate at the same location.
+- **Hauler**:
+  - `move-hauler-flat`: move any `hauler` along flat tracks.
+  - `move-hauler-steep`: move **only** a `tracked-hauler` along steep tracks.
+  - `load-crate-onto-hauler` / `unload-crate-from-hauler`: load/unload a single crate at the current location.
+  - `unload-crate-into-tank`: pour grape variety from a carried crate into a tank; leaves the crate empty and dirty (`not is-crate-clean`).
+  - `wash-crate`: clean an empty, dirty crate carried by a hauler at the `wash-station`.
+
+---
+
+## Problem 1 (`vineyard-p1-instance`)
+
+- **Objects**: 7 locations, 6 vineyard rows (2 per plot), 2 crates (`c1`, `c2`), 4 grape varieties, 4 tanks (`t1`–`t4`), 1 picker (`p1`), and 1 tracked hauler (`h1`).
+- **Initial State**:
+  - All crates start clean and empty at `cellar-yard`.
+  - `h1` starts empty at `cellar-yard`; `p1` starts at `valley-plot`.
+  - All vineyard rows are unharvested (Closed World Assumption).
+- **Goal**:
+  - `t1` contains `nebbiolo`; `t2` contains `barbera` and `dolcetto`.
+  - `h1` and both crates (`c1`, `c2`) end at `cellar-yard`, with all crates clean.
+
+---
+
+## Environment Setup & Execution
+
+### Prerequisites (WSL / Ubuntu)
+- Python 3 + `planutils`
+- `apptainer` (for running Fast Downward container)
+- `unzip` (for installing VAL)
+
+### Running Fast Downward (`seq-sat-lama-2011`)
+From the `problem1/` directory:
+
+```bash
+# Using planutils directly
+planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem1.pddl
+
+# Or directly via Apptainer (if multiple planutils environments exist)
+apptainer run /path/to/downward.sif --alias seq-sat-lama-2011 domain.pddl problem1.pddl
+```
+
+*(Note: Use `--alias lama-first` if you want the planner to stop after finding the first valid solution.)*
+
+---
+
+## Results (Problem 1)
+
+Fast Downward (`seq-sat-lama-2011`) successfully parsed and solved `problem1.pddl` in under **0.07s**, demonstrating anytime plan-quality improvement:
+
+| Plan File | Search Phase | Plan Cost / Length | Crates Used |
+| :--- | :--- | :---: | :---: |
+| `sas_plan.1` | `lazy_greedy` | 59 steps | `c1`, `c2` |
+| `sas_plan.2` | `lazy_wastar` | 46 steps | `c1` |
+| `sas_plan.3` | `lazy_wastar` | **40 steps** | `c1` |
+
+The best plan (`sas_plan.3`) efficiently reuses a single crate (`c1`), washing it at the `wash-station` after each pour:
+1. Harvest `dolcetto` at `valley-plot` → pour into `t2` → wash `c1`.
+2. Harvest `nebbiolo` at `north-terrace` → pour into `t1` → wash `c1`.
+3. Harvest `barbera` at `south-terrace` → pour into `t2` → wash `c1`.
+4. Return `h1` and clean `c1` to `cellar-yard` (with `c2` remaining clean at `cellar-yard`).
+
+---
+
+## Plan Validation with VAL
+
+To formally validate the generated plan using **VAL**:
+
+```bash
+# Install unzip if missing, then install val
+sudo apt install -y unzip
+planutils install val
+
+# Run validation on the best plan
+/path/to/Validate -v domain.pddl problem1.pddl sas_plan.3
+```
+
+---
+
+## Next Steps (Problem 2)
+- Introduce `wheeled-hauler` subtype (restricted to flat tracks only).
+- Define `problem2.pddl` and evaluate multi-hauler coordination.
+- Update this README with Problem 2 results and comparative analysis.
