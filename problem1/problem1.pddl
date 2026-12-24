@@ -12,8 +12,8 @@
   )
 
   (:init
-    ;; Topologia bidirezionale basata sulla Figura 1
-    ;; Piste piane (flat tracks)
+    ;; Bidirectional Topology
+    ;; Flat tracks (accessible by all robots)
     (flat-track-connected cellar-yard wash-station)
     (flat-track-connected wash-station cellar-yard)
     (flat-track-connected wash-station junction)
@@ -23,7 +23,7 @@
     (flat-track-connected junction fermentation-hall)
     (flat-track-connected fermentation-hall junction)
 
-    ;; Piste ripide (steep tracks: accessibili solo a picker e tracked-hauler)
+    ;; Steep tracks (accessible only by pickers)
     (steep-track-connected cellar-yard north-terrace)
     (steep-track-connected north-terrace cellar-yard)
     (steep-track-connected north-terrace junction)
@@ -36,8 +36,7 @@
     ;; Wash station
     (is-wash-station wash-station)
 
-    ;; Filari (almeno 2 per plot, nessuno al cellar-yard)
-    ;; Inizialmente tutti non raccolti -> omettiamo (vineyard-row-harvested ...) per l'assunzione del mondo chiuso
+    ;; Vineyard rows: location and variety
     (vineyard-row-at r-n1 north-terrace)
     (vineyard-row-variety r-n1 nebbiolo)
 
@@ -56,13 +55,13 @@
     (vineyard-row-at r-v2 valley-plot)
     (vineyard-row-variety r-v2 moscato)
 
-    ;; Tank nella Fermentation Hall
+    ;; Tank locations
     (tank-at t1 fermentation-hall)
     (tank-at t2 fermentation-hall)
     (tank-at t3 fermentation-hall)
     (tank-at t4 fermentation-hall)
 
-    ;; Casse: tutte al cellar-yard, pulite e vuote
+    ;; Crates: location, empty and clean
     (crate-at c1 cellar-yard)
     (is-crate-empty c1)
     (is-crate-clean c1)
@@ -71,19 +70,19 @@
     (is-crate-empty c2)
     (is-crate-clean c2)
 
-    ;; Robot: hauler cingolato al cellar-yard, picker al valley-plot
+    ;; Hauler and picker initial locations
     (hauler-at h1 cellar-yard)
     (is-hauler-empty h1)
     (picker-at p1 valley-plot)
   )
 
   (:goal (and
-    ;; Ricette dei tank (nessun riferimento a filari o casse specifici)
+    ;; Tanks contain the correct varieties
     (tank-contains-variety t1 nebbiolo)
     (tank-contains-variety t2 barbera)
     (tank-contains-variety t2 dolcetto)
 
-    ;; Condizioni finali: hauler e tutte le casse al cellar-yard, casse pulite
+    ;; Final locations of robots and crates
     (hauler-at h1 cellar-yard)
     (crate-at c1 cellar-yard)
     (crate-at c2 cellar-yard)

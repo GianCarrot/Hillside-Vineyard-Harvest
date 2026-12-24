@@ -5,13 +5,22 @@ This repository contains the PDDL modeling, problem instances, generated plans, 
 ---
 
 ## Table of Contents
-1. [Project Overview](#project-overview)
-2. [Domain Modeling (`hillside_vineyard_harvest`)](#domain-modeling-hillside_vineyard_harvest)
-3. [Problem 1 (`vineyard-p1-instance`)](#problem-1-vineyard-p1-instance)
-4. [Environment Setup & Execution](#environment-setup--execution)
-5. [Results (Problem 1)](#results-problem-1)
-6. [Plan Validation with VAL](#plan-validation-with-val)
-7. [Next Steps (Problem 2)](#next-steps-problem-2)
+- [Hillside Vineyard Harvest — Automated Planning Project](#hillside-vineyard-harvest--automated-planning-project)
+  - [Table of Contents](#table-of-contents)
+  - [Project Overview](#project-overview)
+  - [Domain Modeling (`hillside_vineyard_harvest`)](#domain-modeling-hillside_vineyard_harvest)
+    - [Types Hierarchy](#types-hierarchy)
+    - [Predicates](#predicates)
+    - [Actions](#actions)
+  - [Problem 1 (`vineyard-p1-instance`)](#problem-1-vineyard-p1-instance)
+  - [Problem 2 (`vineyard-p2-instance`)](#problem-2-vineyard-p2-instance)
+  - [Environment Setup \& Execution](#environment-setup--execution)
+    - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
+    - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
+  - [Results (Problem 1)](#results-problem-1)
+  - [Results (Problem 2)](#results-problem-2)
+  - [Plan Validation with VAL](#plan-validation-with-val)
+  - [Next Steps (Problem 2)](#next-steps-problem-2)
 
 ---
 
@@ -76,6 +85,22 @@ The domain (`domain.pddl`) adheres to classical planning with the following requ
 
 ---
 
+## Problem 2 (`vineyard-p2-instance`)
+
+- **Objects**: 7 locations, 4 vineyard rows (`r-n1`, `r-s1`, `r-v1`, `r-v2`), 2 crates (`c1`, `c2`), 4 grape varieties (`nebbiolo`, `barbera`, `dolcetto`, `moscato`), 4 tanks (`t1`–`t4`), 2 pickers (`p1`, `p2`), 1 tracked hauler (`h-tracked` with trailer `tr1`, capacity `n2`), and 1 wheeled hauler (`h-wheeled` with trailer `tr2`, capacity `n3`).
+- **Initial State**:
+  - All crates start clean and empty at `cellar-yard`.
+  - `h-tracked` and `h-wheeled` start at `cellar-yard` with empty trailers (`trailer-load n0`).
+  - `p1` starts at `valley-plot`; `p2` starts at `north-terrace`.
+- **Modeling & Optimization Notes**:
+  - Trailer capacity is enforced symbolically via the `next` predicate (`n0` → `n1` → `n2` → `n3`) without numeric fluents.
+  - Compared to an initial instance with 4 crates and 6 rows, keeping 2 crates (`c1`, `c2`) and 1 row per required variety (`r-n1`, `r-s1`, `r-v1`, `r-v2`) reduces state-space symmetry and avoids excessive memory consumption during `lazy_wastar` optimization.
+- **Goal**:
+  - `t1` contains `nebbiolo`; `t2` contains `barbera` and `dolcetto`; `t3` contains `moscato`.
+  - Both haulers (`h-tracked`, `h-wheeled`) and both crates (`c1`, `c2`) end at `cellar-yard`, with all crates clean.
+
+---
+
 ## Environment Setup & Execution
 
 ### Prerequisites (WSL / Ubuntu)
@@ -113,6 +138,19 @@ The best plan (`sas_plan.3`) efficiently reuses a single crate (`c1`), washing i
 2. Harvest `nebbiolo` at `north-terrace` → pour into `t1` → wash `c1`.
 3. Harvest `barbera` at `south-terrace` → pour into `t2` → wash `c1`.
 4. Return `h1` and clean `c1` to `cellar-yard` (with `c2` remaining clean at `cellar-yard`).
+
+---
+
+## Results (Problem 2)
+
+Fast Downward (`seq-sat-lama-2011`) produced four progressively improved plans for `problem2.pddl`, reducing total plan cost from **62** down to **39** steps. All four plans were formally verified as valid by **VAL**:
+
+| Plan File | Plan Cost / Length | VAL Status | Final Value |
+| :--- | :---: | :---: | :---: |
+| `sas_plan.1` | 62 steps | Plan valid | `62` |
+| `sas_plan.2` | 49 steps | Plan valid | `49` |
+| `sas_plan.3` | 43 steps | Plan valid | `43` |
+| `sas_plan.4` | **39 steps** | Plan valid | **`39`** |
 
 ---
 
