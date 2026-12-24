@@ -19,8 +19,7 @@ This repository contains the PDDL modeling, problem instances, generated plans, 
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
   - [Results (Problem 1)](#results-problem-1)
   - [Results (Problem 2)](#results-problem-2)
-  - [Plan Validation with VAL](#plan-validation-with-val)
-  - [Next Steps (Problem 2)](#next-steps-problem-2)
+  - [Next Steps (Problems 3–5)](#next-steps-problems-35)
 
 ---
 
@@ -113,10 +112,10 @@ From the `problem1/` directory:
 
 ```bash
 # Using planutils directly
-planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem1.pddl
+planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 
 # Or directly via Apptainer (if multiple planutils environments exist)
-apptainer run /path/to/downward.sif --alias seq-sat-lama-2011 domain.pddl problem1.pddl
+apptainer run /path/to/downward.sif --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 ```
 
 *(Note: Use `--alias lama-first` if you want the planner to stop after finding the first valid solution.)*
@@ -154,22 +153,8 @@ Fast Downward (`seq-sat-lama-2011`) produced four progressively improved plans f
 
 ---
 
-## Plan Validation with VAL
+## Next Steps (Problems 3–5)
 
-To formally validate the generated plan using **VAL**:
-
-```bash
-# Install unzip if missing, then install val
-sudo apt install -y unzip
-planutils install val
-
-# Run validation on the best plan
-/path/to/Validate -v domain.pddl problem1.pddl sas_plan.3
-```
-
----
-
-## Next Steps (Problem 2)
-- Introduce `wheeled-hauler` subtype (restricted to flat tracks only).
-- Define `problem2.pddl` and evaluate multi-hauler coordination.
-- Update this README with Problem 2 results and comparative analysis.
+- **Problem 3 (HTN)**: Encode hierarchical tasks and methods in HDDL reusing Problem 2's actions.
+- **Problem 4 (Temporal)**: Extend the domain with durative actions and parallel execution.
+- **Problem 5 (PlanSys2)**: Integrate and execute the temporal planning model in ROS 2 / PlanSys2.
