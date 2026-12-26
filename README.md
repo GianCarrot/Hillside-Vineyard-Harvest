@@ -149,14 +149,16 @@ Despite the higher structural complexity of the extended scenario, which introdu
 - `unzip` (for installing VAL)
 
 ### Running Fast Downward (`seq-sat-lama-2011`)
-From the `problem1/` directory:
+From the `problem[1-2]/` directory:
 
 ```bash
+`PATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/`
+
 # Using planutils directly
 planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 
 # Or directly via Apptainer (if multiple planutils environments exist)
-apptainer run /path/to/downward.sif --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
+apptainer run [`PATH`]/downward.sif --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 ```
 
 *(Note: Use `--alias lama-first` if you want the planner to stop after finding the first valid solution.)*
