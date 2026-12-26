@@ -1,6 +1,22 @@
-# Hillside Vineyard Harvest — Automated Planning Project
+# Hillside Vineyard Harvest
 
-This repository contains the PDDL modeling, problem instances, generated plans, and validation workflow for the **Hillside Vineyard Harvest** project (*Automated Planning* course, University of Trento).
+> Automated Planning - A.A. 2026-2027, Artificial Intelligence System, University of Trento - Department of Information Engineering and Computer Science (DISI)
+
+<br>
+
+<p align="center">
+  <img src="unitn.jpg" alt="University of Trento Logo" width="250"/>
+</p>
+
+---
+
+## 👥 Authors 
+
+Gianluca Rota — gianluca.rota@studenti.unitn.it
+
+---
+
+This pipeline represents the PDDL modeling, problem instances, generated plans, and validation workflow for the **Hillside Vineyard Harvest** automated planning.
 
 ---
 
