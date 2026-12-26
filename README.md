@@ -16,7 +16,7 @@ Gianluca Rota — gianluca.rota@studenti.unitn.it
 
 ---
 
-TThis workflow covers the PDDL modeling, problem instances, generated plans, and validation pipeline for the **Hillside Vineyard Harvest** scenario.
+This workflow covers the PDDL modeling, problem instances, generated plans, and validation pipeline for the **Hillside Vineyard Harvest** scenario.
 
 ---
 
