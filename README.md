@@ -5,7 +5,7 @@
 <br>
 
 <p align="center">
-  <img src="unitn.jpg" alt="University of Trento Logo" width="250"/>
+  <img src="UniTrento_logo_ITA_colore.jpg" alt="University of Trento Logo" width="250"/>
 </p>
 
 ---
