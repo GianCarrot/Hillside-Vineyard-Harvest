@@ -33,8 +33,6 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
   - [Environment Setup \& Execution](#environment-setup--execution)
     - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
-  - [Results (Problem 1)](#results-problem-1)
-  - [Results (Problem 2)](#results-problem-2)
   - [Next Steps (Problems 3–5)](#next-steps-problems-35)
 
 ---
@@ -127,6 +125,8 @@ The first solution (`sas_plan.1`, produced by `lazy_greedy`) focuses on reaching
 - **Goal**:
   - `t1` contains `nebbiolo`; `t2` contains `barbera` and `dolcetto`; `t3` contains `moscato`.
   - Both haulers (`h-tracked`, `h-wheeled`) and both crates (`c1`, `c2`) end at `cellar-yard`, with all crates clean.
+
+---
 
 ### Results Analysis
 
