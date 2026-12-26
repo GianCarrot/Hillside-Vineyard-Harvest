@@ -21,7 +21,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
 ---
 
 ## Table of Contents
-- [Hillside Vineyard Harvest — Automated Planning Project](#hillside-vineyard-harvest--automated-planning-project)
+- [Hillside Vineyard Harvest](#hillside-vineyard-harvest)
   - [Table of Contents](#table-of-contents)
   - [Project Overview](#project-overview)
   - [Domain Modeling (`hillside_vineyard_harvest`)](#domain-modeling-hillside_vineyard_harvest)
