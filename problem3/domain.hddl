@@ -1,0 +1,336 @@
+(define (domain hillside_vineyard_harvest_htn)
+
+  (:requirements :strips :typing :negative-preconditions :equality :hierarchy)
+
+  (:types
+    location vineyard-row crate variety tank picker hauler trailer num - object
+    tracked-hauler wheeled-hauler - hauler
+  )
+
+  (:predicates
+    (picker-at ?p - picker ?l - location)
+    (hauler-at ?h - hauler ?l - location)
+    (tank-at ?t - tank ?l - location)
+    (crate-at ?c - crate ?l - location)
+    (vineyard-row-at ?v - vineyard-row ?l - location)
+    (flat-track-connected ?l1 - location ?l2 - location)
+    (steep-track-connected ?l1 - location ?l2 - location)
+    (is-wash-station ?l - location)
+    (vineyard-row-harvested ?v - vineyard-row)
+    (vineyard-row-variety ?v - vineyard-row ?var - variety)
+    (crate-contains-variety ?c - crate ?var - variety)
+    (is-crate-empty ?c - crate)
+    (is-crate-clean ?c - crate)
+    (tank-contains-variety ?t - tank ?var - variety)
+    (hauler-tows ?h - hauler ?tr - trailer)
+    (crate-on-trailer ?c - crate ?tr - trailer)
+    (trailer-load ?tr - trailer ?n - num)
+    (trailer-capacity ?tr - trailer ?max - num)
+    (next ?n1 - num ?n2 - num)
+  )
+
+  ;; --- 1. TASK ASTRATTI ---
+  (:task get_hauler_to
+    :parameters (?h - hauler ?l - location)
+    :precondition ()
+    :effect ()
+  )
+
+  (:task get_picker_to
+    :parameters (?p - picker ?l - location)
+    :precondition ()
+    :effect ()
+  )
+
+  (:task deliver_variety
+    :parameters (?p - picker ?v - vineyard-row ?var - variety ?l_row - location
+                 ?h - hauler ?tr - trailer ?c - crate ?t - tank ?l_hall - location)
+    :precondition ()
+    :effect ()
+  )
+
+  (:task wash_and_reuse_crate
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_wash - location)
+    :precondition ()
+    :effect ()
+  )
+
+  ;; --- 2. METODI ---
+  ;; Navigazione hauler (non ricorsiva / aciclica, max 2 passi)
+  (:method m_hauler_here
+    :parameters (?h - hauler ?l - location)
+    :task (get_hauler_to ?h ?l)
+    :subtasks (and
+      (task0 (noop-hauler ?h ?l))
+    )
+  )
+
+  (:method m_hauler_move_flat
+    :parameters (?h - hauler ?l1 - location ?l2 - location)
+    :task (get_hauler_to ?h ?l2)
+    :subtasks (and
+      (task0 (move-hauler-flat ?h ?l1 ?l2))
+    )
+  )
+
+  (:method m_hauler_move_steep
+    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location)
+    :task (get_hauler_to ?h ?l2)
+    :subtasks (and
+      (task0 (move-hauler-steep ?h ?l1 ?l2))
+    )
+  )
+
+  (:method m_hauler_2_flat
+    :parameters (?h - hauler ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_hauler_to ?h ?l3)
+    :subtasks (and
+      (task0 (move-hauler-flat ?h ?l1 ?l2))
+      (task1 (move-hauler-flat ?h ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  (:method m_hauler_flat_then_steep
+    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_hauler_to ?h ?l3)
+    :subtasks (and
+      (task0 (move-hauler-flat ?h ?l1 ?l2))
+      (task1 (move-hauler-steep ?h ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  (:method m_hauler_steep_then_flat
+    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_hauler_to ?h ?l3)
+    :subtasks (and
+      (task0 (move-hauler-steep ?h ?l1 ?l2))
+      (task1 (move-hauler-flat ?h ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  (:method m_hauler_2_steep
+    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_hauler_to ?h ?l3)
+    :subtasks (and
+      (task0 (move-hauler-steep ?h ?l1 ?l2))
+      (task1 (move-hauler-steep ?h ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  ;; Navigazione picker (non ricorsiva / aciclica, max 2 passi)
+  (:method m_picker_here
+    :parameters (?p - picker ?l - location)
+    :task (get_picker_to ?p ?l)
+    :subtasks (and
+      (task0 (noop-picker ?p ?l))
+    )
+  )
+
+  (:method m_picker_move_flat
+    :parameters (?p - picker ?l1 - location ?l2 - location)
+    :task (get_picker_to ?p ?l2)
+    :subtasks (and
+      (task0 (move-picker-flat ?p ?l1 ?l2))
+    )
+  )
+
+  (:method m_picker_move_steep
+    :parameters (?p - picker ?l1 - location ?l2 - location)
+    :task (get_picker_to ?p ?l2)
+    :subtasks (and
+      (task0 (move-picker-steep ?p ?l1 ?l2))
+    )
+  )
+
+  (:method m_picker_2_flat
+    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_picker_to ?p ?l3)
+    :subtasks (and
+      (task0 (move-picker-flat ?p ?l1 ?l2))
+      (task1 (move-picker-flat ?p ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  (:method m_picker_flat_then_steep
+    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_picker_to ?p ?l3)
+    :subtasks (and
+      (task0 (move-picker-flat ?p ?l1 ?l2))
+      (task1 (move-picker-steep ?p ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  (:method m_picker_steep_then_flat
+    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_picker_to ?p ?l3)
+    :subtasks (and
+      (task0 (move-picker-steep ?p ?l1 ?l2))
+      (task1 (move-picker-flat ?p ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  (:method m_picker_2_steep
+    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
+    :task (get_picker_to ?p ?l3)
+    :subtasks (and
+      (task0 (move-picker-steep ?p ?l1 ?l2))
+      (task1 (move-picker-steep ?p ?l2 ?l3))
+    )
+    :ordering (and (task0 < task1))
+  )
+
+  ;; Consegna completa di una varietà (totalmente ordinato)
+  (:method m_deliver_variety
+    :parameters (?p - picker ?v - vineyard-row ?var - variety ?l_row - location
+                 ?h - hauler ?tr - trailer ?c - crate ?t - tank ?l_hall - location
+                 ?n - num ?n1 - num)
+    :task (deliver_variety ?p ?v ?var ?l_row ?h ?tr ?c ?t ?l_hall)
+    :subtasks (and
+      (task0 (get_picker_to ?p ?l_row))
+      (task1 (get_hauler_to ?h ?l_row))
+      (task2 (unload-crate-from-trailer ?h ?tr ?c ?l_row ?n ?n1))
+      (task3 (harvest-vineyard-row ?p ?v ?l_row ?var ?c))
+      (task4 (load-crate-onto-trailer ?h ?tr ?c ?l_row ?n ?n1))
+      (task5 (get_hauler_to ?h ?l_hall))
+      (task6 (unload-crate-into-tank ?h ?tr ?c ?t ?l_hall ?var))
+    )
+    :ordering (and
+      (task0 < task1)
+      (task1 < task2)
+      (task2 < task3)
+      (task3 < task4)
+      (task4 < task5)
+      (task5 < task6)
+    )
+  )
+
+  ;; Lavaggio cassa direttamente sul rimorchio
+  (:method m_wash_and_reuse
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_wash - location)
+    :task (wash_and_reuse_crate ?h ?tr ?c ?l_wash)
+    :subtasks (and
+      (task0 (get_hauler_to ?h ?l_wash))
+      (task1 (wash-crate ?h ?tr ?c ?l_wash))
+    )
+    :ordering (and
+      (task0 < task1)
+    )
+  )
+
+  ;; --- 3. AZIONI PRIMITIVE ---
+  (:action noop-hauler
+    :parameters (?h - hauler ?l - location)
+    :precondition (and (hauler-at ?h ?l))
+    :effect ()
+  )
+
+  (:action noop-picker
+    :parameters (?p - picker ?l - location)
+    :precondition (and (picker-at ?p ?l))
+    :effect ()
+  )
+
+  (:action move-picker-flat
+    :parameters (?p - picker ?from - location ?to - location)
+    :precondition (and (picker-at ?p ?from)
+                       (flat-track-connected ?from ?to))
+    :effect (and (picker-at ?p ?to)
+                 (not (picker-at ?p ?from)))
+  )
+
+  (:action move-picker-steep
+    :parameters (?p - picker ?from - location ?to - location)
+    :precondition (and (picker-at ?p ?from)
+                       (steep-track-connected ?from ?to))
+    :effect (and (picker-at ?p ?to)
+                 (not (picker-at ?p ?from)))
+  )
+
+  (:action harvest-vineyard-row
+    :parameters (?p - picker ?v - vineyard-row ?l - location ?var - variety ?c - crate)
+    :precondition (and (picker-at ?p ?l)
+                       (vineyard-row-at ?v ?l)
+                       (vineyard-row-variety ?v ?var)
+                       (not (vineyard-row-harvested ?v))
+                       (crate-at ?c ?l)
+                       (is-crate-empty ?c)
+                       (is-crate-clean ?c))
+    :effect (and (vineyard-row-harvested ?v)
+                 (crate-contains-variety ?c ?var)
+                 (not (is-crate-empty ?c)))
+  )
+
+  (:action move-hauler-flat
+    :parameters (?h - hauler ?from - location ?to - location)
+    :precondition (and (hauler-at ?h ?from)
+                       (flat-track-connected ?from ?to))
+    :effect (and (hauler-at ?h ?to)
+                 (not (hauler-at ?h ?from)))
+  )
+
+  (:action move-hauler-steep
+    :parameters (?h - tracked-hauler ?from - location ?to - location)
+    :precondition (and (hauler-at ?h ?from)
+                       (steep-track-connected ?from ?to))
+    :effect (and (hauler-at ?h ?to)
+                 (not (hauler-at ?h ?from)))
+  )
+
+  (:action load-crate-onto-trailer
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
+    :precondition (and (hauler-at ?h ?l)
+                       (hauler-tows ?h ?tr)
+                       (crate-at ?c ?l)
+                       (trailer-load ?tr ?n)
+                       (next ?n ?n1)
+                       (not (trailer-capacity ?tr ?n)))
+    :effect (and (crate-on-trailer ?c ?tr)
+                 (not (crate-at ?c ?l))
+                 (not (trailer-load ?tr ?n))
+                 (trailer-load ?tr ?n1))
+  )
+
+  (:action unload-crate-from-trailer
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
+    :precondition (and (hauler-at ?h ?l)
+                       (hauler-tows ?h ?tr)
+                       (crate-on-trailer ?c ?tr)
+                       (trailer-load ?tr ?n1)
+                       (next ?n ?n1))
+    :effect (and (crate-at ?c ?l)
+                 (not (crate-on-trailer ?c ?tr))
+                 (not (trailer-load ?tr ?n1))
+                 (trailer-load ?tr ?n))
+  )
+
+  (:action wash-crate
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location)
+    :precondition (and (hauler-at ?h ?l)
+                       (hauler-tows ?h ?tr)
+                       (crate-on-trailer ?c ?tr)
+                       (is-wash-station ?l)
+                       (is-crate-empty ?c)
+                       (not (is-crate-clean ?c)))
+    :effect (and (is-crate-clean ?c))
+  )
+
+  (:action unload-crate-into-tank
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?t - tank ?l - location ?var - variety)
+    :precondition (and (hauler-at ?h ?l)
+                       (hauler-tows ?h ?tr)
+                       (crate-on-trailer ?c ?tr)
+                       (tank-at ?t ?l)
+                       (crate-contains-variety ?c ?var))
+    :effect (and (tank-contains-variety ?t ?var)
+                 (not (crate-contains-variety ?c ?var))
+                 (is-crate-empty ?c)
+                 (not (is-crate-clean ?c)))
+  )
+)
