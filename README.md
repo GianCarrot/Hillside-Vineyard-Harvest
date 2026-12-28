@@ -22,6 +22,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
 
 ## Table of Contents
 - [Hillside Vineyard Harvest](#hillside-vineyard-harvest)
+  - [👥 Authors](#-authors)
   - [Table of Contents](#table-of-contents)
   - [Project Overview](#project-overview)
   - [Domain Modeling (`hillside_vineyard_harvest`)](#domain-modeling-hillside_vineyard_harvest)
@@ -29,11 +30,15 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Predicates](#predicates)
     - [Actions](#actions)
   - [Problem 1 (`vineyard-p1-instance`)](#problem-1-vineyard-p1-instance)
+    - [Results Analysis](#results-analysis)
   - [Problem 2 (`vineyard-p2-instance`)](#problem-2-vineyard-p2-instance)
+    - [Results Analysis](#results-analysis-1)
   - [Environment Setup \& Execution](#environment-setup--execution)
     - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
-  - [Next Steps (Problems 3–5)](#next-steps-problems-35)
+  - [Problem 3: HTN Planning (HDDL)](#problem-3-htn-planning-hddl)
+    - [Key Features](#key-features)
+    - [Notes on Plan Quality](#notes-on-plan-quality)
 
 ---
 
@@ -165,8 +170,14 @@ apptainer run [`PATH`]/downward.sif --alias seq-sat-lama-2011 domain.pddl proble
 
 ---
 
-## Next Steps (Problems 3–5)
+## Problem 3: HTN Planning (HDDL)
 
-- **Problem 3 (HTN)**: Encode hierarchical tasks and methods in HDDL reusing Problem 2's actions.
-- **Problem 4 (Temporal)**: Extend the domain with durative actions and parallel execution.
-- **Problem 5 (PlanSys2)**: Integrate and execute the temporal planning model in ROS 2 / PlanSys2.
+This folder contains the Hierarchical Task Network (HTN) reformulation of the trailer-extended scenario using **HDDL**.
+
+### Key Features
+- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks, ordered subtasks, and domain methods grounded on the same physical and hygiene constraints as Problem 2.
+- **No-op Actions:** Includes `noop-picker` and `noop-hauler` actions to handle already-positioned or idle robots during method decomposition.
+- **Valid vs. Optimal:** Generates a **54-step** valid plan (`solution_problem3.txt`) that fulfills all tank recipes (`nebbiolo`, `barbera`, `dolcetto`, `moscato`), washes the crate after each pour, and returns all robots and clean crates to `cellar-yard`.
+
+### Notes on Plan Quality
+As expected in satisficing HTN planning, the solver prioritizes **hierarchical validity** over global optimality. The resulting plan uses a single crate (`c1`) and a single hauler (`h-tracked`) across all four harvests—leaving `h-wheeled` idle at the `cellar-yard` and requiring four separate wash cycles at the `wash-station`.

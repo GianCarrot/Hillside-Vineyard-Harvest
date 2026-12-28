@@ -3,7 +3,7 @@
   (:objects
     cellar-yard wash-station valley-plot north-terrace south-terrace fermentation-hall junction - location
     r-n1 r-s1 r-v1 r-v2 - vineyard-row
-    c1 c2 - crate
+    c1 c2 c3 c4 - crate
     nebbiolo barbera dolcetto moscato - variety
     t1 t2 t3 t4 - tank
     p1 p2 - picker
@@ -70,6 +70,14 @@
     (is-crate-empty c2)
     (is-crate-clean c2)
 
+    (crate-at c3 cellar-yard)
+    (is-crate-empty c3)
+    (is-crate-clean c3)
+
+    (crate-at c4 cellar-yard)
+    (is-crate-empty c4)
+    (is-crate-clean c4)
+
     ;; Hauler e rimorchi al cellar-yard, entrambi vuoti
     ;; tracked-hauler: capacità rimorchio = 2 (n2)
     ;; wheeled-hauler: capacità rimorchio = 3 (n3 > 2)
@@ -120,7 +128,11 @@
     (hauler-at h-wheeled cellar-yard)
     (crate-at c1 cellar-yard)
     (crate-at c2 cellar-yard)
+    (crate-at c3 cellar-yard)
+    (crate-at c4 cellar-yard)
     (is-crate-clean c1)
     (is-crate-clean c2)
+    (is-crate-clean c3)
+    (is-crate-clean c4)
   ))
 )
