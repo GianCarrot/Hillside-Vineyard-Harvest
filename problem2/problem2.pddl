@@ -15,13 +15,13 @@
   )
 
   (:init
-    ;; Numeri successivi per il conteggio del carico sui rimorchi
+    ;; Successor numbers for tracking trailer load
     (next n0 n1)
     (next n1 n2)
     (next n2 n3)
 
-    ;; Topologia bidirezionale
-    ;; Piste piane (flat tracks)
+    ;; Bidirectional topology
+    ;; Flat tracks
     (flat-track-connected cellar-yard wash-station)
     (flat-track-connected wash-station cellar-yard)
     (flat-track-connected wash-station junction)
@@ -31,7 +31,7 @@
     (flat-track-connected junction fermentation-hall)
     (flat-track-connected fermentation-hall junction)
 
-    ;; Piste ripide (steep tracks: solo picker e tracked-hauler)
+    ;; Steep tracks (pickers and tracked-haulers only)
     (steep-track-connected cellar-yard north-terrace)
     (steep-track-connected north-terrace cellar-yard)
     (steep-track-connected north-terrace junction)
@@ -44,7 +44,7 @@
     ;; Wash station
     (is-wash-station wash-station)
 
-    ;; Filari (uno per varietà, nessuno al cellar-yard)
+    ;; Vineyard rows (one per variety, none at cellar-yard)
     (vineyard-row-at r-n1 north-terrace)
     (vineyard-row-variety r-n1 nebbiolo)
 
@@ -57,13 +57,13 @@
     (vineyard-row-at r-v2 valley-plot)
     (vineyard-row-variety r-v2 moscato)
 
-    ;; Tank nella Fermentation Hall (nessuno al cellar-yard)
+    ;; Tanks in the Fermentation Hall (none at cellar-yard)
     (tank-at t1 fermentation-hall)
     (tank-at t2 fermentation-hall)
     (tank-at t3 fermentation-hall)
     (tank-at t4 fermentation-hall)
 
-    ;; Casse: tutte al cellar-yard, pulite e vuote
+    ;; Crates: all at cellar-yard, clean and empty
     (crate-at c1 cellar-yard)
     (is-crate-empty c1)
     (is-crate-clean c1)
@@ -72,9 +72,9 @@
     (is-crate-empty c2)
     (is-crate-clean c2)
 
-    ;; Hauler e rimorchi al cellar-yard, entrambi vuoti
-    ;; tracked-hauler: capacità rimorchio = 2 (n2)
-    ;; wheeled-hauler: capacità rimorchio = 3 (n3 > 2)
+    ;; Haulers and trailers at cellar-yard, both empty
+    ;; tracked-hauler: trailer capacity = 2 (n2)
+    ;; wheeled-hauler: trailer capacity = 3 (n3 > 2)
     (hauler-at h-tracked cellar-yard)
     (hauler-tows h-tracked tr1)
     (trailer-load tr1 n0)
@@ -85,19 +85,19 @@
     (trailer-load tr2 n0)
     (trailer-capacity tr2 n3)
 
-    ;; Due picker: uno al Valley Plot e uno alla North Terrace
+    ;; Two pickers: one at Valley Plot and one at North Terrace
     (picker-at p1 valley-plot)
     (picker-at p2 north-terrace)
   )
 
   (:goal (and
-    ;; Ricette dei tank
+    ;; Tank blend recipes
     (tank-contains-variety t1 nebbiolo)
     (tank-contains-variety t2 barbera)
     (tank-contains-variety t2 dolcetto)
     (tank-contains-variety t3 moscato)
 
-    ;; Condizioni finali: hauler e casse pulite al cellar-yard
+    ;; Final conditions: haulers and clean crates back at cellar-yard
     (hauler-at h-tracked cellar-yard)
     (hauler-at h-wheeled cellar-yard)
     (crate-at c1 cellar-yard)
