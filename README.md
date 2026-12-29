@@ -46,6 +46,12 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Duration Rationale](#duration-rationale)
     - [Results Analysis](#results-analysis-3)
     - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu-2)
+  - [Robotic Integration (ROS 2 \& PlanSys2)](#robotic-integration-ros-2--plansys2)
+    - [Environment \& Dependencies](#environment--dependencies)
+    - [Package Structure \& Files Created](#package-structure--files-created)
+    - [Domain Adaptations \& Node Logic](#domain-adaptations--node-logic)
+    - [Build \& Execution (WSL / Ubuntu)](#build--execution-wsl--ubuntu)
+    - [Results Analysis](#results-analysis-4)
 
 ---
 
@@ -278,3 +284,87 @@ From the `problem4/` directory, run OPTIC via Apptainer with `-N` and strip carr
 ```bash
 apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif -N domain.pddl problem4.pddl | tr -d '\r' > solution_problem4.txt
 ```
+
+---
+
+## Robotic Integration (ROS 2 & PlanSys2)
+
+The temporal planning is integrated into a robotic execution framework using **ROS 2 (Lyrical)** and **PlanSys2**, bridging abstract PDDL 2.1 planning with simulated node execution via fake action executors.
+
+### Environment & Dependencies
+- **OS / Environment:** WSL2 running Ubuntu 26.04 ("Lyrical")
+- **Framework:** ROS 2 + PlanSys2 (`plansys2_bringup`, `plansys2_terminal`, `plansys2_executor`, `plansys2_domain_expert`, `plansys2_problem_expert`, `plansys2_planner`, `plansys2_bt_actions`, `plansys2_msgs`, `rclcpp`)
+- **Build System:** `colcon` (`ament_cmake` with `CMake >= 3.10`)
+- **Planner Backend:** **KAIROS** (`plansys2/KairosPlanSolver`, default timeout: `15s`)
+
+*(Note: On this ROS 2 release, `ament_target_dependencies` has been deprecated/removed in favor of standard CMake `target_link_libraries` with explicit targets.)*
+
+### Package Structure & Files Created
+During development, the package lives inside a standard ROS 2 workspace (`problem5/vineyard_ws/src/vineyard_plansys2`). For final submission, only the `vineyard_plansys2/` package directory is required (excluding generated `build/`, `install/`, and `log/` folders):
+
+```text
+vineyard_plansys2/
+├── CMakeLists.txt              # Build configuration linking ROS 2 & PlanSys2 targets
+├── package.xml                 # Package metadata and dependencies
+├── pddl/
+│   └── domain.pddl             # PlanSys2-compatible temporal PDDL domain
+├── launch/
+│   └── vineyard_launch.py      # Monolithic launch file starting PlanSys2 + 9 action nodes
+├── src/
+│   └── fake_action_node.cpp    # Parametric C++ ActionExecutorClient for all actions
+├── config/                     # Optional configuration files
+└── include/                    # Package header directory
+```
+
+### Domain Adaptations & Node Logic
+- **Type Hierarchy Flattening (`domain.pddl`):** PlanSys2's PDDL parser triggered a `Cycle of types with "hauler"` error when parsing the `tracked-hauler / wheeled-hauler - hauler` subtype hierarchy. To preserve identical domain semantics while maintaining full compatibility with PlanSys2, the hierarchy was flattened into a single `hauler` type paired with an explicit predicate:
+  - Added `(is-tracked ?h - hauler)` to `:predicates`.
+  - Updated `move-hauler-steep` to accept `?h - hauler` and enforce `(over all (is-tracked ?h))` as a precondition.
+- **Single Parametric Action Node (`src/fake_action_node.cpp`):** Instead of duplicating nine nearly identical C++ source files, a single `FakeActionNode` class extending `plansys2::ActionExecutorClient` is used. At runtime, it receives the action name via command-line arguments, sanitizes hyphens (`-`) to underscores (`_`) to form a valid ROS 2 node name, logs progress in `25%` increments every `500ms`, and notifies completion with `finish(true, 1.0, ...)`.
+- **Monolithic Launch File (`launch/vineyard_launch.py`):** Includes `plansys2_bringup_launch_monolithic.py` passing `pddl/domain.pddl` as `model_file`, and spawns nine instances of `fake_action_node` — one for each durative action in the domain (`move-picker-flat`, `move-picker-steep`, `harvest-vineyard-row-on-trailer`, `move-hauler-flat`, `move-hauler-steep`, `load-crate-onto-trailer`, `unload-crate-from-trailer`, `wash-crate`, `unload-crate-into-tank`).
+
+### Build & Execution (WSL / Ubuntu)
+
+1. **Build the workspace** (from `problem5/vineyard_ws/`):
+```bash
+colcon build --symlink-install
+```
+
+2. **Terminal 1 — Launch PlanSys2 and the 9 fake action nodes:**
+```bash
+source /opt/ros/lyrical/setup.bash
+source install/setup.bash
+ros2 launch vineyard_plansys2 vineyard_launch.py
+```
+
+3. **Terminal 2 — Open the PlanSys2 interactive console:**
+```bash
+cd problem5/vineyard_ws
+source /opt/ros/lyrical/setup.bash
+source install/setup.bash
+ros2 run plansys2_terminal plansys2_terminal
+```
+
+4. **Load the problem instance, compute the plan, and execute:**
+Inside the `plansys2_terminal` prompt (`>`), populate the knowledge base with `set instance`, `set predicate` (including `(is-tracked h_tracked)`), and `set goal`, then run:
+
+```text
+get domain actions
+get plan
+run
+```
+
+### Results Analysis
+
+**PlanSys2** successfully parsed the adapted domain, activated all lifecycle nodes (`domain_expert`, `problem_expert`, `planner`, `executor`), and used **KAIROS** to compute a valid temporal plan covering all goal requirements (`t1`: `nebbiolo`; `t2`: `barbera` and `dolcetto`; both haulers and all four clean crates returned to `cellar_yard`).
+
+| Metric | Value |
+| :--- | :---: |
+| **Planner Backend** | KAIROS (`plansys2/KairosPlanSolver`) |
+| **Plan Makespan** | **287.025** time units |
+| **Actions Executed** | 28 (with parallel steps at `t=0` and `t=40.003`) |
+| **Haulers Used** | `h_tracked` (`h_wheeled` parked at `cellar_yard`) |
+| **Crates Used** | `c4` (3 wash cycles at `wash_station`) |
+| **Execution Status** | `execute_and_check_plan: Plan Succeeded` |
+
+During execution, `fake_action_node` instances ran concurrently where allowed by the temporal plan (e.g., `load-crate-onto-trailer` overlapping with `move-picker-steep` at `t=0`, and `move-picker-steep` overlapping with `move-hauler-steep` at `t=40.003`), completing every step cleanly and confirming end-to-end integration between PDDL 2.1 planning and ROS 2 execution.
