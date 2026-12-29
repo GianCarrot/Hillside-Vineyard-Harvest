@@ -12,7 +12,7 @@
 
 ## 👥 Authors 
 
-Gianluca Rota — gianluca.rota@studenti.unitn.it
+Gianluca Rota (gianluca.rota@studenti.unitn.it)
 
 ---
 
