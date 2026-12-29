@@ -172,9 +172,6 @@ From the `problem[1-2]/` directory:
 ```bash
 `AppPATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif`
 
-# Using planutils directly
-planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
-
 # Or directly via Apptainer (if multiple planutils environments exist)
 apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 ```
@@ -183,10 +180,10 @@ apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 
 ```bash
 # Stop automatically after 30 seconds
-apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
+apptainer run $AppPATH --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
 
 # Or stop immediately after the first valid plan
-apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif --alias lama-first domain.pddl problem2.pddl
+apptainer run $AppPATH --alias lama-first domain.pddl problem[1-2].pddl
 ```
 
 ## Plan Validation (VAL)
