@@ -162,12 +162,9 @@ Despite the higher structural complexity of the extended scenario, which introdu
 From the `problem[1-2]/` directory:
 
 ```bash
-`PATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/`
+`PATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward`
 
-# Using planutils directly
-planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
-
-# Or directly via Apptainer (if multiple planutils environments exist)
+# via Apptainer
 apptainer run [`PATH`]/downward.sif --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 ```
 
