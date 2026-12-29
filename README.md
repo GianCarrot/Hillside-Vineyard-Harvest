@@ -29,16 +29,21 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Types Hierarchy](#types-hierarchy)
     - [Predicates](#predicates)
     - [Actions](#actions)
-  - [Problem 1 (`vineyard-p1-instance`)](#problem-1-vineyard-p1-instance)
+  - [Base Scenario (`vineyard-p1-instance`)](#base-scenario-vineyard-p1-instance)
     - [Results Analysis](#results-analysis)
-  - [Problem 2 (`vineyard-p2-instance`)](#problem-2-vineyard-p2-instance)
+  - [Trailers and Load Capacities (`vineyard-p2-instance`)](#trailers-and-load-capacities-vineyard-p2-instance)
     - [Results Analysis](#results-analysis-1)
   - [Environment Setup \& Execution](#environment-setup--execution)
     - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
-  - [Problem 3: HTN Planning (HDDL)](#problem-3-htn-planning-hddl)
+  - [HTN Planning (HDDL)](#htn-planning-hddl)
+    - [Results Analysis](#results-analysis-2)
+    - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu)
+  - [Temporal Planning (PDDL 2.1)](#temporal-planning-pddl-21)
     - [Key Features](#key-features)
-    - [Notes on Plan Quality](#notes-on-plan-quality)
+    - [Duration Rationale](#duration-rationale)
+    - [Results Analysis](#results-analysis-3)
+    - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu-1)
 
 ---
 
@@ -90,7 +95,7 @@ The domain (`domain.pddl`) adheres to classical planning with the following requ
 
 ---
 
-## Problem 1 (`vineyard-p1-instance`)
+## Base Scenario (`vineyard-p1-instance`)
 
 - **Objects**: 7 locations, 6 vineyard rows (2 per plot), 2 crates (`c1`, `c2`), 4 grape varieties, 4 tanks (`t1`–`t4`), 1 picker (`p1`), and 1 tracked hauler (`h1`).
 - **Initial State**:
@@ -117,7 +122,7 @@ The first solution (`sas_plan.1`, produced by `lazy_greedy`) focuses on reaching
 
 ---
 
-## Problem 2 (`vineyard-p2-instance`)
+## Trailers and Load Capacities (`vineyard-p2-instance`)
 
 - **Objects**: 7 locations, 4 vineyard rows (`r-n1`, `r-s1`, `r-v1`, `r-v2`), 2 crates (`c1`, `c2`), 4 grape varieties (`nebbiolo`, `barbera`, `dolcetto`, `moscato`), 4 tanks (`t1`–`t4`), 2 pickers (`p1`, `p2`), 1 tracked hauler (`h-tracked` with trailer `tr1`, capacity `n2`), and 1 wheeled hauler (`h-wheeled` with trailer `tr2`, capacity `n3`).
 - **Initial State**:
@@ -170,14 +175,82 @@ apptainer run [`PATH`]/downward.sif --alias seq-sat-lama-2011 domain.pddl proble
 
 ---
 
-## Problem 3: HTN Planning (HDDL)
+## HTN Planning (HDDL)
 
-This folder contains the Hierarchical Task Network (HTN) reformulation of the trailer-extended scenario using **HDDL**.
-
-### Key Features
-- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks, ordered subtasks, and domain methods grounded on the same physical and hygiene constraints as Problem 2.
+- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks, ordered subtasks, and domain methods grounded on the same physical and hygiene constraints as the trailer-extended formulation.
 - **No-op Actions:** Includes `noop-picker` and `noop-hauler` actions to handle already-positioned or idle robots during method decomposition.
 - **Valid vs. Optimal:** Generates a **54-step** valid plan (`solution_problem3.txt`) that fulfills all tank recipes (`nebbiolo`, `barbera`, `dolcetto`, `moscato`), washes the crate after each pour, and returns all robots and clean crates to `cellar-yard`.
 
-### Notes on Plan Quality
-As expected in satisficing HTN planning, the solver prioritizes **hierarchical validity** over global optimality. The resulting plan uses a single crate (`c1`) and a single hauler (`h-tracked`) across all four harvests—leaving `h-wheeled` idle at the `cellar-yard` and requiring four separate wash cycles at the `wash-station`.
+### Results Analysis
+
+The **HTN** solver generates a valid **54-step** plan (`solution_problem3.txt`, indices `0` to `53`) that fulfills all tank recipes and final-state conditions:
+
+| Metric | Classical PDDL (`problem2`, best) | HTN / HDDL (`problem3`) |
+| :--- | :---: | :---: |
+| **Plan Length** | **39 steps** | 54 steps |
+| **Crates Used** | `c1`, `c2` | `c1` |
+| **Haulers Used** | `h-tracked` | `h-tracked` (+ idle `h-wheeled`) |
+| **Wash Cycles** | 2 | 4 |
+| **No-op Actions** | — | 4 (`3 noop-picker`, `1 noop-hauler`) |
+
+As expected in satisficing HTN planning, the solver prioritizes **hierarchical validity** over global plan optimization. Unlike Fast Downward's anytime refinement (`seq-sat-lama-2011`), which actively minimizes action count, the HTN planner accepts the first decomposition that satisfies all compound tasks and domain constraints:
+
+- **Harvest Sequence:** Using a single crate (`c1`) and a single hauler (`h-tracked`), the plan executes four sequential harvest-delivery-wash cycles:
+  1. `nebbiolo` from `r-n1` (`north-terrace`, picked by `p2`) → `t1` → `wash-station`
+  2. `barbera` from `r-v1` (`valley-plot`, picked by `p1`) → `t2` → `wash-station`
+  3. `dolcetto` from `r-v2` (`valley-plot`, picked by `p1`) → `t2` → `wash-station`
+  4. `moscato` from `r-s1` (`south-terrace`, picked by `p2`) → `t3` → `wash-station`
+- **Final State:** After the last wash cycle, `h-tracked` returns to `cellar-yard` and unloads `c1`, while `h-wheeled` remains parked there throughout the mission (`noop-hauler`).
+- **Observed Sub-optimality:** Relying exclusively on `c1` and `h-tracked` introduces redundant travel across `junction` and forces four separate trips to the `wash-station`. These inefficiencies reflect the trade-off between **explicit procedural control** in HDDL methods and **automated optimization** in classical/temporal planners.
+
+### Execution (WSL / Ubuntu)
+From the `problem3/` directory, run the HTN planner on the HDDL domain and problem files:
+
+```bash
+# Example using pandaPI via planutils
+planutils run pandapi domain.hddl problem3.hddl > solution_problem3.txt
+```
+
+---
+
+## Temporal Planning (PDDL 2.1)
+
+The trailer-extended scenario is reformulated using **PDDL 2.1** (`:durative-actions`) and solved with **OPTIC** to enable concurrent execution across heterogeneous robots.
+
+### Key Features
+- **Concurrent Execution:** Enables parallel coordination across both pickers (`p1`, `p2`) and both haulers (`h-tracked`, `h-wheeled`) using explicit mutex predicates (`picker-free`, `hauler-free`) locked at action start and released at action end.
+- **Inversion Predicates:** Because OPTIC does not support ADL negative preconditions, they are replaced with positive predicates initialized in the problem file (`vineyard-row-unharvested`, `is-crate-dirty`, `trailer-not-full`).
+- **Domain Optimizations:**
+  - `harvest-vineyard-row-on-trailer`: allows harvesting directly into a clean, empty crate resting on a hauler's trailer, removing redundant unload/reload cycles at the vineyard plots.
+  - **Symmetry reduction:** keeps 2 crates (`c1`, `c2`) instead of 4 to avoid combinatorial explosion during forward-chaining search.
+
+### Duration Rationale
+Each action is assigned a proportional duration (abstract time units, roughly corresponding to minutes) to reflect relative operational complexity:
+- **Flat vs. steep traversal (`10` vs. `20`):** Steep terraced tracks take twice as long as flat tracks ($2\times$ ratio) due to slower speeds and tighter navigation on slopes.
+- **Harvesting (`15`):** Longer than flat travel (`10`) because of picking manipulation, yet shorter than steep traversal (`20`), encouraging parallel overlap with transport tasks.
+- **Crate washing (`8`):** Requires dedicated rinsing and draining at the `wash-station`.
+- **Pouring into a tank (`6`):** Slightly slower than basic loading/unloading (`5`) due to alignment and emptying into the tank.
+- **Loading and unloading (`5`):** Fastest atomic crate transfer, serving as the baseline unit for handling.
+
+### Results Analysis
+
+**OPTIC** was selected for its native support of PDDL 2.1 `:durative-actions`, its integration with `planutils` / `Apptainer`, and the `-N` flag for fast satisficing runs. It evaluated **11,674 states** and produced a valid concurrent plan in **12.07s** with a total makespan of **473.046** time units:
+
+| Metric | Value |
+| :--- | :---: |
+| **Planner** | OPTIC (`-N`) |
+| **States Evaluated** | 11,674 |
+| **Search Time** | **12.07s** |
+| **Makespan (Cost)** | **473.046** |
+| **Haulers Used** | `h-tracked`, `h-wheeled` |
+| **Crates Used** | `c1`, `c2` |
+| **Wash Cycles** | 4 (2 per crate) |
+
+Unlike the HTN solution (where `h-wheeled` stayed idle), the temporal plan coordinates **both haulers and both pickers in parallel** right from `t=0.000`. All four tank recipes are fulfilled (`t2`: `barbera` at `205.016` and `dolcetto` at `424.041`; `t1`: `nebbiolo` at `245.020`; `t3`: `moscato` at `414.039`), and both haulers and clean crates return to `cellar-yard`. Because the `-N` flag stops at the first valid solution, the makespan trades global optimality for speed, leaving a few redundant early maneuvers (such as `p1` and `p2` swapping positions and an initial empty trip by `h-tracked`).
+
+### Execution (WSL / Ubuntu)
+From the `problem4/` directory, run OPTIC via Apptainer with `-N` and strip carriage returns (`\r`) so the output file renders cleanly:
+
+```bash
+apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif -N domain.pddl problem4.pddl | tr -d '\r' > solution_problem4.txt
+```

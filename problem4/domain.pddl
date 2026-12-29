@@ -28,12 +28,14 @@
 
     ;; Vineyard-row state predicates
     (vineyard-row-harvested ?v - vineyard-row)
+    (vineyard-row-unharvested ?v - vineyard-row)
     (vineyard-row-variety ?v - vineyard-row ?var - variety)
 
     ;; Crate state predicates
     (crate-contains-variety ?c - crate ?var - variety)
     (is-crate-empty ?c - crate)
     (is-crate-clean ?c - crate)
+    (is-crate-dirty ?c - crate)
 
     ;; Tank state predicates
     (tank-contains-variety ?t - tank ?var - variety)
@@ -43,15 +45,12 @@
     (crate-on-trailer ?c - crate ?tr - trailer)
     (trailer-load ?tr - trailer ?n - num)
     (trailer-capacity ?tr - trailer ?max - num)
+    (trailer-not-full ?tr - trailer ?n - num)
     (next ?n1 - num ?n2 - num)
 
     ;; Resource availability predicates
     (picker-free ?p - picker)
     (hauler-free ?h - hauler)
-
-    (vineyard-row-unharvested ?v - vineyard-row)
-    (is-crate-dirty ?c - crate)
-    (trailer-not-full ?tr - trailer ?n - num)
   )
 
   ;; Picker actions
@@ -87,31 +86,36 @@
     )
   )
 
-  ;; Design choice: picker harvests into a crate placed on the ground at ?l
-  (:durative-action harvest-vineyard-row
-    :parameters (?p - picker ?v - vineyard-row ?l - location ?var - variety ?c - crate)
+  ;; Design choice: picker harvests directly into a crate resting on a hauler's trailer
+  (:durative-action harvest-vineyard-row-on-trailer
+    :parameters (?p - picker ?h - hauler ?tr - trailer ?v - vineyard-row ?l - location ?var - variety ?c - crate)
     :duration (= ?duration 15)
     :condition (and
       (at start (picker-free ?p))
+      (at start (hauler-free ?h))
       (over all (picker-at ?p ?l))
+      (over all (hauler-at ?h ?l))
+      (over all (hauler-tows ?h ?tr))
+      (over all (crate-on-trailer ?c ?tr))
       (over all (vineyard-row-at ?v ?l))
       (over all (vineyard-row-variety ?v ?var))
       (at start (vineyard-row-unharvested ?v))
-      (over all (crate-at ?c ?l))
       (at start (is-crate-empty ?c))
       (over all (is-crate-clean ?c))
     )
     :effect (and
       (at start (not (picker-free ?p)))
+      (at start (not (hauler-free ?h)))
       (at start (not (vineyard-row-unharvested ?v)))
       (at end (vineyard-row-harvested ?v))
       (at end (crate-contains-variety ?c ?var))
       (at end (not (is-crate-empty ?c)))
       (at end (picker-free ?p))
+      (at end (hauler-free ?h))
     )
   )
 
-  ;; --- Hauler actions (trailer moves automatically with its towing hauler) ---
+  ;; Hauler actions (trailer moves automatically with its towing hauler)
   (:durative-action move-hauler-flat
     :parameters (?h - hauler ?from - location ?to - location)
     :duration (= ?duration 10)
@@ -202,8 +206,8 @@
     :effect (and
       (at start (not (hauler-free ?h)))
       (at end (is-crate-clean ?c))
-      (at end (hauler-free ?h))
       (at end (not (is-crate-dirty ?c)))
+      (at end (hauler-free ?h))
     )
   )
 
@@ -225,8 +229,8 @@
       (at end (tank-contains-variety ?t ?var))
       (at end (is-crate-empty ?c))
       (at end (not (is-crate-clean ?c)))
-      (at end (hauler-free ?h))
       (at end (is-crate-dirty ?c))
+      (at end (hauler-free ?h))
     )
   )
 )
