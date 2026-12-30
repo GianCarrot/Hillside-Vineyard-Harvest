@@ -198,9 +198,9 @@ To assess scalability, two larger instances of `problem2.pddl` were tested in **
 | Instance | Configuration | Status | Plan Cost | Expanded States | Search Time | Total Time |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Medium** | `lama-first` | Solved | 54 | 289 | 0.010s | 0.024s |
-| **Medium** | `seq-opt-lmcut` | Timeout | None | 110,325 | >60s | >60s |
+| **Medium** | `seq-opt-lmcut` | Timeout | Not Estimated | 110325 | >60s | >60s |
 | **Large** | `lama-first` | Solved | 45 | 487 | 0.015s | 0.030s |
-| **Large** | `seq-opt-lmcut` | Timeout | None | 11,305 | >60s | >60s |
+| **Large** | `seq-opt-lmcut` | Timeout | Not Estimated | 11305 | >60s | >60s |
 
 While `lama-first` solves both scaled instances in under **0.03s**, the optimal `seq-opt-lmcut` configuration hits the 60s timeout on both due to the combinatorial growth of the state space. Notably, `lama-first` produces a shorter plan on **Large** (45 steps) than on **Medium** (54 steps) because adding `p3` directly at `south-terrace` removes the extra picker travel required in Medium.
 
