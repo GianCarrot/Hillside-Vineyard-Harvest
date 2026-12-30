@@ -36,6 +36,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
   - [Environment Setup \& Execution](#environment-setup--execution)
     - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
+    - [Scalability \& Solver Comparison](#scalability--solver-comparison)
   - [Plan Validation (VAL)](#plan-validation-val)
     - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu)
   - [HTN Planning (HDDL)](#htn-planning-hddl)
@@ -46,6 +47,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Duration Rationale](#duration-rationale)
     - [Results Analysis](#results-analysis-3)
     - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu-2)
+    - [Plan Validation (VAL)](#plan-validation-val-1)
   - [Robotic Integration (ROS 2 \& PlanSys2)](#robotic-integration-ros-2--plansys2)
     - [Environment \& Dependencies](#environment--dependencies)
     - [Package Structure \& Files Created](#package-structure--files-created)
@@ -170,24 +172,37 @@ Despite the higher structural complexity of the extended scenario, which introdu
 From the `problem[1-2]/` directory:
 
 ```bash
-AppPATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
+AppPATH=/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
 
-# Using planutils directly
-planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
-
-# Or directly via Apptainer (if multiple planutils environments exist)
-apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
+# Via Apptainer (if multiple planutils environments exist)
+apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problemx.pddl
 ```
 
 *(Note: Because `seq-sat-lama-2011` is an anytime planner configured with `repeat_last=true`, it keeps searching after finding valid solutions until interrupted or hitting a timeout. Pass `--overall-time-limit <seconds>` to terminate automatically, or use `--alias lama-first` to stop immediately after the first valid plan:)*
 
 ```bash
 # Stop automatically after 30 seconds
-apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
+apptainer run $AppPATH --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
 
 # Or stop immediately after the first valid plan
-apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif --alias lama-first domain.pddl problem2.pddl
+apptainer run $AppPATH --alias lama-first domain.pddl problemx.pddl
 ```
+
+### Scalability & Solver Comparison
+
+To assess scalability, two larger instances of `problem2.pddl` were tested in **Fast Downward** with a **60s time limit**, comparing **`lama-first`** (satisficing) against **`seq-opt-lmcut`** (optimal A*):
+
+- **Medium (`problem2_medium.pddl`):** 6 vineyard rows, 4 crates, 2 pickers, 2 haulers/trailers (472 operators).
+- **Large (`problem2_large.pddl`):** 8 vineyard rows, 6 crates, 3 pickers, 3 haulers/trailers (1,058 operators).
+
+| Instance | Configuration | Status | Plan Cost | Expanded States | Search Time | Total Time |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Medium** | `lama-first` | Solved | 54 | 289 | 0.010s | 0.024s |
+| **Medium** | `seq-opt-lmcut` | Timeout | None | 110,325 | >60s | >60s |
+| **Large** | `lama-first` | Solved | 45 | 487 | 0.015s | 0.030s |
+| **Large** | `seq-opt-lmcut` | Timeout | None | 11,305 | >60s | >60s |
+
+While `lama-first` solves both scaled instances in under **0.03s**, the optimal `seq-opt-lmcut` configuration hits the 60s timeout on both due to the combinatorial growth of the state space. Notably, `lama-first` produces a shorter plan on **Large** (45 steps) than on **Medium** (54 steps) because adding `p3` directly at `south-terrace` removes the extra picker travel required in Medium.
 
 ## Plan Validation (VAL)
 
@@ -282,9 +297,19 @@ Unlike the HTN solution (where `h-wheeled` stayed idle), the temporal plan coord
 From the `problem4/` directory, run OPTIC via Apptainer with `-N` and strip carriage returns (`\r`) so the output file renders cleanly:
 
 ```bash
-VALOptic = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif
+VALOptic=/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif
 
 apptainer run $VALOptic -N domain.pddl problem4.pddl | tr -d '\r' > solution_problem4.txt
+```
+
+### Plan Validation (VAL)
+
+To validate the temporal plan with **VAL**, first strip OPTIC's header/summary lines so that only timestamped actions remain, then run `Validate` with the `-t 0.001` temporal tolerance (needed for OPTIC's incremental $\epsilon$ offsets):
+
+```bash
+grep -E '^[0-9]+\.[0-9]+:' solution_problem4.txt > plan_p4_clean.txt
+
+/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Validate -v -t 0.001 domain.pddl problem4.pddl plan_p4_clean.txt
 ```
 
 ---
