@@ -25,6 +25,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
   - [👥 Authors](#-authors)
   - [Table of Contents](#table-of-contents)
   - [Project Overview](#project-overview)
+  - [Repository Structure](#repository-structure)
   - [Domain Modeling (`hillside_vineyard_harvest`)](#domain-modeling-hillside_vineyard_harvest)
     - [Types Hierarchy](#types-hierarchy)
     - [Predicates](#predicates)
@@ -33,10 +34,11 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Results Analysis](#results-analysis)
   - [Trailers and Load Capacities (`vineyard-p2-instance`)](#trailers-and-load-capacities-vineyard-p2-instance)
     - [Results Analysis](#results-analysis-1)
+    - [Scalability \& Solver Comparison](#scalability--solver-comparison)
   - [Environment Setup \& Execution](#environment-setup--execution)
     - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
+    - [Installing `planutils`, Fast Downward, OPTIC, and VAL](#installing-planutils-fast-downward-optic-and-val)
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
-    - [Scalability \& Solver Comparison](#scalability--solver-comparison)
   - [Plan Validation (VAL)](#plan-validation-val)
     - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu)
   - [HTN Planning (HDDL)](#htn-planning-hddl)
@@ -65,6 +67,62 @@ The **Hillside Vineyard Harvest** domain models a collaborative robotic harvest 
   - **Picker** (`picker`): harvests grape varieties from vineyard rows into clean, empty crates and can traverse both flat and steep tracks.
   - **Hauler** (`hauler` / `tracked-hauler`): transports crates between locations, pours harvested grapes into fermentation tanks, and washes dirty empty crates at the wash station. Only `tracked-hauler` agents are allowed to traverse steep tracks.
 
+---
+
+## Repository Structure
+
+```text
+Hillside-Vineyard-Harvest/
+├── README.md
+├── problem1/
+│   ├── domain.pddl
+│   ├── problem1.pddl
+│   ├── sas_plan.1
+│   ├── sas_plan.2
+│   └── sas_plan.3
+├── problem2/
+│   ├── domain.pddl
+│   ├── problem2.pddl
+│   ├── sas_plan.1 .. sas_plan.4
+│   └── scalability/
+│       ├── problem2_medium.pddl
+│       ├── problem2_large.pddl
+│       ├── plan_medium_lama.txt
+│       ├── plan_large_lama.txt
+│       ├── log_medium_lama.txt
+│       ├── log_medium_opt.txt
+│       ├── log_large_lama.txt
+│       └── log_large_opt.txt
+├── problem3/
+│   ├── domain.hddl
+│   ├── problem3.hddl
+│   ├── PANDA.jar
+│   └── solution_problem3.txt
+├── problem4/
+│   ├── domain.pddl
+│   ├── problem4.pddl
+│   ├── solution_problem4.txt
+│   └── plan_p4_clean.txt
+└── problem5/
+    ├── launch_log.txt
+    ├── terminal_log.txt
+    ├── solution_problem5.txt
+    └── vineyard_ws/
+        └── src/
+            └── vineyard_plansys2/
+                ├── CMakeLists.txt
+                ├── package.xml
+                ├── config/
+                ├── include/
+                ├── launch/
+                │   └── vineyard_launch.py
+                ├── pddl/
+                │   ├── domain.pddl
+                │   └── problem5.pddl
+                └── src/
+                    └── fake_action_node.cpp
+```
+                  
 ---
 
 ## Domain Modeling (`hillside_vineyard_harvest`)
@@ -161,33 +219,6 @@ Fast Downward (`seq-sat-lama-2011`) generated four progressively improved plans 
 
 Despite the higher structural complexity of the extended scenario, which introduces two haulers, two pickers, symbolic trailer load counters, and four required grape varieties instead of three, the planner follows the same anytime refinement pattern observed in the first scenario. Starting from an initial feasible plan of cost 62, the search iteratively prunes redundant actions down to 39 steps, achieving an even steeper relative reduction (-37.1% compared to -32.2% in `vineyard-p1-instance`). Interestingly, even though this instance must deliver an extra grape variety (`moscato` into `t3`), its best plan is **1 step shorter** than Problem 1's best solution (39 vs. 40 steps). This improvement stems directly from the domain extensions: `unload-crate-into-tank` can now pour grapes directly from the trailer (`crate-on-trailer`), skipping the extra ground-unloading action required in the base formulation. At the same time, distributing the workload across two pickers (`p1` at `valley-plot` and `p2` at `north-terrace`) and two specialized haulers (`h-tracked` for steep terraces and `h-wheeled` with capacity `n3` for flat tracks) significantly reduces unnecessary travel across the central `junction`. As confirmed by **VAL**, all four generated plans are formally valid and respect every domain constraint: only `h-tracked` traverses the steep tracks leading to `north-terrace` and `south-terrace`, trailer loads stay strictly within their symbolic capacities (`n0`–`n2` and `n0`–`n3`), dirty crates are washed before reuse, and both haulers and clean crates return to the `cellar-yard` at the end of the mission.
 
-## Environment Setup & Execution
-
-### Prerequisites (WSL / Ubuntu)
-- Python 3 + `planutils`
-- `apptainer` (for running Fast Downward container)
-- `unzip` (for installing VAL)
-
-### Running Fast Downward (`seq-sat-lama-2011`)
-From the `problem[1-2]/` directory:
-
-```bash
-AppPATH=/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
-
-# Via Apptainer (if multiple planutils environments exist)
-apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problemx.pddl
-```
-
-*(Note: Because `seq-sat-lama-2011` is an anytime planner configured with `repeat_last=true`, it keeps searching after finding valid solutions until interrupted or hitting a timeout. Pass `--overall-time-limit <seconds>` to terminate automatically, or use `--alias lama-first` to stop immediately after the first valid plan:)*
-
-```bash
-# Stop automatically after 30 seconds
-apptainer run $AppPATH --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
-
-# Or stop immediately after the first valid plan
-apptainer run $AppPATH --alias lama-first domain.pddl problemx.pddl
-```
-
 ### Scalability & Solver Comparison
 
 To assess scalability, two larger instances of `problem2.pddl` were tested in **Fast Downward** with a **60s time limit**, comparing **`lama-first`** (satisficing) against **`seq-opt-lmcut`** (optimal A*):
@@ -204,6 +235,45 @@ To assess scalability, two larger instances of `problem2.pddl` were tested in **
 
 While `lama-first` solves both scaled instances in under **0.03s**, the optimal `seq-opt-lmcut` configuration hits the 60s timeout on both due to the combinatorial growth of the state space. Notably, `lama-first` produces a shorter plan on **Large** (45 steps) than on **Medium** (54 steps) because adding `p3` directly at `south-terrace` removes the extra picker travel required in Medium.
 
+## Environment Setup & Execution
+
+### Prerequisites (WSL / Ubuntu)
+- Python 3 + `planutils`
+- `apptainer` (for running Fast Downward container)
+- `unzip` (for installing VAL)
+
+### Installing `planutils`, Fast Downward, OPTIC, and VAL
+
+```bash
+# 1. Install planutils (if not already available)
+pip install planutils
+
+# 2. Install solvers and validator (if not already available)
+planutils install downward
+planutils install optic
+planutils install val
+```
+
+### Running Fast Downward (`seq-sat-lama-2011`)
+From the `problem{1, 2}/` directory:
+
+```bash
+AppPATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
+
+# Via Apptainer (if multiple planutils environments exist)
+apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem{1, 2}.pddl
+```
+
+*(Note: Because `seq-sat-lama-2011` is an anytime planner configured with `repeat_last=true`, it keeps searching after finding valid solutions until interrupted or hitting a timeout. Pass `--overall-time-limit <seconds>` to terminate automatically, or use `--alias lama-first` to stop immediately after the first valid plan:)*
+
+```bash
+# Stop automatically after 30 seconds
+apptainer run $AppPATH --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
+
+# Or stop immediately after the first valid plan
+apptainer run $AppPATH --alias lama-first domain.pddl problemx.pddl
+```
+
 ## Plan Validation (VAL)
 
 To formally verify that the generated classical plans respect all domain preconditions, effects, typing rules, and symbolic capacity constraints, all solutions for **Problem 1** and **Problem 2** were validated using **VAL** (`Validate`).
@@ -212,10 +282,10 @@ To formally verify that the generated classical plans respect all domain precond
 From the `problem1/` or `problem2/` directory, run VAL against the domain, problem, and generated plan file:
 
 ```bash
-VAL_PATH=/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Validate 
+VAL_PATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Validate 
 
 # Example validating the best plan for the specific problem
-$VAL_PATH domain.pddl problem[1-2].pddl sas_plan.x
+\$VAL_PATH domain.pddl problem{1, 2}.pddl sas_plan.{1,2,3,4}
 ```
 
 ---
@@ -297,7 +367,7 @@ Unlike the HTN solution (where `h-wheeled` stayed idle), the temporal plan coord
 From the `problem4/` directory, run OPTIC via Apptainer with `-N` and strip carriage returns (`\r`) so the output file renders cleanly:
 
 ```bash
-VALOptic=/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif
+VALOptic=$HOME/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif
 
 apptainer run $VALOptic -N domain.pddl problem4.pddl | tr -d '\r' > solution_problem4.txt
 ```
@@ -309,7 +379,7 @@ To validate the temporal plan with **VAL**, first strip OPTIC's header/summary l
 ```bash
 grep -E '^[0-9]+\.[0-9]+:' solution_problem4.txt > plan_p4_clean.txt
 
-/home/gianl/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Validate -v -t 0.001 domain.pddl problem4.pddl plan_p4_clean.txt
+\$VAL_PATH -v -t 0.001 domain.pddl problem4.pddl plan_p4_clean.txt
 ```
 
 ---
