@@ -12,7 +12,7 @@
 
 ## 👥 Authors 
 
-Gianluca Rota (gianluca.rota@studenti.unitn.it)
+Gianluca Rota — gianluca.rota@studenti.unitn.it
 
 ---
 
@@ -172,6 +172,9 @@ From the `problem[1-2]/` directory:
 ```bash
 AppPATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
 
+# Using planutils directly
+planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
+
 # Or directly via Apptainer (if multiple planutils environments exist)
 apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 ```
@@ -180,10 +183,10 @@ apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
 
 ```bash
 # Stop automatically after 30 seconds
-apptainer run $AppPATH --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
+apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
 
 # Or stop immediately after the first valid plan
-apptainer run $AppPATH --alias lama-first domain.pddl problem[1-2].pddl
+apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif --alias lama-first domain.pddl problem2.pddl
 ```
 
 ## Plan Validation (VAL)
@@ -319,8 +322,8 @@ vineyard_plansys2/
 - **Type Hierarchy Flattening (`domain.pddl`):** PlanSys2's PDDL parser triggered a `Cycle of types with "hauler"` error when parsing the `tracked-hauler / wheeled-hauler - hauler` subtype hierarchy. To preserve identical domain semantics while maintaining full compatibility with PlanSys2, the hierarchy was flattened into a single `hauler` type paired with an explicit predicate:
   - Added `(is-tracked ?h - hauler)` to `:predicates`.
   - Updated `move-hauler-steep` to accept `?h - hauler` and enforce `(over all (is-tracked ?h))` as a precondition.
-- **Single Parametric Action Node (`src/fake_action_node.cpp`):** Instead of duplicating nine nearly identical C++ source files, a single `FakeActionNode` class extending `plansys2::ActionExecutorClient` is used. At runtime, it receives the action name via command-line arguments, sanitizes hyphens (`-`) to underscores (`_`) to form a valid ROS 2 node name, logs progress in `25%` increments every `500ms`, and notifies completion with `finish(true, 1.0, ...)`.
-- **Monolithic Launch File (`launch/vineyard_launch.py`):** Includes `plansys2_bringup_launch_monolithic.py` passing `pddl/domain.pddl` as `model_file`, and spawns nine instances of `fake_action_node` — one for each durative action in the domain (`move-picker-flat`, `move-picker-steep`, `harvest-vineyard-row-on-trailer`, `move-hauler-flat`, `move-hauler-steep`, `load-crate-onto-trailer`, `unload-crate-from-trailer`, `wash-crate`, `unload-crate-into-tank`).
+  - **Single Parametric Action Node (`src/fake_action_node.cpp`):** Instead of duplicating nine nearly identical C++ source files, a single `FakeActionNode` class extending `plansys2::ActionExecutorClient` is used. At runtime, it receives the action name via command-line arguments, sanitizes hyphens (`-`) to underscores (`_`) to form a valid ROS 2 node name, logs progress in `25%` increments every `500ms`, and notifies completion with `finish(true, 1.0, ...)`. A fixed `~2s` simulated duration per action is used intentionally (instead of scaling via `get_planned_duration()`) to keep end to-end testing fast and practical.
+  - **Monolithic Launch File (`launch/vineyard_launch.py`):** Includes `plansys2_bringup_launch_monolithic.py` passing `pddl/domain.pddl` as `model_file`, and spawns nine instances of `fake_action_node` — one for each durative action in the domain (`move-picker-flat`, `move-picker-steep`, `harvest-vineyard-row-on-trailer`, `move-hauler-flat`, `move-hauler-steep`, `load-crate-onto-trailer`, `unload-crate-from-trailer`, `wash-crate`, `unload-crate-into-tank`).
 
 ### Build & Execution (WSL / Ubuntu)
 
