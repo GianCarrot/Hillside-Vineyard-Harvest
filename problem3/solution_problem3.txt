@@ -1,3 +1,470 @@
+PANDA - Planning and Acting in a Network Decomposition Architecture
+Believe us: It's great, it's fantastic!
+
+PANDA Copyright (C) 2014-2018 Gregor Behnke, Pascal Bercher, Thomas Geier, Kadir
+Dede, Daniel Höller, Kristof Mickeleit, Matthias Englert
+This program comes with ABSOLUTELY NO WARRANTY
+This is free software, and you are welcome to redistribute it under certain
+conditions; run PANDA with -license for details.
+
+Main Developers:
+- Gregor Behnke, http://www.uni-ulm.de/in/ki/behnke
+- Daniel Höller, http://www.uni-ulm.de/in/ki/hoeller
+
+With many thanks to various further contributors.
+Run PANDA with the command line argument -contributors for an extensive list.
+
+Run it with -help for more information like available options.
+
+
+PANDA was called with: "-parser hddl domain.hddl problem3.hddl"
+
+
+Planner Configuration
+=====================
+Domain: domain.hddl
+Problem: problem3.hddl
+Output: none
+
+Planning Configuration
+======================
+	printGeneralInformation : true
+	printAdditionalData     : true
+	random seed             : 42
+	time limit (in seconds) : none
+
+	external programs:
+
+
+	Parsing Configuration
+	---------------------
+	Parser                : HDDL Parser (Daniel's format)
+	Expand Sort Hierarchy : true
+	ClosedWordAssumption  : true
+	CompileSHOPMethods    : true
+	Eliminate Equality    : true
+	Strip Hybridity       : true
+	Reduce General Tasks  : true
+	
+	Preprocessing Configuration
+	---------------------------
+	Compile negative preconditions    : true
+	Compile unit methods              : false
+	Compile order in methods          : false
+	Compile initial plan              : true
+	Ensure Methods Have Last Task     : false
+	Split independent parameters      : true
+	Remove unnecessary predicates     : true
+	Expand choiceless abstract tasks  : true
+	Domain Cleanup                    : true
+	Convert to SAS+                   : false
+	Grounded Reachability Analysis    : Planning Graph (mutex-free)
+	Grounded Task Decomposition Graph : Two Way TDG
+	Iterate reachability analysis     : true
+	Ground domain                     : true
+	Iterate reachability analysis     : true
+	Stop directly after grounding     : false
+	
+	Progression-search Configuration
+	--------------------------------
+	Search Algorithm                 : AStarActionsType(2.0)
+	Heuristic                        : hhRC(hFF)
+	Abstract task selection strategy : random
+	
+	Post-processing Configuration
+	-----------------------------
+	search status
+	search result
+	timings
+	statistics
+#0 "00 global:01:problem"="problem3.hddl";"00 global:00:domain"="domain.hddl"
+Parsing domain ... done
+Preparing internal domain representation ... done.
+Initial domain
+	number of abstract tasks = 4
+	number of tasks = 15
+	number of decomposition methods = 16
+	number of predicates = 19
+	number of sorts = 12
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 11
+	number of constants = 30
+Compiling negative preconditions ... done.
+	number of abstract tasks = 4
+	number of tasks = 15
+	number of decomposition methods = 16
+	number of predicates = 38
+	number of sorts = 12
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 11
+	number of constants = 30
+Compiling split parameters ... done.
+	number of abstract tasks = 4
+	number of tasks = 15
+	number of decomposition methods = 16
+	number of predicates = 38
+	number of sorts = 12
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 11
+	number of constants = 30
+Lifted reachability analysis and domain cleanup ... done.
+	number of abstract tasks = 4
+	number of tasks = 15
+	number of decomposition methods = 16
+	number of predicates = 19
+	number of sorts = 12
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 11
+	number of constants = 30
+Grounded planning graph ... done in 101ms.
+	Number of Grounded Actions 77
+	Number of Grounded Literals 84
+	number of abstract tasks = 4
+	number of tasks = 15
+	number of decomposition methods = 16
+	number of predicates = 19
+	number of sorts = 12
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 11
+	number of constants = 30
+Two Way TDG ... done.
+	number of abstract tasks = 4
+	number of tasks = 15
+	number of decomposition methods = 16
+	number of predicates = 19
+	number of sorts = 12
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 11
+	number of constants = 30
+Grounding ... done.
+	number of abstract tasks = 15
+	number of tasks = 80
+	number of decomposition methods = 87
+	number of predicates = 87
+	number of sorts = 0
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 65
+	number of constants = 0
+Removing unnecessary predicates ... done.
+	number of abstract tasks = 15
+	number of tasks = 80
+	number of decomposition methods = 87
+	number of predicates = 45
+	number of sorts = 0
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 65
+	number of constants = 0
+Omitting lifted reachability analysis ... 
+Grounded planning graph ... done in 20ms.
+	Number of Grounded Actions 53
+	Number of Grounded Literals 33
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 45
+	number of sorts = 0
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Two Way TDG ... done.
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 45
+	number of sorts = 0
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Compiling expand choiceless abstract tasks ... done.
+	number of abstract tasks = 14
+	number of tasks = 67
+	number of decomposition methods = 70
+	number of predicates = 45
+	number of sorts = 0
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Compiling initial plan ... done.
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 45
+	number of sorts = 0
+	number of tasks in largest method = 16
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Removing unnecessary predicates ... done.
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 33
+	number of sorts = 0
+	number of tasks in largest method = 16
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Omitting lifted reachability analysis ... 
+Grounded planning graph ... done in 11ms.
+	Number of Grounded Actions 53
+	Number of Grounded Literals 33
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 33
+	number of sorts = 0
+	number of tasks in largest method = 16
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Two Way TDG ... done.
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 33
+	number of sorts = 0
+	number of tasks in largest method = 16
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Compiling expand choiceless abstract tasks ... done.
+	number of abstract tasks = 14
+	number of tasks = 67
+	number of decomposition methods = 70
+	number of predicates = 33
+	number of sorts = 0
+	number of tasks in largest method = 7
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Compiling initial plan ... done.
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 33
+	number of sorts = 0
+	number of tasks in largest method = 16
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Removing unnecessary predicates ... done.
+	number of abstract tasks = 15
+	number of tasks = 68
+	number of decomposition methods = 71
+	number of predicates = 33
+	number of sorts = 0
+	number of tasks in largest method = 16
+	number of primitive SHOP tasks = 0
+	number of epsilon methods = 0
+	number of primitive tasks = 53
+	number of constants = 0
+Tasks 53 - 0
+Domain is acyclic: true
+Domain is mostly acyclic: true
+Domain is regular: false
+Domain is tail recursive: true
+Domain is totally ordered: true
+Domain has last task in all methods: true
+Time remaining for planner 9223372036854774343ms
+Reducing flat domain ... done.
+ - Reduced number of operators from 65 to 53
+ - Reduced number of state-bits from 45 to 33
+Generating Relaxed Composition Model ...
+Calculating top down reachability ...
+ - Found 68 SCCs with up to 1 tasks.
+ - Reachability calculated in 3 ms.
+ - model has 124 operators
+ - model has 154 state features
+ - operators' mean count of (pre, add, del) = (2.67, 1.49, 0.52)
+ - effects' mean achiever count: 1.49
+ - effects' mean consumer count: 2.67
+
+Searching with 
+ - Priority Queue search routine
+ - A-Star search
+ - HTN heuristic:hhRelataxedComposition-with-hFF-EQ
+ - Abstract task choice: randomly
+ - time limit for search is 2147483647 sec
+
+Starting priority queue search
+Found solution 1 length 54
+Number of nodes in final fringe: 23
+Generated search nodes (total): 404
+Search time: 42 ms
+
+Found a solution:
+__top_4 @ __artificialTopCompilation__top_4
+load-crate-onto-trailer[h-tracked,tr1,c1,cellar-yard,n0,n1]
+m_deliver_variety[?v=r-n1,?p=p2,?n1=n1,?l_hall=fermentation-hall,?c=c1,?l_row=north-terrace,?n=n0,?h=h-tracked,?tr=tr1,?var=nebbiolo,?t=t1] @ deliver_variety[p2,r-n1,nebbiolo,north-terrace,h-tracked,tr1,c1,t1,fermentation-hall]
+m_picker_here[?l=north-terrace,?p=p2] @ get_picker_to[p2,north-terrace]
+noop-picker[p2,north-terrace]
+m_hauler_flat_then_steep[?l1=cellar-yard,?l=north-terrace,?l2=junction,?h=h-tracked] @ get_hauler_to[h-tracked,north-terrace]
+move-hauler-flat[h-tracked,cellar-yard,junction]
+move-hauler-steep[h-tracked,junction,north-terrace]
+unload-crate-from-trailer[h-tracked,tr1,c1,north-terrace,n0,n1]
+harvest-vineyard-row[p2,r-n1,north-terrace,nebbiolo,c1]
+load-crate-onto-trailer[h-tracked,tr1,c1,north-terrace,n0,n1]
+m_hauler_steep_then_flat[?l=fermentation-hall,?l1=north-terrace,?l2=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+move-hauler-steep[h-tracked,north-terrace,junction]
+move-hauler-flat[h-tracked,junction,fermentation-hall]
+unload-crate-into-tank[h-tracked,tr1,c1,t1,fermentation-hall,nebbiolo]
+m_hauler_2_flat[?l=wash-station,?h=h-tracked,?l2=junction,?l1=fermentation-hall] @ get_hauler_to[h-tracked,wash-station]
+move-hauler-flat[h-tracked,fermentation-hall,junction]
+move-hauler-flat[h-tracked,junction,wash-station]
+wash-crate[h-tracked,tr1,c1,wash-station]
+m_deliver_variety[?v=r-v1,?p=p1,?n1=n1,?l_hall=fermentation-hall,?c=c1,?l_row=valley-plot,?n=n0,?h=h-tracked,?tr=tr1,?var=barbera,?t=t2] @ deliver_variety[p1,r-v1,barbera,valley-plot,h-tracked,tr1,c1,t2,fermentation-hall]
+m_picker_here[?l=valley-plot,?p=p1] @ get_picker_to[p1,valley-plot]
+noop-picker[p1,valley-plot]
+m_hauler_2_flat[?l=valley-plot,?h=h-tracked,?l2=junction,?l1=wash-station] @ get_hauler_to[h-tracked,valley-plot]
+move-hauler-flat[h-tracked,wash-station,junction]
+move-hauler-flat[h-tracked,junction,valley-plot]
+unload-crate-from-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+harvest-vineyard-row[p1,r-v1,valley-plot,barbera,c1]
+load-crate-onto-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+m_hauler_2_flat[?l=fermentation-hall,?h=h-tracked,?l2=junction,?l1=valley-plot] @ get_hauler_to[h-tracked,fermentation-hall]
+move-hauler-flat[h-tracked,valley-plot,junction]
+move-hauler-flat[h-tracked,junction,fermentation-hall]
+unload-crate-into-tank[h-tracked,tr1,c1,t2,fermentation-hall,barbera]
+m_hauler_2_flat[?l=wash-station,?h=h-tracked,?l2=junction,?l1=fermentation-hall] @ get_hauler_to[h-tracked,wash-station]
+move-hauler-flat[h-tracked,fermentation-hall,junction]
+move-hauler-flat[h-tracked,junction,wash-station]
+wash-crate[h-tracked,tr1,c1,wash-station]
+m_deliver_variety[?v=r-v2,?p=p1,?n1=n1,?l_hall=fermentation-hall,?c=c1,?l_row=valley-plot,?n=n0,?h=h-tracked,?tr=tr1,?var=dolcetto,?t=t2] @ deliver_variety[p1,r-v2,dolcetto,valley-plot,h-tracked,tr1,c1,t2,fermentation-hall]
+m_picker_here[?l=valley-plot,?p=p1] @ get_picker_to[p1,valley-plot]
+noop-picker[p1,valley-plot]
+m_hauler_2_flat[?l=valley-plot,?h=h-tracked,?l2=junction,?l1=wash-station] @ get_hauler_to[h-tracked,valley-plot]
+move-hauler-flat[h-tracked,wash-station,junction]
+move-hauler-flat[h-tracked,junction,valley-plot]
+unload-crate-from-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+harvest-vineyard-row[p1,r-v2,valley-plot,dolcetto,c1]
+load-crate-onto-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+m_hauler_2_flat[?l=fermentation-hall,?h=h-tracked,?l2=junction,?l1=valley-plot] @ get_hauler_to[h-tracked,fermentation-hall]
+move-hauler-flat[h-tracked,valley-plot,junction]
+move-hauler-flat[h-tracked,junction,fermentation-hall]
+unload-crate-into-tank[h-tracked,tr1,c1,t2,fermentation-hall,dolcetto]
+m_hauler_2_flat[?l=wash-station,?h=h-tracked,?l2=junction,?l1=fermentation-hall] @ get_hauler_to[h-tracked,wash-station]
+move-hauler-flat[h-tracked,fermentation-hall,junction]
+move-hauler-flat[h-tracked,junction,wash-station]
+wash-crate[h-tracked,tr1,c1,wash-station]
+m_deliver_variety[?v=r-s1,?p=p2,?n1=n1,?l_hall=fermentation-hall,?c=c1,?l_row=south-terrace,?n=n0,?h=h-tracked,?tr=tr1,?var=moscato,?t=t3] @ deliver_variety[p2,r-s1,moscato,south-terrace,h-tracked,tr1,c1,t3,fermentation-hall]
+m_picker_2_steep[?l=south-terrace,?l2=junction,?l1=north-terrace,?p=p2] @ get_picker_to[p2,south-terrace]
+move-picker-steep[p2,north-terrace,junction]
+move-picker-steep[p2,junction,south-terrace]
+m_hauler_flat_then_steep[?l1=wash-station,?l=south-terrace,?l2=junction,?h=h-tracked] @ get_hauler_to[h-tracked,south-terrace]
+move-hauler-flat[h-tracked,wash-station,junction]
+move-hauler-steep[h-tracked,junction,south-terrace]
+unload-crate-from-trailer[h-tracked,tr1,c1,south-terrace,n0,n1]
+harvest-vineyard-row[p2,r-s1,south-terrace,moscato,c1]
+load-crate-onto-trailer[h-tracked,tr1,c1,south-terrace,n0,n1]
+m_hauler_steep_then_flat[?l=fermentation-hall,?l1=south-terrace,?l2=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+move-hauler-steep[h-tracked,south-terrace,junction]
+move-hauler-flat[h-tracked,junction,fermentation-hall]
+unload-crate-into-tank[h-tracked,tr1,c1,t3,fermentation-hall,moscato]
+m_hauler_2_flat[?l=wash-station,?h=h-tracked,?l2=junction,?l1=fermentation-hall] @ get_hauler_to[h-tracked,wash-station]
+move-hauler-flat[h-tracked,fermentation-hall,junction]
+move-hauler-flat[h-tracked,junction,wash-station]
+wash-crate[h-tracked,tr1,c1,wash-station]
+m_hauler_2_flat[?l=cellar-yard,?h=h-tracked,?l2=junction,?l1=wash-station] @ get_hauler_to[h-tracked,cellar-yard]
+move-hauler-flat[h-tracked,wash-station,junction]
+move-hauler-flat[h-tracked,junction,cellar-yard]
+unload-crate-from-trailer[h-tracked,tr1,c1,cellar-yard,n0,n1]
+m_hauler_here[?l=cellar-yard,?h=h-wheeled] @ get_hauler_to[h-wheeled,cellar-yard]
+noop-hauler[h-wheeled,cellar-yard]
+It contains 77 modifications, including 54 actions.
+Panda says: SOLUTION
+============ global ============
+randomseed     = 42
+peak memory    = 24347560
+planner result = SOLUTION
+============ properties ============
+acyclic                  = true
+mostly acyclic           = true
+regular                  = false
+tail recursive           = true
+totally ordered          = true
+last task in all methods = true
+============ problem ============
+number of constants                  = 0
+number of predicates                 = 33
+number of actions                    = 68
+number of abstract actions           = 15
+number of primitive actions          = 53
+number of methods                    = 71
+number of primitive shop actions     = 0
+number of primitive non-shop actions = 53
+size of largest method               = 16
+average method size                  = 2
+============ progression ============
+status                 = solved
+aStar                  = 1
+heuristic              = hhRelataxedComposition-with-hFF-EQ
+numSearchNodes         = 404
+numPrimTasks           = 54
+numShopTasks           = 0
+numDecompositions      = 23
+findShortestPlan       = 0
+foundShortestPlanAfter = 34
+foundFirstPlanAfter    = 35
+foundPlans             = 1
+
+----------------- TIMINGS -----------------
+============ total ============
+total = 1562
+============ parsing ============
+total                         = 621
+file parser                   = 314
+sort expansion                = 151
+closed world assumption       = 74
+inherit preconditions         = 0
+shop methods                  = 3
+eliminate identical variables = 39
+strip domain of hybridity     = 3
+flatten formula               = 36
+============ preprocessing ============
+total                                      = 775
+compile negative preconditions             = 33
+compile unit methods                       = 0
+split parameter                            = 35
+expand choiceless abstract tasks           = 37
+compile methods with identical tasks       = 0
+removing unnecessary predicates            = 61
+lifted reachabiltiy analysis               = 52
+grounded planning graph analysis           = 253
+grounded task decomposition graph analysis = 203
+grounding                                  = 77
+create artificial top task                 = 6
+============ progression ============
+searchTime = 36
+
+#1 "30 problem:05:number of primitive actions"="53";"30 problem:01:number of constants"="0";"30 problem:04:number of abstract actions"="15";"02 properties:04:tail recursive"="true";"30 progression:04:numSearchNodes"="404";"30 progression:06:numPrimTasks"="54";"00 global:80:peak memory"="24347560";"30 progression:93:foundFirstPlanAfter"="35";"02 properties:02:mostly acyclic"="true";"30 problem:06:number of methods"="71";"30 problem:07:number of primitive shop actions"="0";"02 properties:05:totally ordered"="true";"02 properties:06:last task in all methods"="true";"30 problem:03:number of actions"="68";"30 problem:08:number of primitive non-shop actions"="53";"30 problem:02:number of predicates"="33";"30 progression:01:status"="solved";"30 progression:03:heuristic"="hhRelataxedComposition-with-hFF-EQ";"30 problem:10:average method size"="2";"02 properties:03:regular"="false";"30 problem:09:size of largest method"="16";"30 progression:08:numDecompositions"="23";"00 global:90:planner result"="SOLUTION";"02 properties:01:acyclic"="true";"30 progression:02:aStar"="1";"30 progression:92:foundShortestPlanAfter"="34";"00 global:02:randomseed"="42";"30 progression:07:numShopTasks"="0";"30 progression:91:findShortestPlan"="0";"30 progression:94:foundPlans"="1";"01 parsing:01:file parser"="314";"01 parsing:08:flatten formula"="36";"02 preprocessing:07:compile methods with identical tasks"="0";"01 parsing:07:strip domain of hybridity"="3";"02 preprocessing:08:removing unnecessary predicates"="61";"01 parsing:03:closed world assumption"="74";"02 preprocessing:11:lifted reachabiltiy analysis"="52";"01 parsing:02:sort expansion"="151";"01 parsing:00:total"="621";"30 progression:01:searchTime"="36";"01 parsing:04:inherit preconditions"="0";"02 preprocessing:01:compile negative preconditions"="33";"00 total:00:total"="1562";"02 preprocessing:12:grounded planning graph analysis"="253";"02 preprocessing:02:compile unit methods"="0";"02 preprocessing:23:grounded task decomposition graph analysis"="203";"02 preprocessing:04:split parameter"="35";"01 parsing:05:shop methods"="3";"01 parsing:06:eliminate identical variables"="39";"02 preprocessing:05:expand choiceless abstract tasks"="37";"02 preprocessing:00:total"="775";"02 preprocessing:99:create artificial top task"="6";"02 preprocessing:84:grounding"="77"
 SOLUTION SEQUENCE
 0: load-crate-onto-trailer(h-tracked,tr1,c1,cellar-yard,n0,n1)
 1: noop-picker(p2,north-terrace)

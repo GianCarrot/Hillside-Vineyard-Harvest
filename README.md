@@ -170,7 +170,7 @@ Despite the higher structural complexity of the extended scenario, which introdu
 From the `problem[1-2]/` directory:
 
 ```bash
-`AppPATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif`
+AppPATH = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
 
 # Using planutils directly
 planutils run downward -- --alias seq-sat-lama-2011 domain.pddl problem[1-2].pddl
@@ -221,7 +221,7 @@ The **HTN** solver generates a valid **54-step** plan (`solution_problem3.txt`, 
 | **Crates Used** | `c1`, `c2` | `c1` |
 | **Haulers Used** | `h-tracked` | `h-tracked` (+ idle `h-wheeled`) |
 | **Wash Cycles** | 2 | 4 |
-| **No-op Actions** | — | 4 (`3 noop-picker`, `1 noop-hauler`) |
+| **No-op Actions** | 0 | 4 (`3 noop-picker`, `1 noop-hauler`) |
 
 As expected in satisficing HTN planning, the solver prioritizes **hierarchical validity** over global plan optimization. Unlike Fast Downward's anytime refinement (`seq-sat-lama-2011`), which actively minimizes action count, the HTN planner accepts the first decomposition that satisfies all compound tasks and domain constraints:
 
@@ -234,11 +234,11 @@ As expected in satisficing HTN planning, the solver prioritizes **hierarchical v
 - **Observed Sub-optimality:** Relying exclusively on `c1` and `h-tracked` introduces redundant travel across `junction` and forces four separate trips to the `wash-station`. These inefficiencies reflect the trade-off between **explicit procedural control** in HDDL methods and **automated optimization** in classical/temporal planners.
 
 ### Execution (WSL / Ubuntu)
-From the `problem3/` directory, run the HTN planner on the HDDL domain and problem files:
+From the `problem3/` directory, run the PANDA HTN planner on the HDDL domain and problem files:
 
 ```bash
 # Example using pandaPI via planutils
-planutils run pandapi domain.hddl problem3.hddl > solution_problem3.txt
+java -jar PANDA.jar -parser hddl domain.hddl problem3.hddl > solution_problem3.txt
 ```
 
 ---
@@ -282,7 +282,9 @@ Unlike the HTN solution (where `h-wheeled` stayed idle), the temporal plan coord
 From the `problem4/` directory, run OPTIC via Apptainer with `-N` and strip carriage returns (`\r`) so the output file renders cleanly:
 
 ```bash
-apptainer run /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif -N domain.pddl problem4.pddl | tr -d '\r' > solution_problem4.txt
+VALOptic = /home/gianl/.local/lib/python3.14/site-packages/planutils/packages/optic/optic.sif
+
+apptainer run $VALOptic -N domain.pddl problem4.pddl | tr -d '\r' > solution_problem4.txt
 ```
 
 ---
