@@ -118,7 +118,7 @@ Hillside-Vineyard-Harvest/
                 │   └── vineyard_launch.py
                 ├── pddl/
                 │   ├── domain.pddl
-                │   └── problem5.pddl
+                │   └── problem5_copy_of_problem4.pddl
                 └── src/
                     └── fake_action_node.cpp
 ```
@@ -401,16 +401,17 @@ During development, the package lives inside a standard ROS 2 workspace (`proble
 
 ```text
 vineyard_plansys2/
-├── CMakeLists.txt              # Build configuration linking ROS 2 & PlanSys2 targets
-├── package.xml                 # Package metadata and dependencies
+├── CMakeLists.txt                       # Build configuration linking ROS 2 & PlanSys2 targets
+├── package.xml                          # Package metadata and dependencies
 ├── pddl/
-│   └── domain.pddl             # PlanSys2-compatible temporal PDDL domain
+│   ├── domain.pddl                      # PlanSys2-compatible temporal PDDL domain
+│   └── problem5_copy_of_problem4.pddl   # Reference temporal PDDL problem instance
 ├── launch/
-│   └── vineyard_launch.py      # Monolithic launch file starting PlanSys2 + 9 action nodes
+│   └── vineyard_launch.py               # Monolithic launch file starting PlanSys2 + 9 action nodes
 ├── src/
-│   └── fake_action_node.cpp    # Parametric C++ ActionExecutorClient for all actions
-├── config/                     # Optional configuration files
-└── include/                    # Package header directory
+│   └── fake_action_node.cpp             # Parametric C++ ActionExecutorClient for all actions
+├── config/                              # Optional configuration files
+└── include/                             # Package header directory
 ```
 
 ### Domain Adaptations & Node Logic
