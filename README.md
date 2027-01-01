@@ -39,6 +39,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Prerequisites (WSL / Ubuntu)](#prerequisites-wsl--ubuntu)
     - [Installing `planutils`, Fast Downward, OPTIC, and VAL](#installing-planutils-fast-downward-optic-and-val)
     - [Running Fast Downward (`seq-sat-lama-2011`)](#running-fast-downward-seq-sat-lama-2011)
+    - [Reproducing the Scalability Tests (WSL / Ubuntu)](#reproducing-the-scalability-tests-wsl--ubuntu)
   - [Plan Validation (VAL)](#plan-validation-val)
     - [Execution (WSL / Ubuntu)](#execution-wsl--ubuntu)
   - [HTN Planning (HDDL)](#htn-planning-hddl)
@@ -208,7 +209,7 @@ The first solution (`sas_plan.1`, produced by `lazy_greedy`) focuses on reaching
 
 ### Results Analysis
 
-Fast Downward (`seq-sat-lama-2011`) generated four progressively improved plans for `problem2.pddl`, cutting the total cost from **62** down to **39 steps** (a **37.1% reduction**). All four solutions were formally verified as valid by **VAL**:
+Fast Downward (`seq-sat-lama-2011`, executed with a **60s time limit** for reproducibility since `repeat_last=true` keeps searching indefinitely) generated four progressively improved plans for `problem2.pddl`, cutting the total cost from **62** down to **39 steps** (a **37.1% reduction**). All four solutions were formally verified as valid by **VAL**:
 
 | Plan File | Plan Cost / Length | Improvement vs. Initial | VAL Status | Final Value |
 | :--- | :---: | :---: | :---: | :---: |
@@ -239,7 +240,7 @@ While `lama-first` solves both scaled instances in under **0.03s**, the optimal 
 
 ### Prerequisites (WSL / Ubuntu)
 - Python 3 + `planutils`
-- `apptainer` (for running Fast Downward container)
+- `apptainer` (for running the Fast Downward container)
 - `unzip` (for installing VAL)
 
 ### Installing `planutils`, Fast Downward, OPTIC, and VAL
@@ -255,23 +256,41 @@ planutils install val
 ```
 
 ### Running Fast Downward (`seq-sat-lama-2011`)
-From the `problem{1, 2}/` directory:
+From the `problem1/` or `problem2/` directory, set the Apptainer image path and run Fast Downward:
 
 ```bash
 AppPATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
 
-# Via Apptainer (if multiple planutils environments exist)
-apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem{1, 2}.pddl
+# Problem 1
+timeout 60 apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem1.pddl
+
+# Problem 2
+timeout 60 apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem2.pddl
 ```
 
-*(Note: Because `seq-sat-lama-2011` is an anytime planner configured with `repeat_last=true`, it keeps searching after finding valid solutions until interrupted or hitting a timeout. Pass `--overall-time-limit <seconds>` to terminate automatically, or use `--alias lama-first` to stop immediately after the first valid plan:)*
+*(Note: Because `seq-sat-lama-2011` is an anytime planner configured with `repeat_last=true`, it keeps searching after finding valid solutions until interrupted. Prefixing the command with `timeout 60` ensures reproducible runs without manual `Ctrl+C` interruption. Alternatively, use `--alias lama-first` to stop immediately after the first valid plan:)*
 
 ```bash
-# Stop automatically after 30 seconds
-apptainer run $AppPATH --overall-time-limit 30 --alias seq-sat-lama-2011 domain.pddl problem2.pddl
+apptainer run $AppPATH --alias lama-first domain.pddl problem1.pddl
+```
 
-# Or stop immediately after the first valid plan
-apptainer run $AppPATH --alias lama-first domain.pddl problemx.pddl
+### Reproducing the Scalability Tests (WSL / Ubuntu)
+From the `problem2/` directory, run Fast Downward with a **60s budget** (`timeout 60`) for each instance and solver configuration. Passing `--plan-file` redirects plan output to `scalability/` so that the existing `sas_plan.*` files in `problem2/` are preserved:
+
+```bash
+# Medium instance
+timeout 60 apptainer run $AppPATH --alias lama-first \
+  --plan-file scalability/plan_medium_lama.txt domain.pddl scalability/problem2_medium.pddl > scalability/log_medium_lama.txt
+
+timeout 60 apptainer run $AppPATH --alias seq-opt-lmcut \
+  --plan-file scalability/plan_medium_opt.txt domain.pddl scalability/problem2_medium.pddl > scalability/log_medium_opt.txt
+
+# Large instance
+timeout 60 apptainer run $AppPATH --alias lama-first \
+  --plan-file scalability/plan_large_lama.txt domain.pddl scalability/problem2_large.pddl > scalability/log_large_lama.txt
+
+timeout 60 apptainer run $AppPATH --alias seq-opt-lmcut \
+  --plan-file scalability/plan_large_opt.txt domain.pddl scalability/problem2_large.pddl > scalability/log_large_opt.txt
 ```
 
 ## Plan Validation (VAL)
@@ -282,10 +301,10 @@ To formally verify that the generated classical plans respect all domain precond
 From the `problem1/` or `problem2/` directory, run VAL against the domain, problem, and generated plan file:
 
 ```bash
-VAL_PATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Validate 
+VAL_PATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Validate
 
-# Example validating the best plan for the specific problem
-\$VAL_PATH domain.pddl problem{1, 2}.pddl sas_plan.{1,2,3,4}
+# Example validating the generated plans
+$VAL_PATH domain.pddl problem{1,2}.pddl sas_plan.{1,2,3,4}
 ```
 
 ---
