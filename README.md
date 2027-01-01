@@ -417,7 +417,7 @@ The temporal planning is integrated into a robotic execution framework using **R
 - **OS / Environment:** WSL2 running Ubuntu 26.04 ("Lyrical")
 - **Framework:** ROS 2 + PlanSys2 (`plansys2_bringup`, `plansys2_terminal`, `plansys2_executor`, `plansys2_domain_expert`, `plansys2_problem_expert`, `plansys2_planner`, `plansys2_bt_actions`, `plansys2_msgs`, `rclcpp`)
 - **Build System:** `colcon` (`ament_cmake` with `CMake >= 3.10`)
-- **Planner Backend:** **KAIROS** (`plansys2/KairosPlanSolver`, default timeout: `15s`)[cite: 35]
+- **Planner Backend:** **KAIROS** (`plansys2/KairosPlanSolver`, default timeout: `15s`)
 
 *(Note: On this ROS 2 release, `ament_target_dependencies` has been deprecated/removed in favor of standard CMake `target_link_libraries` with explicit targets.)*
 
