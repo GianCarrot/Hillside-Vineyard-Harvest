@@ -313,35 +313,36 @@ $VAL_PATH domain.pddl problem{1,2}.pddl sas_plan.{1,2,3,4}
 
 ## HTN Planning (HDDL)
 
-- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks (`deliver_variety`, `ensure_crate_ready`, `get_hauler_to`, `get_picker_to`), ordered subtasks (`totally ordered = true`), and domain methods grounded on the same physical and hygiene constraints as the trailer-extended formulation.
+- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks (`deliver_variety`, `ensure_crate_ready`, `finalize_crate`, `get_hauler_to`, `get_picker_to`), ordered subtasks (`totally ordered = true`), and domain methods grounded on the same physical and hygiene constraints as the trailer-extended formulation.
 - **Loop-Free Navigation (No `noop` Actions):** Replaces explicit `noop-picker` and `noop-hauler` actions with empty base-case methods (`m_picker_already_there`, `m_hauler_already_there`) and cycle-prevention bookkeeping (`mark-*-visited` / `unmark-*-visited`).
-- **Valid vs. Optimal:** Generates a valid plan of **120 primitive actions** (`solution_problem3.txt`, out of 169 modifications including 49 decompositions) that fulfills all tank recipes (`nebbiolo`, `barbera`, `dolcetto`, `moscato`) and returns both haulers to `cellar-yard`.
+- **Complete Goal Satisfaction (`finalize_crate`):** After all four deliveries, `finalize_crate` ensures every crate ends clean, empty, and unloaded on the ground at `cellar-yard`, matching the full final goal of `problem2.pddl`.
+- **Valid vs. Optimal:** Generates a valid plan of **132 primitive actions** (`solution_problem3.txt`, out of 187 modifications including 55 decompositions) that fulfills all tank recipes (`nebbiolo`, `barbera`, `dolcetto`, `moscato`), cleans and unloads `c1` at `cellar-yard`, and leaves both haulers and both clean crates at `cellar-yard`.
 
 ### Results Analysis
 
-Using A* search with the `hhRelataxedComposition-with-hFF-EQ` heuristic, **PANDA** solves the instance in **684 ms** of search time (**2,639 ms** total, **20,998** search nodes, **133.3 MB** peak memory):
+Using A* search with the `hhRelataxedComposition-with-hFF-EQ` heuristic, **PANDA** solves the instance in **1,282 ms** of search time (**3,360 ms** total, **37,623** search nodes, **265.7 MB** peak memory):
 
 | Metric | Classical PDDL (`problem2`, best) | HTN / HDDL (`problem3`) |
 | :--- | :---: | :---: |
-| **Plan Length** | **39 actions** | 120 primitive actions* |
-| **Crates Used** | `c1`, `c2` | `c2` |
+| **Plan Length** | **39 actions** | 132 primitive actions* (46 domain) |
+| **Crates Used** | `c1`, `c2` | `c1` (with `c2` idle at `cellar-yard`) |
 | **Haulers Used** | `h-tracked` | `h-tracked` (+ parked `h-wheeled`) |
-| **Wash Cycles** | 2 | 3 |
+| **Wash Cycles** | 2 | 4 |
 | **No-op Actions** | 0 | 0 (empty subtasks replace `noop`) |
 
-*\*Includes `mark-*-visited`, `unmark-*-visited`, and internal PANDA `SHOP_method..._precondition` checks.*
+*\*Breakdown of the 132 primitive actions reported by PANDA: **46 actual domain actions**, **28 cycle-prevention bookkeeping actions** (`mark-*-visited` / `unmark-*-visited`), and **58 internal `SHOP_method..._precondition` checks**.*
 
-> **Why `SHOP_method..._precondition` appears in the plan:** Following the **SHOP** (*Simple Hierarchical Ordered Planner*) paradigm, HDDL methods declare explicit state preconditions. During parsing, PANDA enables `CompileSHOPMethods` to translate each method precondition into a dummy primitive action placed at the start of its subtasks. This lets the progression search verify method applicability using the same mechanism as regular primitive actions, which increases the reported total of 120 actions.
+> **Why `SHOP_method..._precondition` appears in the plan:** Following the **SHOP** (*Simple Hierarchical Ordered Planner*) paradigm, HDDL methods declare explicit state preconditions. During parsing, PANDA enables `CompileSHOPMethods` to translate each method precondition into a dummy primitive action placed at the start of its subtasks. This lets the progression search verify method applicability using the same mechanism as regular primitive actions, which increases the reported total of 132 actions.
 
 As expected in satisficing HTN planning, the solver prioritizes **hierarchical validity** over global plan optimization. Unlike Fast Downward's anytime refinement (`seq-sat-lama-2011`), which actively minimizes action count, the HTN planner accepts the first decomposition that satisfies all compound tasks and domain constraints:
 
-- **Harvest Sequence:** Using a single crate (`c2`) and a single hauler (`h-tracked` with `tr1`), the plan executes four sequential cycles:
+- **Harvest and Finalization Sequence:** Using a single crate (`c1`) and a single hauler (`h-tracked` with `tr1`), the plan executes four sequential delivery cycles followed by final crate sanitization and unloading:
   1. `nebbiolo` from `r-n1` (`north-terrace`, picked by `p2`) → `t1` → `wash-station`
   2. `barbera` from `r-v1` (`valley-plot`, picked by `p1`) → `t2` → `wash-station`
   3. `dolcetto` from `r-v2` (`valley-plot`, picked by `p1`) → `t2` → `wash-station`
-  4. `moscato` from `r-s1` (`south-terrace`, picked by `p2`) → `t3`
-- **Final State:** After unloading `moscato` into `t3`, `h-tracked` returns to `cellar-yard` via `junction`, while `h-wheeled` remains parked there throughout the mission (`m_hauler_already_there`).
-- **Observed Sub-optimality:** Relying exclusively on `c2` and `h-tracked` introduces redundant travel across `junction` and forces three separate trips to `wash-station`. These inefficiencies reflect the trade-off between **explicit procedural control** in HDDL methods and **automated optimization** in classical/temporal planners.
+  4. `moscato` from `r-s1` (`south-terrace`, picked by `p1`) → `t3` → `wash-station` → `cellar-yard` (unloaded clean)
+- **Final State:** After unloading `moscato` into `t3`, `m_finalize_crate_dirty_on_trailer` takes `c1` to `wash-station`, washes it, returns to `cellar-yard`, and unloads it onto the ground. `c2` remains clean and unloaded at `cellar-yard` (`m_finalize_crate_done`), while both `h-tracked` and `h-wheeled` end parked there (`m_hauler_already_there`).
+- **Observed Sub-optimality:** Relying exclusively on `c1` and `h-tracked` introduces redundant travel across `junction` and forces four separate trips to `wash-station`. These inefficiencies reflect the trade-off between **explicit procedural control** in HDDL methods and **automated optimization** in classical/temporal planners.
 
 ### Execution (WSL / Ubuntu)
 From the `problem3/` directory, run the PANDA HTN planner on the HDDL domain and problem files:
@@ -373,13 +374,13 @@ Each action is assigned a proportional duration (abstract time units, roughly co
 
 ### Results Analysis
 
-**OPTIC** was selected for its native support of PDDL 2.1 `:durative-actions`, its integration with `planutils` / `Apptainer`, and the `-N` flag for fast satisficing runs. It evaluated **11,674 states** and produced a valid concurrent plan in **12.34s** with a total makespan of **473.046** time units:
+**OPTIC** was selected for its native support of PDDL 2.1 `:durative-actions`, its integration with `planutils` / `Apptainer`, and the `-N` flag for fast satisficing runs. It evaluated **11,674 states** and produced a valid concurrent plan in **12.15s** with a total makespan of **473.046** time units:
 
 | Metric | Value |
 | :--- | :---: |
 | **Planner** | OPTIC (`-N`) |
 | **States Evaluated** | 11674 |
-| **Search Time** | **12.34s** |
+| **Search Time** | **12.15s** |
 | **Makespan (Cost)** | **473.046** |
 | **Haulers Used** | `h-tracked`, `h-wheeled` |
 | **Crates Used** | `c1`, `c2` |
@@ -416,7 +417,7 @@ The temporal planning is integrated into a robotic execution framework using **R
 - **OS / Environment:** WSL2 running Ubuntu 26.04 ("Lyrical")
 - **Framework:** ROS 2 + PlanSys2 (`plansys2_bringup`, `plansys2_terminal`, `plansys2_executor`, `plansys2_domain_expert`, `plansys2_problem_expert`, `plansys2_planner`, `plansys2_bt_actions`, `plansys2_msgs`, `rclcpp`)
 - **Build System:** `colcon` (`ament_cmake` with `CMake >= 3.10`)
-- **Planner Backend:** **KAIROS** (`plansys2/KairosPlanSolver`, default timeout: `15s`)
+- **Planner Backend:** **KAIROS** (`plansys2/KairosPlanSolver`, default timeout: `15s`)[cite: 35]
 
 *(Note: On this ROS 2 release, `ament_target_dependencies` has been deprecated/removed in favor of standard CMake `target_link_libraries` with explicit targets.)*
 
@@ -431,7 +432,7 @@ vineyard_plansys2/
 │   ├── domain.pddl                      # PlanSys2-compatible temporal PDDL domain
 │   └── problem4_ROS.pddl                # Reference temporal PDDL problem instance
 ├── launch/
-│   ├── commands.txt                     # Scripted instances, predicates, and full goal for PlanSys2
+│   ├── commands.txt                     # Scripted instances, predicates, goal, get plan, run & check
 │   └── vineyard_launch.py               # Monolithic launch file starting PlanSys2 + 9 action nodes
 ├── src/
 │   └── fake_action_node.cpp             # Parametric C++ ActionExecutorClient for all actions
@@ -440,42 +441,44 @@ vineyard_plansys2/
 ```
 
 ### Domain Adaptations & Node Logic
+
 - **Type Hierarchy Flattening (`domain.pddl`):** PlanSys2's PDDL parser triggered a `Cycle of types with "hauler"` error when parsing the `tracked-hauler / wheeled-hauler - hauler` subtype hierarchy. To preserve identical domain semantics while maintaining full compatibility with PlanSys2, the hierarchy was flattened into a single `hauler` type paired with an explicit predicate:
   - Added `(is-tracked ?h - hauler)` to `:predicates`.
   - Updated `move-hauler-steep` to accept `?h - hauler` and enforce `(over all (is-tracked ?h))` as a precondition.
-  - **Single Parametric Action Node (`src/fake_action_node.cpp`):** Instead of duplicating nine nearly identical C++ source files, a single `FakeActionNode` class extending `plansys2::ActionExecutorClient` is used. At runtime, it receives the action name via command-line arguments, sanitizes hyphens (`-`) to underscores (`_`) to form a valid ROS 2 node name, logs progress in `25%` increments every `500ms`, and notifies completion with `finish(true, 1.0, ...)`. A fixed `~2s` simulated duration per action is used intentionally (instead of scaling via `get_planned_duration()`) to keep end to-end testing fast and practical.
-  - **Monolithic Launch File (`launch/vineyard_launch.py`):** Includes `plansys2_bringup_launch_monolithic.py` passing `pddl/domain.pddl` as `model_file`, and spawns nine instances of `fake_action_node` — one for each durative action in the domain (`move-picker-flat`, `move-picker-steep`, `harvest-vineyard-row-on-trailer`, `move-hauler-flat`, `move-hauler-steep`, `load-crate-onto-trailer`, `unload-crate-from-trailer`, `wash-crate`, `unload-crate-into-tank`).
+- **Single Parametric Action Node (`src/fake_action_node.cpp`):** Instead of duplicating nine nearly identical C++ source files, a single `FakeActionNode` class extending `plansys2::ActionExecutorClient` is used. At runtime, it:
+  - receives the action name via command-line arguments and sanitizes hyphens (`-`) to underscores (`_`) to form a valid ROS 2 node name (`<action>_action_node`);
+  - logs progress in `25%` increments via `send_feedback()` and notifies completion with `finish(true, 1.0, ...)`, taking `~1s` per action (`~200ms` per step) in the recorded run to keep end-to-end testing fast (instead of scaling via `get_planned_duration()`);
+  - overrides `on_deactivate()` to reset progress cleanly if an action is cancelled/deactivated by the executor;
+  - exposes an optional `fail_action` boolean parameter (default: `false`) to simulate controlled failures midway through execution (`progress >= 50%`).
+- **Monolithic Launch File (`launch/vineyard_launch.py`):** Includes `plansys2_bringup_launch_monolithic.py` passing `pddl/domain.pddl` as `model_file`, and spawns nine instances of `fake_action_node`, one for each durative action in the domain (`move-picker-flat`, `move-picker-steep`, `harvest-vineyard-row-on-trailer`, `move-hauler-flat`, `move-hauler-steep`, `load-crate-onto-trailer`, `unload-crate-from-trailer`, `wash-crate`, `unload-crate-into-tank`).
 
 ### Build & Execution (WSL / Ubuntu)
 
 1. **Build the workspace** (from `problem5/vineyard_ws/`):
+
 ```bash
 colcon build --symlink-install
 ```
 
 2. **Terminal 1 — Launch PlanSys2 and the 9 fake action nodes:**
-```bash
-source /opt/ros/lyrical/setup.bash
-source install/setup.bash
-ros2 launch vineyard_plansys2 vineyard_launch.py
-```
 
-3. **Terminal 2 — Open the PlanSys2 interactive console:**
 ```bash
 cd problem5/vineyard_ws
 source /opt/ros/lyrical/setup.bash
 source install/setup.bash
-ros2 run plansys2_terminal plansys2_terminal
+ros2 launch vineyard_plansys2 vineyard_launch.py 2>&1 | tee ../launch_log.txt
 ```
 
-4. **Load the problem instance, compute the plan, and execute:**
-Inside the `plansys2_terminal` prompt (`>`), load the complete instance, initial predicates (including `(is-tracked h_tracked)`), and full goal from `commands.txt`, then run:
+3. **Terminal 2 — Run the scripted PlanSys2 terminal session:**
 
-```text
-source src/vineyard_plansys2/launch/commands.txt 1
-get plan
-run
+```bash
+cd problem5/vineyard_ws
+source /opt/ros/lyrical/setup.bash
+source install/setup.bash
+ros2 run plansys2_terminal plansys2_terminal < src/vineyard_plansys2/launch/commands.txt 2>&1 | tee ../terminal_log.txt
 ```
+
+*(Note: `commands.txt` automatically runs `get plan`, `run`, and `get problem predicates` after loading instances, predicates, and the goal.)*
 
 ### Results Analysis
 
@@ -484,10 +487,11 @@ run
 | Metric | Value |
 | :--- | :---: |
 | **Planner Backend** | KAIROS (`plansys2/KairosPlanSolver`) |
-| **Plan Makespan** | **351.032** time units |
+| **Plan Makespan** | **356.032** time units |
 | **Actions Executed** | 35 (with parallel steps at `t=0` and `t=40.003`) |
 | **Haulers Used** | `h_tracked` (`h_wheeled` parked at `cellar_yard`) |
 | **Crates Used** | `c4` (4 wash cycles at `wash_station`) |
+| **Final Predicates** | 76 |
 | **Execution Status** | `execute_and_check_plan: Plan Succeeded` |
 
-During execution, `fake_action_node` instances ran concurrently where allowed by the temporal plan (e.g., `load-crate-onto-trailer` overlapping with `move-picker-steep` at `t=0`, and `move-picker-steep` overlapping with `move-hauler-steep` at `t=40.003`), completing every step cleanly and confirming end-to-end integration between PDDL 2.1 planning and ROS 2 execution.
+During execution, `fake_action_node` instances ran concurrently where allowed by the temporal plan (e.g., `load-crate-onto-trailer` overlapping with `move-picker-steep` at `t=0`, and `move-picker-steep` overlapping with `move-hauler-steep` at `t=40.003`), completing every step cleanly (`PLAN_END: succeeded`) and confirming end-to-end integration between PDDL 2.1 planning and ROS 2 execution.

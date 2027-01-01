@@ -68,6 +68,13 @@
     :effect ()
   )
 
+  ;; Ensure a crate ends up clean, empty, and unloaded at its home location (e.g., cellar-yard)
+  (:task finalize_crate
+    :parameters (?c - crate ?l_home - location)
+    :precondition ()
+    :effect ()
+  )
+
   ;; Helper tasks to bind trailer-load dynamically at execution time rather than at high-level decomposition
   (:task unload_crate_step
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location)
@@ -317,6 +324,83 @@
       (t0 (get_hauler_to ?h ?l_c))
       (t1 (load-crate-onto-trailer ?h ?tr ?c ?l_c ?n ?n1))
       (t2 (ensure_crate_ready ?h ?tr ?c))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+    )
+  )
+
+  ;; --- 3.1 CRATE FINALIZATION METHODS ---
+  ;; Case 1: already clean, empty, and resting on the ground at ?l_home -> done
+  (:method m_finalize_crate_done
+    :parameters (?c - crate ?l_home - location)
+    :task (finalize_crate ?c ?l_home)
+    :precondition (and
+      (crate-at ?c ?l_home)
+      (is-crate-empty ?c)
+      (is-crate-clean ?c)
+    )
+    :subtasks ()
+  )
+
+  ;; Case 2: clean and empty on a trailer -> deliver to ?l_home and unload
+  (:method m_finalize_crate_clean_on_trailer
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_home - location)
+    :task (finalize_crate ?c ?l_home)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-on-trailer ?c ?tr)
+      (is-crate-empty ?c)
+      (is-crate-clean ?c)
+    )
+    :subtasks (and
+      (t0 (get_hauler_to ?h ?l_home))
+      (t1 (unload_crate_step ?h ?tr ?c ?l_home))
+    )
+    :ordering (and
+      (t0 < t1)
+    )
+  )
+
+  ;; Case 3: dirty and empty on a trailer -> wash, then deliver to ?l_home and unload
+  (:method m_finalize_crate_dirty_on_trailer
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_wash - location ?l_home - location)
+    :task (finalize_crate ?c ?l_home)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-on-trailer ?c ?tr)
+      (is-crate-empty ?c)
+      (not (is-crate-clean ?c))
+      (is-wash-station ?l_wash)
+    )
+    :subtasks (and
+      (t0 (get_hauler_to ?h ?l_wash))
+      (t1 (wash-crate ?h ?tr ?c ?l_wash))
+      (t2 (get_hauler_to ?h ?l_home))
+      (t3 (unload_crate_step ?h ?tr ?c ?l_home))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+      (t2 < t3)
+    )
+  )
+
+  ;; Case 4: empty on the ground but either dirty or not at ?l_home -> load and finalize recursively
+  (:method m_finalize_crate_on_ground
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_c - location ?l_home - location)
+    :task (finalize_crate ?c ?l_home)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-at ?c ?l_c)
+      (is-crate-empty ?c)
+      (not (and (= ?l_c ?l_home) (is-crate-clean ?c)))
+    )
+    :subtasks (and
+      (t0 (get_hauler_to ?h ?l_c))
+      (t1 (load_crate_step ?h ?tr ?c ?l_c))
+      (t2 (finalize_crate ?c ?l_home))
     )
     :ordering (and
       (t0 < t1)

@@ -107,3 +107,6 @@ set predicate (trailer-not-full tr_wheeled n1)
 set predicate (trailer-not-full tr_wheeled n2)
 
 set goal (and (tank-contains-variety t1 nebbiolo) (tank-contains-variety t2 barbera) (tank-contains-variety t2 dolcetto) (tank-contains-variety t3 moscato) (hauler-at h_tracked cellar_yard) (hauler-at h_wheeled cellar_yard) (crate-at c1 cellar_yard) (crate-at c2 cellar_yard) (crate-at c3 cellar_yard) (crate-at c4 cellar_yard) (is-crate-clean c1) (is-crate-clean c2) (is-crate-clean c3) (is-crate-clean c4))
+get plan
+run
+get problem predicates

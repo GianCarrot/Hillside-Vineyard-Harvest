@@ -3,12 +3,11 @@
   (:objects
     cellar-yard wash-station valley-plot north-terrace south-terrace fermentation-hall junction - location
     r-n1 r-s1 r-v1 r-v2 - vineyard-row
-    c1 c2 - crate
+    c1 c2 c3 c4 - crate
     nebbiolo barbera dolcetto moscato - variety
     t1 t2 t3 t4 - tank
     p1 p2 - picker
-    h-tracked - tracked-hauler
-    h-wheeled - wheeled-hauler
+    h-tracked h-wheeled - hauler
     tr1 tr2 - trailer
     n0 n1 n2 n3 - num
   )
@@ -70,6 +69,18 @@
     (is-crate-empty c2)
     (is-crate-clean c2)
 
+    ;; Crates c3 and c4 (if using 4 crates as in PlanSys2 execution)
+    (crate-at c3 cellar-yard)
+    (is-crate-empty c3)
+    (is-crate-clean c3)
+
+    (crate-at c4 cellar-yard)
+    (is-crate-empty c4)
+    (is-crate-clean c4)
+
+    ;; Capability predicate required by flattened hauler type
+    (is-tracked h-tracked)
+
     ;; Haulers and trailers at cellar-yard, both empty
     ;; tracked-hauler: trailer capacity = 2 (n2)
     ;; wheeled-hauler: trailer capacity = 3 (n3 > 2)
@@ -122,5 +133,9 @@
     (crate-at c2 cellar-yard)
     (is-crate-clean c1)
     (is-crate-clean c2)
+    (crate-at c3 cellar-yard)
+    (crate-at c4 cellar-yard)
+    (is-crate-clean c3)
+    (is-crate-clean c4)
   ))
 )

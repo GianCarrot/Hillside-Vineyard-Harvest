@@ -27,9 +27,13 @@
       (task2 (deliver_variety t2 dolcetto))
       (task3 (deliver_variety t3 moscato))
 
+      ;; Ensure all crates are cleaned and returned to cellar-yard
+      (task4 (finalize_crate c1 cellar-yard))
+      (task5 (finalize_crate c2 cellar-yard))
+
       ;; Return both haulers to cellar-yard upon completion
-      (task4 (get_hauler_to h-tracked cellar-yard))
-      (task5 (get_hauler_to h-wheeled cellar-yard))
+      (task6 (get_hauler_to h-tracked cellar-yard))
+      (task7 (get_hauler_to h-wheeled cellar-yard))
     )
     :ordering (and
       (task0 < task1)
@@ -37,6 +41,8 @@
       (task2 < task3)
       (task3 < task4)
       (task4 < task5)
+      (task5 < task6)
+      (task6 < task7)
     )
   )
 

@@ -81,231 +81,231 @@ Planning Configuration
 Parsing domain ... done
 Preparing internal domain representation ... done.
 Initial domain
-	number of abstract tasks = 6
-	number of tasks = 35
-	number of decomposition methods = 16
+	number of abstract tasks = 9
+	number of tasks = 42
+	number of decomposition methods = 22
 	number of predicates = 21
 	number of sorts = 12
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 16
+	number of primitive SHOP tasks = 20
 	number of epsilon methods = 0
-	number of primitive tasks = 29
+	number of primitive tasks = 33
 	number of constants = 30
 Compiling negative preconditions ... done.
-	number of abstract tasks = 6
-	number of tasks = 35
-	number of decomposition methods = 16
+	number of abstract tasks = 9
+	number of tasks = 42
+	number of decomposition methods = 22
 	number of predicates = 42
 	number of sorts = 12
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 16
+	number of primitive SHOP tasks = 20
 	number of epsilon methods = 0
-	number of primitive tasks = 29
+	number of primitive tasks = 33
 	number of constants = 30
 Compiling split parameters ... done.
-	number of abstract tasks = 6
-	number of tasks = 35
-	number of decomposition methods = 16
+	number of abstract tasks = 9
+	number of tasks = 42
+	number of decomposition methods = 22
 	number of predicates = 42
 	number of sorts = 12
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 16
+	number of primitive SHOP tasks = 20
 	number of epsilon methods = 0
-	number of primitive tasks = 29
+	number of primitive tasks = 33
 	number of constants = 30
 Lifted reachability analysis and domain cleanup ... done.
-	number of abstract tasks = 6
-	number of tasks = 35
-	number of decomposition methods = 16
+	number of abstract tasks = 8
+	number of tasks = 41
+	number of decomposition methods = 21
 	number of predicates = 25
 	number of sorts = 12
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 16
+	number of primitive SHOP tasks = 20
 	number of epsilon methods = 0
-	number of primitive tasks = 29
+	number of primitive tasks = 33
 	number of constants = 30
 Grounded planning graph ... done in 176ms.
-	Number of Grounded Actions 598
+	Number of Grounded Actions 612
 	Number of Grounded Literals 246
-	number of abstract tasks = 6
-	number of tasks = 35
-	number of decomposition methods = 16
+	number of abstract tasks = 8
+	number of tasks = 41
+	number of decomposition methods = 21
 	number of predicates = 25
 	number of sorts = 12
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 16
+	number of primitive SHOP tasks = 20
 	number of epsilon methods = 0
-	number of primitive tasks = 29
+	number of primitive tasks = 33
 	number of constants = 30
 Two Way TDG ... done.
-	number of abstract tasks = 6
-	number of tasks = 35
-	number of decomposition methods = 16
+	number of abstract tasks = 8
+	number of tasks = 41
+	number of decomposition methods = 21
 	number of predicates = 25
 	number of sorts = 12
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 16
+	number of primitive SHOP tasks = 20
 	number of epsilon methods = 0
-	number of primitive tasks = 29
+	number of primitive tasks = 33
 	number of constants = 30
 Grounding ... done.
-	number of abstract tasks = 42
-	number of tasks = 448
-	number of decomposition methods = 242
+	number of abstract tasks = 56
+	number of tasks = 496
+	number of decomposition methods = 280
 	number of predicates = 346
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 216
+	number of primitive SHOP tasks = 240
 	number of epsilon methods = 0
-	number of primitive tasks = 406
+	number of primitive tasks = 440
 	number of constants = 0
 Removing unnecessary predicates ... done.
-	number of abstract tasks = 42
-	number of tasks = 448
-	number of decomposition methods = 242
+	number of abstract tasks = 56
+	number of tasks = 496
+	number of decomposition methods = 280
 	number of predicates = 113
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 216
+	number of primitive SHOP tasks = 240
 	number of epsilon methods = 0
-	number of primitive tasks = 406
+	number of primitive tasks = 440
 	number of constants = 0
 Omitting lifted reachability analysis ... 
-Grounded planning graph ... done in 39ms.
-	Number of Grounded Actions 322
+Grounded planning graph ... done in 58ms.
+	Number of Grounded Actions 356
 	Number of Grounded Literals 101
-	number of abstract tasks = 40
-	number of tasks = 338
-	number of decomposition methods = 182
+	number of abstract tasks = 54
+	number of tasks = 386
+	number of decomposition methods = 220
 	number of predicates = 113
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Two Way TDG ... done.
-	number of abstract tasks = 40
-	number of tasks = 338
-	number of decomposition methods = 182
+	number of abstract tasks = 54
+	number of tasks = 386
+	number of decomposition methods = 220
 	number of predicates = 113
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Compiling expand choiceless abstract tasks ... done.
-	number of abstract tasks = 40
-	number of tasks = 338
-	number of decomposition methods = 182
+	number of abstract tasks = 50
+	number of tasks = 382
+	number of decomposition methods = 216
 	number of predicates = 113
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Compiling initial plan ... done.
-	number of abstract tasks = 41
-	number of tasks = 339
-	number of decomposition methods = 183
+	number of abstract tasks = 51
+	number of tasks = 383
+	number of decomposition methods = 217
 	number of predicates = 113
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Removing unnecessary predicates ... done.
-	number of abstract tasks = 41
-	number of tasks = 339
-	number of decomposition methods = 183
+	number of abstract tasks = 51
+	number of tasks = 383
+	number of decomposition methods = 217
 	number of predicates = 89
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Omitting lifted reachability analysis ... 
-Grounded planning graph ... done in 13ms.
-	Number of Grounded Actions 298
+Grounded planning graph ... done in 23ms.
+	Number of Grounded Actions 332
 	Number of Grounded Literals 89
-	number of abstract tasks = 41
-	number of tasks = 339
-	number of decomposition methods = 183
+	number of abstract tasks = 51
+	number of tasks = 383
+	number of decomposition methods = 217
 	number of predicates = 89
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Two Way TDG ... done.
-	number of abstract tasks = 41
-	number of tasks = 339
-	number of decomposition methods = 183
+	number of abstract tasks = 51
+	number of tasks = 383
+	number of decomposition methods = 217
 	number of predicates = 89
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Compiling expand choiceless abstract tasks ... done.
-	number of abstract tasks = 40
-	number of tasks = 338
-	number of decomposition methods = 182
+	number of abstract tasks = 50
+	number of tasks = 382
+	number of decomposition methods = 216
 	number of predicates = 89
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Compiling initial plan ... done.
-	number of abstract tasks = 41
-	number of tasks = 339
-	number of decomposition methods = 183
+	number of abstract tasks = 51
+	number of tasks = 383
+	number of decomposition methods = 217
 	number of predicates = 89
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
 Removing unnecessary predicates ... done.
-	number of abstract tasks = 41
-	number of tasks = 339
-	number of decomposition methods = 183
+	number of abstract tasks = 51
+	number of tasks = 383
+	number of decomposition methods = 217
 	number of predicates = 89
 	number of sorts = 0
 	number of tasks in largest method = 9
-	number of primitive SHOP tasks = 156
+	number of primitive SHOP tasks = 180
 	number of epsilon methods = 0
-	number of primitive tasks = 298
+	number of primitive tasks = 332
 	number of constants = 0
-Tasks 298 - 0
+Tasks 332 - 0
 Domain is acyclic: false
 Domain is mostly acyclic: false
 Domain is regular: false
 Domain is tail recursive: false
 Domain is totally ordered: true
 Domain has last task in all methods: true
-Time remaining for planner 9223372036854773882ms
+Time remaining for planner 9223372036854773789ms
 Reducing flat domain ... done.
- - Reduced number of operators from 406 to 298
+ - Reduced number of operators from 440 to 332
  - Reduced number of state-bits from 113 to 89
 Generating Relaxed Composition Model ...
 Calculating top down reachability ...
- - Found 339 SCCs with up to 1 tasks.
- - Reachability calculated in 6 ms.
- - model has 481 operators
- - model has 726 state features
- - operators' mean count of (pre, add, del) = (3.38, 1.42, 0.45)
- - effects' mean achiever count: 1.42
- - effects' mean consumer count: 3.38
+ - Found 383 SCCs with up to 1 tasks.
+ - Reachability calculated in 4 ms.
+ - model has 549 operators
+ - model has 804 state features
+ - operators' mean count of (pre, add, del) = (3.36, 1.40, 0.43)
+ - effects' mean achiever count: 1.40
+ - effects' mean consumer count: 3.36
 
 Searching with 
  - Priority Queue search routine
@@ -315,25 +315,26 @@ Searching with
  - time limit for search is 2147483647 sec
 
 Starting priority queue search
-Found solution 1 length 120
-Number of nodes in final fringe: 1378
-Generated search nodes (total): 20998
-Search time: 679 ms
+nodes/sec: 23901 - generated nodes: 23925 - fringe size: 1528 - current modification depth: 145 - g(s)+h(s)= 90
+Found solution 1 length 132
+Number of nodes in final fringe: 1714
+Generated search nodes (total): 37623
+Search time: 1282 ms
 
 Found a solution:
-__top_3 @ __artificialTopCompilation__top_3
-m_deliver_variety[?t=t1,?p=p2,?l_hall=fermentation-hall,?l_row=north-terrace,?tr=tr1,?v=r-n1,?var=nebbiolo,?c=c2,?h=h-tracked] @ deliver_variety[t1,nebbiolo]
-SHOP_methodm_deliver_variety_15_precondition[nebbiolo,fermentation-hall,north-terrace,tr1,r-n1,t1,h-tracked]
-m_crate_on_ground[?l_c=cellar-yard,?c=c2,?n1=n1,?h=h-tracked,?tr=tr1,?n=n0] @ ensure_crate_ready[h-tracked,tr1,c2]
-SHOP_methodm_crate_on_ground_12_precondition[cellar-yard,c2,n1,tr1,n0,h-tracked]
+__top_4 @ __artificialTopCompilation__top_4
+m_deliver_variety[?l_row=north-terrace,?h=h-tracked,?tr=tr1,?var=nebbiolo,?t=t1,?p=p2,?c=c1,?v=r-n1,?l_hall=fermentation-hall] @ deliver_variety[t1,nebbiolo]
+SHOP_methodm_deliver_variety_19_precondition[t1,north-terrace,h-tracked,tr1,nebbiolo,r-n1,fermentation-hall]
+m_crate_on_ground[?c=c1,?n1=n1,?n=n0,?h=h-tracked,?tr=tr1,?l_c=cellar-yard] @ ensure_crate_ready[h-tracked,tr1,c1]
+SHOP_methodm_crate_on_ground_12_precondition[n1,n0,c1,h-tracked,cellar-yard,tr1]
 m_hauler_already_there[?l=cellar-yard,?h=h-tracked] @ get_hauler_to[h-tracked,cellar-yard]
 SHOP_methodm_hauler_already_there_0_precondition[h-tracked,cellar-yard]
-load-crate-onto-trailer[h-tracked,tr1,c2,cellar-yard,n0,n1]
-m_crate_ready_on_trailer[?c=c2,?h=h-tracked,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c2]
-SHOP_methodm_crate_ready_on_trailer_10_precondition[h-tracked,tr1,c2]
+load-crate-onto-trailer[h-tracked,tr1,c1,cellar-yard,n0,n1]
+m_crate_ready_on_trailer[?c=c1,?h=h-tracked,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c1]
+SHOP_methodm_crate_ready_on_trailer_10_precondition[h-tracked,tr1,c1]
 m_picker_already_there[?l=north-terrace,?p=p2] @ get_picker_to[p2,north-terrace]
 SHOP_methodm_picker_already_there_5_precondition[p2,north-terrace]
-m_hauler_step_flat[?l=north-terrace,?from=cellar-yard,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,north-terrace]
+m_hauler_step_flat[?l=north-terrace,?mid=junction,?from=cellar-yard,?h=h-tracked] @ get_hauler_to[h-tracked,north-terrace]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,cellar-yard,north-terrace,junction]
 mark-hauler-visited[h-tracked,cellar-yard]
 move-hauler-flat[h-tracked,cellar-yard,junction]
@@ -341,122 +342,122 @@ m_hauler_direct_steep[?l=north-terrace,?from=junction,?h=h-tracked] @ get_hauler
 SHOP_methodm_hauler_direct_steep_2_precondition[h-tracked,junction,north-terrace]
 move-hauler-steep[h-tracked,junction,north-terrace]
 unmark-hauler-visited[h-tracked,cellar-yard]
-m_unload_crate_step[?l=north-terrace,?n1=n1,?tr=tr1,?h=h-tracked,?n=n0,?c=c2] @ unload_crate_step[h-tracked,tr1,c2,north-terrace]
-SHOP_methodm_unload_crate_step_13_precondition[n1,c2,h-tracked,tr1,n0]
-unload-crate-from-trailer[h-tracked,tr1,c2,north-terrace,n0,n1]
-harvest-vineyard-row[p2,r-n1,north-terrace,nebbiolo,c2]
-m_load_crate_step[?tr=tr1,?n=n0,?l=north-terrace,?n1=n1,?c=c2,?h=h-tracked] @ load_crate_step[h-tracked,tr1,c2,north-terrace]
-SHOP_methodm_load_crate_step_14_precondition[tr1,n0,north-terrace,n1,h-tracked,c2]
-load-crate-onto-trailer[h-tracked,tr1,c2,north-terrace,n0,n1]
+m_unload_crate_step[?c=c1,?h=h-tracked,?tr=tr1,?l=north-terrace,?n1=n1,?n=n0] @ unload_crate_step[h-tracked,tr1,c1,north-terrace]
+SHOP_methodm_unload_crate_step_17_precondition[c1,n1,n0,h-tracked,tr1]
+unload-crate-from-trailer[h-tracked,tr1,c1,north-terrace,n0,n1]
+harvest-vineyard-row[p2,r-n1,north-terrace,nebbiolo,c1]
+m_load_crate_step[?tr=tr1,?n=n0,?n1=n1,?l=north-terrace,?h=h-tracked,?c=c1] @ load_crate_step[h-tracked,tr1,c1,north-terrace]
+SHOP_methodm_load_crate_step_18_precondition[h-tracked,n0,n1,north-terrace,c1,tr1]
+load-crate-onto-trailer[h-tracked,tr1,c1,north-terrace,n0,n1]
 m_hauler_step_steep[?from=north-terrace,?mid=junction,?l=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_step_steep_4_precondition[h-tracked,north-terrace,fermentation-hall,junction]
 mark-hauler-visited[h-tracked,north-terrace]
 move-hauler-steep[h-tracked,north-terrace,junction]
-m_hauler_direct_flat[?from=junction,?l=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+m_hauler_direct_flat[?l=fermentation-hall,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,fermentation-hall]
 move-hauler-flat[h-tracked,junction,fermentation-hall]
 unmark-hauler-visited[h-tracked,north-terrace]
-unload-crate-into-tank[h-tracked,tr1,c2,t1,fermentation-hall,nebbiolo]
-m_deliver_variety[?t=t2,?p=p1,?l_hall=fermentation-hall,?l_row=valley-plot,?tr=tr1,?v=r-v1,?var=barbera,?c=c2,?h=h-tracked] @ deliver_variety[t2,barbera]
-SHOP_methodm_deliver_variety_15_precondition[barbera,fermentation-hall,valley-plot,tr1,r-v1,t2,h-tracked]
-m_crate_dirty_on_trailer[?c=c2,?h=h-tracked,?l_wash=wash-station,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c2]
-SHOP_methodm_crate_dirty_on_trailer_11_precondition[h-tracked,tr1,c2,wash-station]
-m_hauler_step_flat[?l=wash-station,?from=fermentation-hall,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+unload-crate-into-tank[h-tracked,tr1,c1,t1,fermentation-hall,nebbiolo]
+m_deliver_variety[?l_row=valley-plot,?h=h-tracked,?tr=tr1,?var=barbera,?t=t2,?p=p1,?c=c1,?v=r-v1,?l_hall=fermentation-hall] @ deliver_variety[t2,barbera]
+SHOP_methodm_deliver_variety_19_precondition[t2,valley-plot,h-tracked,tr1,barbera,r-v1,fermentation-hall]
+m_crate_dirty_on_trailer[?c=c1,?h=h-tracked,?l_wash=wash-station,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c1]
+SHOP_methodm_crate_dirty_on_trailer_11_precondition[h-tracked,tr1,c1,wash-station]
+m_hauler_step_flat[?l=wash-station,?mid=junction,?from=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,fermentation-hall,wash-station,junction]
 mark-hauler-visited[h-tracked,fermentation-hall]
 move-hauler-flat[h-tracked,fermentation-hall,junction]
-m_hauler_direct_flat[?from=junction,?l=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+m_hauler_direct_flat[?l=wash-station,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,wash-station]
 move-hauler-flat[h-tracked,junction,wash-station]
 unmark-hauler-visited[h-tracked,fermentation-hall]
-wash-crate[h-tracked,tr1,c2,wash-station]
+wash-crate[h-tracked,tr1,c1,wash-station]
 m_picker_already_there[?l=valley-plot,?p=p1] @ get_picker_to[p1,valley-plot]
 SHOP_methodm_picker_already_there_5_precondition[p1,valley-plot]
-m_hauler_step_flat[?l=valley-plot,?from=wash-station,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
+m_hauler_step_flat[?l=valley-plot,?mid=junction,?from=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,wash-station,valley-plot,junction]
 mark-hauler-visited[h-tracked,wash-station]
 move-hauler-flat[h-tracked,wash-station,junction]
-m_hauler_direct_flat[?from=junction,?l=valley-plot,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
+m_hauler_direct_flat[?l=valley-plot,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,valley-plot]
 move-hauler-flat[h-tracked,junction,valley-plot]
 unmark-hauler-visited[h-tracked,wash-station]
-m_unload_crate_step[?l=valley-plot,?n1=n1,?tr=tr1,?h=h-tracked,?n=n0,?c=c2] @ unload_crate_step[h-tracked,tr1,c2,valley-plot]
-SHOP_methodm_unload_crate_step_13_precondition[n1,c2,h-tracked,tr1,n0]
-unload-crate-from-trailer[h-tracked,tr1,c2,valley-plot,n0,n1]
-harvest-vineyard-row[p1,r-v1,valley-plot,barbera,c2]
-m_load_crate_step[?tr=tr1,?n=n0,?l=valley-plot,?n1=n1,?c=c2,?h=h-tracked] @ load_crate_step[h-tracked,tr1,c2,valley-plot]
-SHOP_methodm_load_crate_step_14_precondition[tr1,n0,valley-plot,n1,h-tracked,c2]
-load-crate-onto-trailer[h-tracked,tr1,c2,valley-plot,n0,n1]
-m_hauler_step_flat[?l=fermentation-hall,?from=valley-plot,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+m_unload_crate_step[?c=c1,?h=h-tracked,?tr=tr1,?l=valley-plot,?n1=n1,?n=n0] @ unload_crate_step[h-tracked,tr1,c1,valley-plot]
+SHOP_methodm_unload_crate_step_17_precondition[c1,n1,n0,h-tracked,tr1]
+unload-crate-from-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+harvest-vineyard-row[p1,r-v1,valley-plot,barbera,c1]
+m_load_crate_step[?tr=tr1,?n=n0,?n1=n1,?l=valley-plot,?h=h-tracked,?c=c1] @ load_crate_step[h-tracked,tr1,c1,valley-plot]
+SHOP_methodm_load_crate_step_18_precondition[h-tracked,n0,n1,valley-plot,c1,tr1]
+load-crate-onto-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+m_hauler_step_flat[?l=fermentation-hall,?mid=junction,?from=valley-plot,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,valley-plot,fermentation-hall,junction]
 mark-hauler-visited[h-tracked,valley-plot]
 move-hauler-flat[h-tracked,valley-plot,junction]
-m_hauler_direct_flat[?from=junction,?l=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+m_hauler_direct_flat[?l=fermentation-hall,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,fermentation-hall]
 move-hauler-flat[h-tracked,junction,fermentation-hall]
 unmark-hauler-visited[h-tracked,valley-plot]
-unload-crate-into-tank[h-tracked,tr1,c2,t2,fermentation-hall,barbera]
-m_deliver_variety[?t=t2,?p=p1,?l_hall=fermentation-hall,?l_row=valley-plot,?tr=tr1,?v=r-v2,?var=dolcetto,?c=c2,?h=h-tracked] @ deliver_variety[t2,dolcetto]
-SHOP_methodm_deliver_variety_15_precondition[dolcetto,fermentation-hall,valley-plot,tr1,r-v2,t2,h-tracked]
-m_crate_dirty_on_trailer[?c=c2,?h=h-tracked,?l_wash=wash-station,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c2]
-SHOP_methodm_crate_dirty_on_trailer_11_precondition[h-tracked,tr1,c2,wash-station]
-m_hauler_step_flat[?l=wash-station,?from=fermentation-hall,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+unload-crate-into-tank[h-tracked,tr1,c1,t2,fermentation-hall,barbera]
+m_deliver_variety[?l_row=valley-plot,?h=h-tracked,?tr=tr1,?var=dolcetto,?t=t2,?p=p1,?c=c1,?v=r-v2,?l_hall=fermentation-hall] @ deliver_variety[t2,dolcetto]
+SHOP_methodm_deliver_variety_19_precondition[t2,valley-plot,h-tracked,tr1,dolcetto,r-v2,fermentation-hall]
+m_crate_dirty_on_trailer[?c=c1,?h=h-tracked,?l_wash=wash-station,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c1]
+SHOP_methodm_crate_dirty_on_trailer_11_precondition[h-tracked,tr1,c1,wash-station]
+m_hauler_step_flat[?l=wash-station,?mid=junction,?from=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,fermentation-hall,wash-station,junction]
 mark-hauler-visited[h-tracked,fermentation-hall]
 move-hauler-flat[h-tracked,fermentation-hall,junction]
-m_hauler_direct_flat[?from=junction,?l=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+m_hauler_direct_flat[?l=wash-station,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,wash-station]
 move-hauler-flat[h-tracked,junction,wash-station]
 unmark-hauler-visited[h-tracked,fermentation-hall]
-wash-crate[h-tracked,tr1,c2,wash-station]
+wash-crate[h-tracked,tr1,c1,wash-station]
 m_picker_already_there[?l=valley-plot,?p=p1] @ get_picker_to[p1,valley-plot]
 SHOP_methodm_picker_already_there_5_precondition[p1,valley-plot]
-m_hauler_step_flat[?l=valley-plot,?from=wash-station,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
+m_hauler_step_flat[?l=valley-plot,?mid=junction,?from=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,wash-station,valley-plot,junction]
 mark-hauler-visited[h-tracked,wash-station]
 move-hauler-flat[h-tracked,wash-station,junction]
-m_hauler_direct_flat[?from=junction,?l=valley-plot,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
+m_hauler_direct_flat[?l=valley-plot,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,valley-plot]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,valley-plot]
 move-hauler-flat[h-tracked,junction,valley-plot]
 unmark-hauler-visited[h-tracked,wash-station]
-m_unload_crate_step[?l=valley-plot,?n1=n1,?tr=tr1,?h=h-tracked,?n=n0,?c=c2] @ unload_crate_step[h-tracked,tr1,c2,valley-plot]
-SHOP_methodm_unload_crate_step_13_precondition[n1,c2,h-tracked,tr1,n0]
-unload-crate-from-trailer[h-tracked,tr1,c2,valley-plot,n0,n1]
-harvest-vineyard-row[p1,r-v2,valley-plot,dolcetto,c2]
-m_load_crate_step[?tr=tr1,?n=n0,?l=valley-plot,?n1=n1,?c=c2,?h=h-tracked] @ load_crate_step[h-tracked,tr1,c2,valley-plot]
-SHOP_methodm_load_crate_step_14_precondition[tr1,n0,valley-plot,n1,h-tracked,c2]
-load-crate-onto-trailer[h-tracked,tr1,c2,valley-plot,n0,n1]
-m_hauler_step_flat[?l=fermentation-hall,?from=valley-plot,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+m_unload_crate_step[?c=c1,?h=h-tracked,?tr=tr1,?l=valley-plot,?n1=n1,?n=n0] @ unload_crate_step[h-tracked,tr1,c1,valley-plot]
+SHOP_methodm_unload_crate_step_17_precondition[c1,n1,n0,h-tracked,tr1]
+unload-crate-from-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+harvest-vineyard-row[p1,r-v2,valley-plot,dolcetto,c1]
+m_load_crate_step[?tr=tr1,?n=n0,?n1=n1,?l=valley-plot,?h=h-tracked,?c=c1] @ load_crate_step[h-tracked,tr1,c1,valley-plot]
+SHOP_methodm_load_crate_step_18_precondition[h-tracked,n0,n1,valley-plot,c1,tr1]
+load-crate-onto-trailer[h-tracked,tr1,c1,valley-plot,n0,n1]
+m_hauler_step_flat[?l=fermentation-hall,?mid=junction,?from=valley-plot,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,valley-plot,fermentation-hall,junction]
 mark-hauler-visited[h-tracked,valley-plot]
 move-hauler-flat[h-tracked,valley-plot,junction]
-m_hauler_direct_flat[?from=junction,?l=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+m_hauler_direct_flat[?l=fermentation-hall,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,fermentation-hall]
 move-hauler-flat[h-tracked,junction,fermentation-hall]
 unmark-hauler-visited[h-tracked,valley-plot]
-unload-crate-into-tank[h-tracked,tr1,c2,t2,fermentation-hall,dolcetto]
-m_deliver_variety[?t=t3,?p=p2,?l_hall=fermentation-hall,?l_row=south-terrace,?tr=tr1,?v=r-s1,?var=moscato,?c=c2,?h=h-tracked] @ deliver_variety[t3,moscato]
-SHOP_methodm_deliver_variety_15_precondition[moscato,fermentation-hall,south-terrace,tr1,r-s1,t3,h-tracked]
-m_crate_dirty_on_trailer[?c=c2,?h=h-tracked,?l_wash=wash-station,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c2]
-SHOP_methodm_crate_dirty_on_trailer_11_precondition[h-tracked,tr1,c2,wash-station]
-m_hauler_step_flat[?l=wash-station,?from=fermentation-hall,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+unload-crate-into-tank[h-tracked,tr1,c1,t2,fermentation-hall,dolcetto]
+m_deliver_variety[?l_row=south-terrace,?h=h-tracked,?tr=tr1,?var=moscato,?t=t3,?p=p1,?c=c1,?v=r-s1,?l_hall=fermentation-hall] @ deliver_variety[t3,moscato]
+SHOP_methodm_deliver_variety_19_precondition[t3,south-terrace,h-tracked,tr1,moscato,r-s1,fermentation-hall]
+m_crate_dirty_on_trailer[?c=c1,?h=h-tracked,?l_wash=wash-station,?tr=tr1] @ ensure_crate_ready[h-tracked,tr1,c1]
+SHOP_methodm_crate_dirty_on_trailer_11_precondition[h-tracked,tr1,c1,wash-station]
+m_hauler_step_flat[?l=wash-station,?mid=junction,?from=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,fermentation-hall,wash-station,junction]
 mark-hauler-visited[h-tracked,fermentation-hall]
 move-hauler-flat[h-tracked,fermentation-hall,junction]
-m_hauler_direct_flat[?from=junction,?l=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+m_hauler_direct_flat[?l=wash-station,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,wash-station]
 move-hauler-flat[h-tracked,junction,wash-station]
 unmark-hauler-visited[h-tracked,fermentation-hall]
-wash-crate[h-tracked,tr1,c2,wash-station]
-m_picker_step_steep[?from=north-terrace,?l=south-terrace,?mid=junction,?p=p2] @ get_picker_to[p2,south-terrace]
-SHOP_methodm_picker_step_steep_9_precondition[p2,north-terrace,south-terrace,junction]
-mark-picker-visited[p2,north-terrace]
-move-picker-steep[p2,north-terrace,junction]
-m_picker_direct_steep[?from=junction,?l=south-terrace,?p=p2] @ get_picker_to[p2,south-terrace]
-SHOP_methodm_picker_direct_steep_7_precondition[p2,junction,south-terrace]
-move-picker-steep[p2,junction,south-terrace]
-unmark-picker-visited[p2,north-terrace]
-m_hauler_step_flat[?l=south-terrace,?from=wash-station,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,south-terrace]
+wash-crate[h-tracked,tr1,c1,wash-station]
+m_picker_step_flat[?mid=junction,?l=south-terrace,?p=p1,?from=valley-plot] @ get_picker_to[p1,south-terrace]
+SHOP_methodm_picker_step_flat_8_precondition[p1,valley-plot,south-terrace,junction]
+mark-picker-visited[p1,valley-plot]
+move-picker-flat[p1,valley-plot,junction]
+m_picker_direct_steep[?from=junction,?l=south-terrace,?p=p1] @ get_picker_to[p1,south-terrace]
+SHOP_methodm_picker_direct_steep_7_precondition[p1,junction,south-terrace]
+move-picker-steep[p1,junction,south-terrace]
+unmark-picker-visited[p1,valley-plot]
+m_hauler_step_flat[?l=south-terrace,?mid=junction,?from=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,south-terrace]
 SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,wash-station,south-terrace,junction]
 mark-hauler-visited[h-tracked,wash-station]
 move-hauler-flat[h-tracked,wash-station,junction]
@@ -464,37 +465,55 @@ m_hauler_direct_steep[?l=south-terrace,?from=junction,?h=h-tracked] @ get_hauler
 SHOP_methodm_hauler_direct_steep_2_precondition[h-tracked,junction,south-terrace]
 move-hauler-steep[h-tracked,junction,south-terrace]
 unmark-hauler-visited[h-tracked,wash-station]
-m_unload_crate_step[?l=south-terrace,?n1=n1,?tr=tr1,?h=h-tracked,?n=n0,?c=c2] @ unload_crate_step[h-tracked,tr1,c2,south-terrace]
-SHOP_methodm_unload_crate_step_13_precondition[n1,c2,h-tracked,tr1,n0]
-unload-crate-from-trailer[h-tracked,tr1,c2,south-terrace,n0,n1]
-harvest-vineyard-row[p2,r-s1,south-terrace,moscato,c2]
-m_load_crate_step[?tr=tr1,?n=n0,?l=south-terrace,?n1=n1,?c=c2,?h=h-tracked] @ load_crate_step[h-tracked,tr1,c2,south-terrace]
-SHOP_methodm_load_crate_step_14_precondition[tr1,n0,south-terrace,n1,h-tracked,c2]
-load-crate-onto-trailer[h-tracked,tr1,c2,south-terrace,n0,n1]
+m_unload_crate_step[?c=c1,?h=h-tracked,?tr=tr1,?l=south-terrace,?n1=n1,?n=n0] @ unload_crate_step[h-tracked,tr1,c1,south-terrace]
+SHOP_methodm_unload_crate_step_17_precondition[c1,n1,n0,h-tracked,tr1]
+unload-crate-from-trailer[h-tracked,tr1,c1,south-terrace,n0,n1]
+harvest-vineyard-row[p1,r-s1,south-terrace,moscato,c1]
+m_load_crate_step[?tr=tr1,?n=n0,?n1=n1,?l=south-terrace,?h=h-tracked,?c=c1] @ load_crate_step[h-tracked,tr1,c1,south-terrace]
+SHOP_methodm_load_crate_step_18_precondition[h-tracked,n0,n1,south-terrace,c1,tr1]
+load-crate-onto-trailer[h-tracked,tr1,c1,south-terrace,n0,n1]
 m_hauler_step_steep[?from=south-terrace,?mid=junction,?l=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_step_steep_4_precondition[h-tracked,south-terrace,fermentation-hall,junction]
 mark-hauler-visited[h-tracked,south-terrace]
 move-hauler-steep[h-tracked,south-terrace,junction]
-m_hauler_direct_flat[?from=junction,?l=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
+m_hauler_direct_flat[?l=fermentation-hall,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,fermentation-hall]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,fermentation-hall]
 move-hauler-flat[h-tracked,junction,fermentation-hall]
 unmark-hauler-visited[h-tracked,south-terrace]
-unload-crate-into-tank[h-tracked,tr1,c2,t3,fermentation-hall,moscato]
-m_hauler_step_flat[?l=cellar-yard,?from=fermentation-hall,?mid=junction,?h=h-tracked] @ get_hauler_to[h-tracked,cellar-yard]
-SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,fermentation-hall,cellar-yard,junction]
+unload-crate-into-tank[h-tracked,tr1,c1,t3,fermentation-hall,moscato]
+m_finalize_crate_dirty_on_trailer[?l_wash=wash-station,?l_home=cellar-yard,?tr=tr1,?c=c1,?h=h-tracked] @ finalize_crate[c1,cellar-yard]
+SHOP_methodm_finalize_crate_dirty_on_trailer_15_precondition[h-tracked,tr1,c1,wash-station]
+m_hauler_step_flat[?l=wash-station,?mid=junction,?from=fermentation-hall,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,fermentation-hall,wash-station,junction]
 mark-hauler-visited[h-tracked,fermentation-hall]
 move-hauler-flat[h-tracked,fermentation-hall,junction]
-m_hauler_direct_flat[?from=junction,?l=cellar-yard,?h=h-tracked] @ get_hauler_to[h-tracked,cellar-yard]
+m_hauler_direct_flat[?l=wash-station,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,wash-station]
+SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,wash-station]
+move-hauler-flat[h-tracked,junction,wash-station]
+unmark-hauler-visited[h-tracked,fermentation-hall]
+wash-crate[h-tracked,tr1,c1,wash-station]
+m_hauler_step_flat[?l=cellar-yard,?mid=junction,?from=wash-station,?h=h-tracked] @ get_hauler_to[h-tracked,cellar-yard]
+SHOP_methodm_hauler_step_flat_3_precondition[h-tracked,wash-station,cellar-yard,junction]
+mark-hauler-visited[h-tracked,wash-station]
+move-hauler-flat[h-tracked,wash-station,junction]
+m_hauler_direct_flat[?l=cellar-yard,?from=junction,?h=h-tracked] @ get_hauler_to[h-tracked,cellar-yard]
 SHOP_methodm_hauler_direct_flat_1_precondition[h-tracked,junction,cellar-yard]
 move-hauler-flat[h-tracked,junction,cellar-yard]
-unmark-hauler-visited[h-tracked,fermentation-hall]
+unmark-hauler-visited[h-tracked,wash-station]
+m_unload_crate_step[?c=c1,?h=h-tracked,?tr=tr1,?l=cellar-yard,?n1=n1,?n=n0] @ unload_crate_step[h-tracked,tr1,c1,cellar-yard]
+SHOP_methodm_unload_crate_step_17_precondition[c1,n1,n0,h-tracked,tr1]
+unload-crate-from-trailer[h-tracked,tr1,c1,cellar-yard,n0,n1]
+m_finalize_crate_done[?c=c2,?l_home=cellar-yard] @ finalize_crate[c2,cellar-yard]
+SHOP_methodm_finalize_crate_done_13_precondition[c2,cellar-yard]
+m_hauler_already_there[?l=cellar-yard,?h=h-tracked] @ get_hauler_to[h-tracked,cellar-yard]
+SHOP_methodm_hauler_already_there_0_precondition[h-tracked,cellar-yard]
 m_hauler_already_there[?l=cellar-yard,?h=h-wheeled] @ get_hauler_to[h-wheeled,cellar-yard]
 SHOP_methodm_hauler_already_there_0_precondition[h-wheeled,cellar-yard]
-It contains 169 modifications, including 120 actions.
+It contains 187 modifications, including 132 actions.
 Panda says: SOLUTION
 ============ global ============
 randomseed     = 42
-peak memory    = 168172544
+peak memory    = 278641128
 planner result = SOLUTION
 ============ properties ============
 acyclic                  = false
@@ -506,63 +525,63 @@ last task in all methods = true
 ============ problem ============
 number of constants                  = 0
 number of predicates                 = 89
-number of actions                    = 339
-number of abstract actions           = 41
-number of primitive actions          = 298
-number of methods                    = 183
-number of primitive shop actions     = 156
-number of primitive non-shop actions = 142
+number of actions                    = 383
+number of abstract actions           = 51
+number of primitive actions          = 332
+number of methods                    = 217
+number of primitive shop actions     = 180
+number of primitive non-shop actions = 152
 size of largest method               = 9
-average method size                  = 4
+average method size                  = 3
 ============ progression ============
 status                 = solved
 aStar                  = 1
 heuristic              = hhRelataxedComposition-with-hFF-EQ
-numSearchNodes         = 20998
-numPrimTasks           = 120
+numSearchNodes         = 37623
+numPrimTasks           = 132
 numShopTasks           = 0
-numDecompositions      = 49
+numDecompositions      = 55
 findShortestPlan       = 0
-foundShortestPlanAfter = 660
-foundFirstPlanAfter    = 661
+foundShortestPlanAfter = 1274
+foundFirstPlanAfter    = 1275
 foundPlans             = 1
 
 ----------------- TIMINGS -----------------
 ============ total ============
-total = 2685
+total = 3360
 ============ parsing ============
 total                         = 647
-file parser                   = 321
-sort expansion                = 124
-closed world assumption       = 61
+file parser                   = 283
+sort expansion                = 168
+closed world assumption       = 56
 inherit preconditions         = 0
-shop methods                  = 31
-eliminate identical variables = 30
+shop methods                  = 32
+eliminate identical variables = 28
 strip domain of hybridity     = 3
-flatten formula               = 75
+flatten formula               = 73
 ============ preprocessing ============
-total                                      = 1182
-compile negative preconditions             = 31
+total                                      = 1284
+compile negative preconditions             = 30
 compile unit methods                       = 0
-split parameter                            = 24
-expand choiceless abstract tasks           = 37
+split parameter                            = 34
+expand choiceless abstract tasks           = 42
 compile methods with identical tasks       = 0
-removing unnecessary predicates            = 149
-lifted reachabiltiy analysis               = 56
-grounded planning graph analysis           = 354
-grounded task decomposition graph analysis = 357
-grounding                                  = 146
+removing unnecessary predicates            = 179
+lifted reachabiltiy analysis               = 66
+grounded planning graph analysis           = 403
+grounded task decomposition graph analysis = 376
+grounding                                  = 125
 create artificial top task                 = 7
 ============ progression ============
-searchTime = 662
+searchTime = 1276
 
-#1 "30 problem:05:number of primitive actions"="298";"30 problem:01:number of constants"="0";"30 problem:04:number of abstract actions"="41";"02 properties:04:tail recursive"="false";"30 progression:04:numSearchNodes"="20998";"30 progression:06:numPrimTasks"="120";"00 global:80:peak memory"="168172544";"30 progression:93:foundFirstPlanAfter"="661";"02 properties:02:mostly acyclic"="false";"30 problem:06:number of methods"="183";"30 problem:07:number of primitive shop actions"="156";"02 properties:05:totally ordered"="true";"02 properties:06:last task in all methods"="true";"30 problem:03:number of actions"="339";"30 problem:08:number of primitive non-shop actions"="142";"30 problem:02:number of predicates"="89";"30 progression:01:status"="solved";"30 progression:03:heuristic"="hhRelataxedComposition-with-hFF-EQ";"30 problem:10:average method size"="4";"02 properties:03:regular"="false";"30 problem:09:size of largest method"="9";"30 progression:08:numDecompositions"="49";"00 global:90:planner result"="SOLUTION";"02 properties:01:acyclic"="false";"30 progression:02:aStar"="1";"30 progression:92:foundShortestPlanAfter"="660";"00 global:02:randomseed"="42";"30 progression:07:numShopTasks"="0";"30 progression:91:findShortestPlan"="0";"30 progression:94:foundPlans"="1";"01 parsing:01:file parser"="321";"01 parsing:08:flatten formula"="75";"02 preprocessing:07:compile methods with identical tasks"="0";"01 parsing:07:strip domain of hybridity"="3";"02 preprocessing:08:removing unnecessary predicates"="149";"01 parsing:03:closed world assumption"="61";"02 preprocessing:11:lifted reachabiltiy analysis"="56";"01 parsing:02:sort expansion"="124";"01 parsing:00:total"="647";"30 progression:01:searchTime"="662";"01 parsing:04:inherit preconditions"="0";"02 preprocessing:01:compile negative preconditions"="31";"00 total:00:total"="2685";"02 preprocessing:12:grounded planning graph analysis"="354";"02 preprocessing:02:compile unit methods"="0";"02 preprocessing:23:grounded task decomposition graph analysis"="357";"02 preprocessing:04:split parameter"="24";"01 parsing:05:shop methods"="31";"01 parsing:06:eliminate identical variables"="30";"02 preprocessing:05:expand choiceless abstract tasks"="37";"02 preprocessing:00:total"="1182";"02 preprocessing:99:create artificial top task"="7";"02 preprocessing:84:grounding"="146"
+#1 "30 problem:05:number of primitive actions"="332";"30 problem:01:number of constants"="0";"30 problem:04:number of abstract actions"="51";"02 properties:04:tail recursive"="false";"30 progression:04:numSearchNodes"="37623";"30 progression:06:numPrimTasks"="132";"00 global:80:peak memory"="278641128";"30 progression:93:foundFirstPlanAfter"="1275";"02 properties:02:mostly acyclic"="false";"30 problem:06:number of methods"="217";"30 problem:07:number of primitive shop actions"="180";"02 properties:05:totally ordered"="true";"02 properties:06:last task in all methods"="true";"30 problem:03:number of actions"="383";"30 problem:08:number of primitive non-shop actions"="152";"30 problem:02:number of predicates"="89";"30 progression:01:status"="solved";"30 progression:03:heuristic"="hhRelataxedComposition-with-hFF-EQ";"30 problem:10:average method size"="3";"02 properties:03:regular"="false";"30 problem:09:size of largest method"="9";"30 progression:08:numDecompositions"="55";"00 global:90:planner result"="SOLUTION";"02 properties:01:acyclic"="false";"30 progression:02:aStar"="1";"30 progression:92:foundShortestPlanAfter"="1274";"00 global:02:randomseed"="42";"30 progression:07:numShopTasks"="0";"30 progression:91:findShortestPlan"="0";"30 progression:94:foundPlans"="1";"01 parsing:01:file parser"="283";"01 parsing:08:flatten formula"="73";"02 preprocessing:07:compile methods with identical tasks"="0";"01 parsing:07:strip domain of hybridity"="3";"02 preprocessing:08:removing unnecessary predicates"="179";"01 parsing:03:closed world assumption"="56";"02 preprocessing:11:lifted reachabiltiy analysis"="66";"01 parsing:02:sort expansion"="168";"01 parsing:00:total"="647";"30 progression:01:searchTime"="1276";"01 parsing:04:inherit preconditions"="0";"02 preprocessing:01:compile negative preconditions"="30";"00 total:00:total"="3360";"02 preprocessing:12:grounded planning graph analysis"="403";"02 preprocessing:02:compile unit methods"="0";"02 preprocessing:23:grounded task decomposition graph analysis"="376";"02 preprocessing:04:split parameter"="34";"01 parsing:05:shop methods"="32";"01 parsing:06:eliminate identical variables"="28";"02 preprocessing:05:expand choiceless abstract tasks"="42";"02 preprocessing:00:total"="1284";"02 preprocessing:99:create artificial top task"="7";"02 preprocessing:84:grounding"="125"
 SOLUTION SEQUENCE
-0: SHOP_methodm_deliver_variety_15_precondition(nebbiolo,fermentation-hall,north-terrace,tr1,r-n1,t1,h-tracked)
-1: SHOP_methodm_crate_on_ground_12_precondition(cellar-yard,c2,n1,tr1,n0,h-tracked)
+0: SHOP_methodm_deliver_variety_19_precondition(t1,north-terrace,h-tracked,tr1,nebbiolo,r-n1,fermentation-hall)
+1: SHOP_methodm_crate_on_ground_12_precondition(n1,n0,c1,h-tracked,cellar-yard,tr1)
 2: SHOP_methodm_hauler_already_there_0_precondition(h-tracked,cellar-yard)
-3: load-crate-onto-trailer(h-tracked,tr1,c2,cellar-yard,n0,n1)
-4: SHOP_methodm_crate_ready_on_trailer_10_precondition(h-tracked,tr1,c2)
+3: load-crate-onto-trailer(h-tracked,tr1,c1,cellar-yard,n0,n1)
+4: SHOP_methodm_crate_ready_on_trailer_10_precondition(h-tracked,tr1,c1)
 5: SHOP_methodm_picker_already_there_5_precondition(p2,north-terrace)
 6: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,cellar-yard,north-terrace,junction)
 7: mark-hauler-visited(h-tracked,cellar-yard)
@@ -570,27 +589,27 @@ SOLUTION SEQUENCE
 9: SHOP_methodm_hauler_direct_steep_2_precondition(h-tracked,junction,north-terrace)
 10: move-hauler-steep(h-tracked,junction,north-terrace)
 11: unmark-hauler-visited(h-tracked,cellar-yard)
-12: SHOP_methodm_unload_crate_step_13_precondition(n1,c2,h-tracked,tr1,n0)
-13: unload-crate-from-trailer(h-tracked,tr1,c2,north-terrace,n0,n1)
-14: harvest-vineyard-row(p2,r-n1,north-terrace,nebbiolo,c2)
-15: SHOP_methodm_load_crate_step_14_precondition(tr1,n0,north-terrace,n1,h-tracked,c2)
-16: load-crate-onto-trailer(h-tracked,tr1,c2,north-terrace,n0,n1)
+12: SHOP_methodm_unload_crate_step_17_precondition(c1,n1,n0,h-tracked,tr1)
+13: unload-crate-from-trailer(h-tracked,tr1,c1,north-terrace,n0,n1)
+14: harvest-vineyard-row(p2,r-n1,north-terrace,nebbiolo,c1)
+15: SHOP_methodm_load_crate_step_18_precondition(h-tracked,n0,n1,north-terrace,c1,tr1)
+16: load-crate-onto-trailer(h-tracked,tr1,c1,north-terrace,n0,n1)
 17: SHOP_methodm_hauler_step_steep_4_precondition(h-tracked,north-terrace,fermentation-hall,junction)
 18: mark-hauler-visited(h-tracked,north-terrace)
 19: move-hauler-steep(h-tracked,north-terrace,junction)
 20: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,fermentation-hall)
 21: move-hauler-flat(h-tracked,junction,fermentation-hall)
 22: unmark-hauler-visited(h-tracked,north-terrace)
-23: unload-crate-into-tank(h-tracked,tr1,c2,t1,fermentation-hall,nebbiolo)
-24: SHOP_methodm_deliver_variety_15_precondition(barbera,fermentation-hall,valley-plot,tr1,r-v1,t2,h-tracked)
-25: SHOP_methodm_crate_dirty_on_trailer_11_precondition(h-tracked,tr1,c2,wash-station)
+23: unload-crate-into-tank(h-tracked,tr1,c1,t1,fermentation-hall,nebbiolo)
+24: SHOP_methodm_deliver_variety_19_precondition(t2,valley-plot,h-tracked,tr1,barbera,r-v1,fermentation-hall)
+25: SHOP_methodm_crate_dirty_on_trailer_11_precondition(h-tracked,tr1,c1,wash-station)
 26: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,fermentation-hall,wash-station,junction)
 27: mark-hauler-visited(h-tracked,fermentation-hall)
 28: move-hauler-flat(h-tracked,fermentation-hall,junction)
 29: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,wash-station)
 30: move-hauler-flat(h-tracked,junction,wash-station)
 31: unmark-hauler-visited(h-tracked,fermentation-hall)
-32: wash-crate(h-tracked,tr1,c2,wash-station)
+32: wash-crate(h-tracked,tr1,c1,wash-station)
 33: SHOP_methodm_picker_already_there_5_precondition(p1,valley-plot)
 34: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,wash-station,valley-plot,junction)
 35: mark-hauler-visited(h-tracked,wash-station)
@@ -598,27 +617,27 @@ SOLUTION SEQUENCE
 37: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,valley-plot)
 38: move-hauler-flat(h-tracked,junction,valley-plot)
 39: unmark-hauler-visited(h-tracked,wash-station)
-40: SHOP_methodm_unload_crate_step_13_precondition(n1,c2,h-tracked,tr1,n0)
-41: unload-crate-from-trailer(h-tracked,tr1,c2,valley-plot,n0,n1)
-42: harvest-vineyard-row(p1,r-v1,valley-plot,barbera,c2)
-43: SHOP_methodm_load_crate_step_14_precondition(tr1,n0,valley-plot,n1,h-tracked,c2)
-44: load-crate-onto-trailer(h-tracked,tr1,c2,valley-plot,n0,n1)
+40: SHOP_methodm_unload_crate_step_17_precondition(c1,n1,n0,h-tracked,tr1)
+41: unload-crate-from-trailer(h-tracked,tr1,c1,valley-plot,n0,n1)
+42: harvest-vineyard-row(p1,r-v1,valley-plot,barbera,c1)
+43: SHOP_methodm_load_crate_step_18_precondition(h-tracked,n0,n1,valley-plot,c1,tr1)
+44: load-crate-onto-trailer(h-tracked,tr1,c1,valley-plot,n0,n1)
 45: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,valley-plot,fermentation-hall,junction)
 46: mark-hauler-visited(h-tracked,valley-plot)
 47: move-hauler-flat(h-tracked,valley-plot,junction)
 48: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,fermentation-hall)
 49: move-hauler-flat(h-tracked,junction,fermentation-hall)
 50: unmark-hauler-visited(h-tracked,valley-plot)
-51: unload-crate-into-tank(h-tracked,tr1,c2,t2,fermentation-hall,barbera)
-52: SHOP_methodm_deliver_variety_15_precondition(dolcetto,fermentation-hall,valley-plot,tr1,r-v2,t2,h-tracked)
-53: SHOP_methodm_crate_dirty_on_trailer_11_precondition(h-tracked,tr1,c2,wash-station)
+51: unload-crate-into-tank(h-tracked,tr1,c1,t2,fermentation-hall,barbera)
+52: SHOP_methodm_deliver_variety_19_precondition(t2,valley-plot,h-tracked,tr1,dolcetto,r-v2,fermentation-hall)
+53: SHOP_methodm_crate_dirty_on_trailer_11_precondition(h-tracked,tr1,c1,wash-station)
 54: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,fermentation-hall,wash-station,junction)
 55: mark-hauler-visited(h-tracked,fermentation-hall)
 56: move-hauler-flat(h-tracked,fermentation-hall,junction)
 57: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,wash-station)
 58: move-hauler-flat(h-tracked,junction,wash-station)
 59: unmark-hauler-visited(h-tracked,fermentation-hall)
-60: wash-crate(h-tracked,tr1,c2,wash-station)
+60: wash-crate(h-tracked,tr1,c1,wash-station)
 61: SHOP_methodm_picker_already_there_5_precondition(p1,valley-plot)
 62: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,wash-station,valley-plot,junction)
 63: mark-hauler-visited(h-tracked,wash-station)
@@ -626,55 +645,67 @@ SOLUTION SEQUENCE
 65: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,valley-plot)
 66: move-hauler-flat(h-tracked,junction,valley-plot)
 67: unmark-hauler-visited(h-tracked,wash-station)
-68: SHOP_methodm_unload_crate_step_13_precondition(n1,c2,h-tracked,tr1,n0)
-69: unload-crate-from-trailer(h-tracked,tr1,c2,valley-plot,n0,n1)
-70: harvest-vineyard-row(p1,r-v2,valley-plot,dolcetto,c2)
-71: SHOP_methodm_load_crate_step_14_precondition(tr1,n0,valley-plot,n1,h-tracked,c2)
-72: load-crate-onto-trailer(h-tracked,tr1,c2,valley-plot,n0,n1)
+68: SHOP_methodm_unload_crate_step_17_precondition(c1,n1,n0,h-tracked,tr1)
+69: unload-crate-from-trailer(h-tracked,tr1,c1,valley-plot,n0,n1)
+70: harvest-vineyard-row(p1,r-v2,valley-plot,dolcetto,c1)
+71: SHOP_methodm_load_crate_step_18_precondition(h-tracked,n0,n1,valley-plot,c1,tr1)
+72: load-crate-onto-trailer(h-tracked,tr1,c1,valley-plot,n0,n1)
 73: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,valley-plot,fermentation-hall,junction)
 74: mark-hauler-visited(h-tracked,valley-plot)
 75: move-hauler-flat(h-tracked,valley-plot,junction)
 76: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,fermentation-hall)
 77: move-hauler-flat(h-tracked,junction,fermentation-hall)
 78: unmark-hauler-visited(h-tracked,valley-plot)
-79: unload-crate-into-tank(h-tracked,tr1,c2,t2,fermentation-hall,dolcetto)
-80: SHOP_methodm_deliver_variety_15_precondition(moscato,fermentation-hall,south-terrace,tr1,r-s1,t3,h-tracked)
-81: SHOP_methodm_crate_dirty_on_trailer_11_precondition(h-tracked,tr1,c2,wash-station)
+79: unload-crate-into-tank(h-tracked,tr1,c1,t2,fermentation-hall,dolcetto)
+80: SHOP_methodm_deliver_variety_19_precondition(t3,south-terrace,h-tracked,tr1,moscato,r-s1,fermentation-hall)
+81: SHOP_methodm_crate_dirty_on_trailer_11_precondition(h-tracked,tr1,c1,wash-station)
 82: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,fermentation-hall,wash-station,junction)
 83: mark-hauler-visited(h-tracked,fermentation-hall)
 84: move-hauler-flat(h-tracked,fermentation-hall,junction)
 85: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,wash-station)
 86: move-hauler-flat(h-tracked,junction,wash-station)
 87: unmark-hauler-visited(h-tracked,fermentation-hall)
-88: wash-crate(h-tracked,tr1,c2,wash-station)
-89: SHOP_methodm_picker_step_steep_9_precondition(p2,north-terrace,south-terrace,junction)
-90: mark-picker-visited(p2,north-terrace)
-91: move-picker-steep(p2,north-terrace,junction)
-92: SHOP_methodm_picker_direct_steep_7_precondition(p2,junction,south-terrace)
-93: move-picker-steep(p2,junction,south-terrace)
-94: unmark-picker-visited(p2,north-terrace)
+88: wash-crate(h-tracked,tr1,c1,wash-station)
+89: SHOP_methodm_picker_step_flat_8_precondition(p1,valley-plot,south-terrace,junction)
+90: mark-picker-visited(p1,valley-plot)
+91: move-picker-flat(p1,valley-plot,junction)
+92: SHOP_methodm_picker_direct_steep_7_precondition(p1,junction,south-terrace)
+93: move-picker-steep(p1,junction,south-terrace)
+94: unmark-picker-visited(p1,valley-plot)
 95: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,wash-station,south-terrace,junction)
 96: mark-hauler-visited(h-tracked,wash-station)
 97: move-hauler-flat(h-tracked,wash-station,junction)
 98: SHOP_methodm_hauler_direct_steep_2_precondition(h-tracked,junction,south-terrace)
 99: move-hauler-steep(h-tracked,junction,south-terrace)
 100: unmark-hauler-visited(h-tracked,wash-station)
-101: SHOP_methodm_unload_crate_step_13_precondition(n1,c2,h-tracked,tr1,n0)
-102: unload-crate-from-trailer(h-tracked,tr1,c2,south-terrace,n0,n1)
-103: harvest-vineyard-row(p2,r-s1,south-terrace,moscato,c2)
-104: SHOP_methodm_load_crate_step_14_precondition(tr1,n0,south-terrace,n1,h-tracked,c2)
-105: load-crate-onto-trailer(h-tracked,tr1,c2,south-terrace,n0,n1)
+101: SHOP_methodm_unload_crate_step_17_precondition(c1,n1,n0,h-tracked,tr1)
+102: unload-crate-from-trailer(h-tracked,tr1,c1,south-terrace,n0,n1)
+103: harvest-vineyard-row(p1,r-s1,south-terrace,moscato,c1)
+104: SHOP_methodm_load_crate_step_18_precondition(h-tracked,n0,n1,south-terrace,c1,tr1)
+105: load-crate-onto-trailer(h-tracked,tr1,c1,south-terrace,n0,n1)
 106: SHOP_methodm_hauler_step_steep_4_precondition(h-tracked,south-terrace,fermentation-hall,junction)
 107: mark-hauler-visited(h-tracked,south-terrace)
 108: move-hauler-steep(h-tracked,south-terrace,junction)
 109: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,fermentation-hall)
 110: move-hauler-flat(h-tracked,junction,fermentation-hall)
 111: unmark-hauler-visited(h-tracked,south-terrace)
-112: unload-crate-into-tank(h-tracked,tr1,c2,t3,fermentation-hall,moscato)
-113: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,fermentation-hall,cellar-yard,junction)
-114: mark-hauler-visited(h-tracked,fermentation-hall)
-115: move-hauler-flat(h-tracked,fermentation-hall,junction)
-116: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,cellar-yard)
-117: move-hauler-flat(h-tracked,junction,cellar-yard)
-118: unmark-hauler-visited(h-tracked,fermentation-hall)
-119: SHOP_methodm_hauler_already_there_0_precondition(h-wheeled,cellar-yard)
+112: unload-crate-into-tank(h-tracked,tr1,c1,t3,fermentation-hall,moscato)
+113: SHOP_methodm_finalize_crate_dirty_on_trailer_15_precondition(h-tracked,tr1,c1,wash-station)
+114: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,fermentation-hall,wash-station,junction)
+115: mark-hauler-visited(h-tracked,fermentation-hall)
+116: move-hauler-flat(h-tracked,fermentation-hall,junction)
+117: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,wash-station)
+118: move-hauler-flat(h-tracked,junction,wash-station)
+119: unmark-hauler-visited(h-tracked,fermentation-hall)
+120: wash-crate(h-tracked,tr1,c1,wash-station)
+121: SHOP_methodm_hauler_step_flat_3_precondition(h-tracked,wash-station,cellar-yard,junction)
+122: mark-hauler-visited(h-tracked,wash-station)
+123: move-hauler-flat(h-tracked,wash-station,junction)
+124: SHOP_methodm_hauler_direct_flat_1_precondition(h-tracked,junction,cellar-yard)
+125: move-hauler-flat(h-tracked,junction,cellar-yard)
+126: unmark-hauler-visited(h-tracked,wash-station)
+127: SHOP_methodm_unload_crate_step_17_precondition(c1,n1,n0,h-tracked,tr1)
+128: unload-crate-from-trailer(h-tracked,tr1,c1,cellar-yard,n0,n1)
+129: SHOP_methodm_finalize_crate_done_13_precondition(c2,cellar-yard)
+130: SHOP_methodm_hauler_already_there_0_precondition(h-tracked,cellar-yard)
+131: SHOP_methodm_hauler_already_there_0_precondition(h-wheeled,cellar-yard)
