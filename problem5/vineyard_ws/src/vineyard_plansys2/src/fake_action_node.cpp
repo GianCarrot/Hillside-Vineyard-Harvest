@@ -9,7 +9,7 @@ class FakeActionNode : public plansys2::ActionExecutorClient
 {
 public:
   FakeActionNode(const std::string & node_name, const std::string & action_name)
-  : plansys2::ActionExecutorClient(node_name, std::chrono::milliseconds(500)),
+  : plansys2::ActionExecutorClient(node_name),
     action_name_(action_name),
     progress_(0.0)
   {

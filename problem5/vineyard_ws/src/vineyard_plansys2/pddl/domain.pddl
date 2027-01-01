@@ -1,15 +1,15 @@
-(define (domain hillside_vineyard_harvest_p4)
+(define (domain hillside_vineyard_harvest_p4_ros)
   (:requirements :strips :typing :durative-actions)
   (:types
-    location
-    vineyard-row
-    crate
-    variety
-    tank
-    picker
-    hauler
-    trailer
-    num
+    location              ;; Nodes in the vineyard map
+    vineyard-row          ;; Rows of vines to be harvested
+    crate                 ;; Containers used to collect and transport grapes
+    variety               ;; Grape varieties (e.g., nebbiolo, barbera)
+    tank                  ;; Fermentation tanks where grapes are unloaded
+    picker                ;; Workers who harvest grapes
+    hauler                ;; Vehicles that transport crates of grapes           
+    trailer               ;; Trailers towed by haulers that carry crates of grapes  
+    num                   ;; Numeric type for trailer load counts
   )
 
   (:predicates

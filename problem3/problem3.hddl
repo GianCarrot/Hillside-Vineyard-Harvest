@@ -1,6 +1,7 @@
 (define (problem vineyard-p3-htn)
   (:domain hillside_vineyard_harvest_htn)
 
+  ;; --- 1. OBJECT DECLARATIONS ---
   (:objects
     cellar-yard wash-station north-terrace south-terrace valley-plot fermentation-hall junction - location
     r-n1 r-s1 r-v1 r-v2 - vineyard-row
@@ -14,29 +15,21 @@
     n0 n1 n2 n3 - num
   )
 
+  ;; --- 2. INITIAL TASK NETWORK ---
+  ;; Only high-level goals are specified: the HTN domain autonomously decides
+  ;; which vineyard row, crate, picker, hauler, route, and wash cycle to use.
   (:htn
     :parameters ()
     :subtasks (and
-      ;; 1. Carica la cassa c1 sul rimorchio tr1 al cellar-yard
-      (task0 (load-crate-onto-trailer h-tracked tr1 c1 cellar-yard n0 n1))
+      ;; Required blend deliveries (variety -> target tank)
+      (task0 (deliver_variety t1 nebbiolo))
+      (task1 (deliver_variety t2 barbera))
+      (task2 (deliver_variety t2 dolcetto))
+      (task3 (deliver_variety t3 moscato))
 
-      ;; 2. Raccogli e consegna le 4 varietà richieste (con lavaggio cassa tra un ciclo e l'altro)
-      (task1 (deliver_variety p2 r-n1 nebbiolo north-terrace h-tracked tr1 c1 t1 fermentation-hall))
-      (task2 (wash_and_reuse_crate h-tracked tr1 c1 wash-station))
-
-      (task3 (deliver_variety p1 r-v1 barbera valley-plot h-tracked tr1 c1 t2 fermentation-hall))
-      (task4 (wash_and_reuse_crate h-tracked tr1 c1 wash-station))
-
-      (task5 (deliver_variety p1 r-v2 dolcetto valley-plot h-tracked tr1 c1 t2 fermentation-hall))
-      (task6 (wash_and_reuse_crate h-tracked tr1 c1 wash-station))
-
-      (task7 (deliver_variety p2 r-s1 moscato south-terrace h-tracked tr1 c1 t3 fermentation-hall))
-      (task8 (wash_and_reuse_crate h-tracked tr1 c1 wash-station))
-
-      ;; 3. Rientro finale di hauler e cassa pulita al cellar-yard
-      (task9 (get_hauler_to h-tracked cellar-yard))
-      (task10 (unload-crate-from-trailer h-tracked tr1 c1 cellar-yard n0 n1))
-      (task11 (get_hauler_to h-wheeled cellar-yard))
+      ;; Return both haulers to cellar-yard upon completion
+      (task4 (get_hauler_to h-tracked cellar-yard))
+      (task5 (get_hauler_to h-wheeled cellar-yard))
     )
     :ordering (and
       (task0 < task1)
@@ -44,17 +37,13 @@
       (task2 < task3)
       (task3 < task4)
       (task4 < task5)
-      (task5 < task6)
-      (task6 < task7)
-      (task7 < task8)
-      (task8 < task9)
-      (task9 < task10)
-      (task10 < task11)
     )
   )
 
+  ;; --- 3. INITIAL STATE ---
   (:init
-    ;; Topologia (aggiorna se nel tuo problem2.pddl hai archi diversi)
+    ;; Bidirectional track topology
+    ;; Flat tracks (accessible by all agents)
     (flat-track-connected cellar-yard junction)
     (flat-track-connected junction cellar-yard)
     (flat-track-connected wash-station junction)
@@ -64,14 +53,16 @@
     (flat-track-connected fermentation-hall junction)
     (flat-track-connected junction fermentation-hall)
 
+    ;; Steep tracks (accessible only by pickers and tracked-haulers)
     (steep-track-connected junction north-terrace)
     (steep-track-connected north-terrace junction)
     (steep-track-connected junction south-terrace)
     (steep-track-connected south-terrace junction)
 
+    ;; Wash station designation
     (is-wash-station wash-station)
 
-    ;; Posizioni iniziali di picker, hauler e rimorchi
+    ;; Initial agent locations and hauler-trailer pairings
     (picker-at p1 valley-plot)
     (picker-at p2 north-terrace)
     (hauler-at h-tracked cellar-yard)
@@ -79,7 +70,7 @@
     (hauler-tows h-tracked tr1)
     (hauler-tows h-wheeled tr2)
 
-    ;; Capacità simboliche dei rimorchi
+    ;; Symbolic trailer capacities and successor relation
     (trailer-load tr1 n0)
     (trailer-capacity tr1 n2)
     (trailer-load tr2 n0)
@@ -88,7 +79,7 @@
     (next n1 n2)
     (next n2 n3)
 
-    ;; Casse iniziali al cellar-yard
+    ;; Initial crates at cellar-yard (empty and clean)
     (crate-at c1 cellar-yard)
     (is-crate-empty c1)
     (is-crate-clean c1)
@@ -96,12 +87,12 @@
     (is-crate-empty c2)
     (is-crate-clean c2)
 
-    ;; Tank nella fermentation-hall
+    ;; Fermentation tank locations
     (tank-at t1 fermentation-hall)
     (tank-at t2 fermentation-hall)
     (tank-at t3 fermentation-hall)
 
-    ;; Filari e varietà
+    ;; Vineyard rows and their grape varieties
     (vineyard-row-at r-n1 north-terrace)
     (vineyard-row-variety r-n1 nebbiolo)
     (vineyard-row-at r-s1 south-terrace)

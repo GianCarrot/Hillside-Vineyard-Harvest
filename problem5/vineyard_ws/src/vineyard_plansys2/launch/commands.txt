@@ -1,0 +1,109 @@
+set instance cellar_yard location
+set instance wash_station location
+set instance north_terrace location
+set instance south_terrace location
+set instance valley_plot location
+set instance fermentation_hall location
+set instance nebbiolo variety
+set instance barbera variety
+set instance dolcetto variety
+set instance moscato variety
+set instance row_n1 vineyard-row
+set instance row_n2 vineyard-row
+set instance row_s1 vineyard-row
+set instance row_s2 vineyard-row
+set instance row_v1 vineyard-row
+set instance row_v2 vineyard-row
+set instance c1 crate
+set instance c2 crate
+set instance c3 crate
+set instance c4 crate
+set instance t1 tank
+set instance t2 tank
+set instance t3 tank
+set instance t4 tank
+set instance p1 picker
+set instance p2 picker
+set instance h_tracked hauler
+set instance h_wheeled hauler
+set instance tr_tracked trailer
+set instance tr_wheeled trailer
+set instance n0 num
+set instance n1 num
+set instance n2 num
+set instance n3 num
+
+set predicate (is-wash-station wash_station)
+set predicate (flat-track-connected cellar_yard wash_station)
+set predicate (flat-track-connected wash_station cellar_yard)
+set predicate (flat-track-connected wash_station valley_plot)
+set predicate (flat-track-connected valley_plot wash_station)
+set predicate (flat-track-connected valley_plot fermentation_hall)
+set predicate (flat-track-connected fermentation_hall valley_plot)
+set predicate (steep-track-connected cellar_yard north_terrace)
+set predicate (steep-track-connected north_terrace cellar_yard)
+set predicate (steep-track-connected north_terrace valley_plot)
+set predicate (steep-track-connected valley_plot north_terrace)
+set predicate (steep-track-connected valley_plot south_terrace)
+set predicate (steep-track-connected south_terrace valley_plot)
+set predicate (steep-track-connected south_terrace fermentation_hall)
+set predicate (steep-track-connected fermentation_hall south_terrace)
+set predicate (next n0 n1)
+set predicate (next n1 n2)
+set predicate (next n2 n3)
+set predicate (tank-at t1 fermentation_hall)
+set predicate (tank-at t2 fermentation_hall)
+set predicate (tank-at t3 fermentation_hall)
+set predicate (tank-at t4 fermentation_hall)
+set predicate (vineyard-row-at row_n1 north_terrace)
+set predicate (vineyard-row-at row_n2 north_terrace)
+set predicate (vineyard-row-variety row_n1 nebbiolo)
+set predicate (vineyard-row-variety row_n2 nebbiolo)
+set predicate (vineyard-row-at row_s1 south_terrace)
+set predicate (vineyard-row-at row_s2 south_terrace)
+set predicate (vineyard-row-variety row_s1 barbera)
+set predicate (vineyard-row-variety row_s2 barbera)
+set predicate (vineyard-row-at row_v1 valley_plot)
+set predicate (vineyard-row-at row_v2 valley_plot)
+set predicate (vineyard-row-variety row_v1 dolcetto)
+set predicate (vineyard-row-variety row_v2 moscato)
+set predicate (vineyard-row-unharvested row_n1)
+set predicate (vineyard-row-unharvested row_n2)
+set predicate (vineyard-row-unharvested row_s1)
+set predicate (vineyard-row-unharvested row_s2)
+set predicate (vineyard-row-unharvested row_v1)
+set predicate (vineyard-row-unharvested row_v2)
+set predicate (crate-at c1 cellar_yard)
+set predicate (crate-at c2 cellar_yard)
+set predicate (crate-at c3 cellar_yard)
+set predicate (crate-at c4 cellar_yard)
+set predicate (is-crate-empty c1)
+set predicate (is-crate-empty c2)
+set predicate (is-crate-empty c3)
+set predicate (is-crate-empty c4)
+set predicate (is-crate-clean c1)
+set predicate (is-crate-clean c2)
+set predicate (is-crate-clean c3)
+set predicate (is-crate-clean c4)
+set predicate (picker-at p1 valley_plot)
+set predicate (picker-at p2 north_terrace)
+set predicate (picker-free p1)
+set predicate (picker-free p2)
+set predicate (is-tracked h_tracked)
+set predicate (hauler-at h_tracked cellar_yard)
+set predicate (hauler-at h_wheeled cellar_yard)
+set predicate (hauler-free h_tracked)
+set predicate (hauler-free h_wheeled)
+set predicate (hauler-tows h_tracked tr_tracked)
+set predicate (hauler-tows h_wheeled tr_wheeled)
+set predicate (trailer-load tr_tracked n0)
+set predicate (trailer-capacity tr_tracked n2)
+set predicate (trailer-not-full tr_tracked n0)
+set predicate (trailer-not-full tr_tracked n1)
+set predicate (trailer-load tr_wheeled n0)
+set predicate (trailer-capacity tr_wheeled n3)
+set predicate (trailer-not-full tr_wheeled n0)
+set predicate (trailer-not-full tr_wheeled n1)
+set predicate (trailer-not-full tr_wheeled n2)
+
+set goal (and (tank-contains-variety t1 nebbiolo) (tank-contains-variety t2 barbera) (tank-contains-variety t2 dolcetto) (tank-contains-variety t3 moscato) (hauler-at h_tracked cellar_yard) (hauler-at h_wheeled cellar_yard) (crate-at c1 cellar_yard) (crate-at c2 cellar_yard) (crate-at c3 cellar_yard) (crate-at c4 cellar_yard) (is-crate-clean c1) (is-crate-clean c2) (is-crate-clean c3) (is-crate-clean c4))

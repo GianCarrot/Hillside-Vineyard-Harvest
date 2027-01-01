@@ -2,241 +2,422 @@
 
   (:requirements :strips :typing :negative-preconditions :equality :hierarchy)
 
+  ;; --- 0. TYPE HIERARCHY ---
   (:types
     location vineyard-row crate variety tank picker hauler trailer num - object
-    tracked-hauler wheeled-hauler - hauler
+    tracked-hauler wheeled-hauler - hauler ;; Tracked (flat + steep) vs. wheeled (flat only)
   )
 
+  ;; --- 0.1 PREDICATES ---
   (:predicates
+    ;; Positional predicates
     (picker-at ?p - picker ?l - location)
     (hauler-at ?h - hauler ?l - location)
     (tank-at ?t - tank ?l - location)
     (crate-at ?c - crate ?l - location)
     (vineyard-row-at ?v - vineyard-row ?l - location)
-    (flat-track-connected ?l1 - location ?l2 - location)
-    (steep-track-connected ?l1 - location ?l2 - location)
-    (is-wash-station ?l - location)
-    (vineyard-row-harvested ?v - vineyard-row)
-    (vineyard-row-variety ?v - vineyard-row ?var - variety)
-    (crate-contains-variety ?c - crate ?var - variety)
-    (is-crate-empty ?c - crate)
-    (is-crate-clean ?c - crate)
-    (tank-contains-variety ?t - tank ?var - variety)
-    (hauler-tows ?h - hauler ?tr - trailer)
-    (crate-on-trailer ?c - crate ?tr - trailer)
-    (trailer-load ?tr - trailer ?n - num)
-    (trailer-capacity ?tr - trailer ?max - num)
-    (next ?n1 - num ?n2 - num)
+
+    ;; Static topology predicates
+    (flat-track-connected ?l1 - location ?l2 - location)  ;; Navigable by all agents
+    (steep-track-connected ?l1 - location ?l2 - location) ;; Navigable only by pickers and tracked-haulers
+    (is-wash-station ?l - location)                       ;; Designates a crate sanitization location
+
+    ;; Vineyard-row state predicates
+    (vineyard-row-harvested ?v - vineyard-row)              ;; True once the row has been picked
+    (vineyard-row-variety ?v - vineyard-row ?var - variety) ;; Links a row to its grape variety
+
+    ;; Crate state predicates
+    (crate-contains-variety ?c - crate ?var - variety)    ;; True if the crate holds grapes of ?var
+    (is-crate-empty ?c - crate)                           ;; True if the crate holds no grapes
+    (is-crate-clean ?c - crate)                           ;; True if the crate is sanitized and ready for harvest
+
+    ;; Tank state predicates
+    (tank-contains-variety ?t - tank ?var - variety)      ;; True if ?var grapes have been poured into ?t
+
+    ;; Hauler and trailer state predicates
+    (hauler-tows ?h - hauler ?tr - trailer)               ;; Permanent pairing between a hauler and its trailer
+    (crate-on-trailer ?c - crate ?tr - trailer)           ;; True if crate ?c is currently loaded on trailer ?tr
+    (trailer-load ?tr - trailer ?n - num)                 ;; Current number of crates on trailer ?tr
+    (trailer-capacity ?tr - trailer ?max - num)           ;; Maximum crate capacity of trailer ?tr
+    (next ?n1 - num ?n2 - num)                            ;; Successor relation (n2 = n1 + 1)
+
+    ;; Cycle-prevention predicates for recursive navigation (tracked per agent)
+    (hauler-visited ?h - hauler ?l - location)
+    (picker-visited ?p - picker ?l - location)
   )
 
-  ;; --- 1. TASK ASTRATTI ---
+  ;; --- 1. ABSTRACT TASKS ---
+  ;; Move a hauler from its current location to any reachable target location
   (:task get_hauler_to
     :parameters (?h - hauler ?l - location)
     :precondition ()
     :effect ()
   )
 
+  ;; Move a picker from its current location to any reachable target location
   (:task get_picker_to
     :parameters (?p - picker ?l - location)
     :precondition ()
     :effect ()
   )
 
+  ;; Ensure a specific crate is loaded on the trailer, empty, and clean before harvesting
+  (:task ensure_crate_ready
+    :parameters (?h - hauler ?tr - trailer ?c - crate)
+    :precondition ()
+    :effect ()
+  )
+
+  ;; Helper tasks to bind trailer-load dynamically at execution time rather than at high-level decomposition
+  (:task unload_crate_step
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location)
+    :precondition ()
+    :effect ()
+  )
+
+  (:task load_crate_step
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location)
+    :precondition ()
+    :effect ()
+  )
+
+  ;; High-level autonomous delivery goal: selects row, picker, hauler, trailer, and crate
   (:task deliver_variety
-    :parameters (?p - picker ?v - vineyard-row ?var - variety ?l_row - location
-                 ?h - hauler ?tr - trailer ?c - crate ?t - tank ?l_hall - location)
+    :parameters (?t - tank ?var - variety)
     :precondition ()
     :effect ()
   )
 
-  (:task wash_and_reuse_crate
-    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_wash - location)
-    :precondition ()
-    :effect ()
-  )
-
-  ;; --- 2. METODI ---
-  ;; Navigazione hauler (non ricorsiva / aciclica, max 2 passi)
-  (:method m_hauler_here
+  ;; --- 2. NAVIGATION METHODS (RECURSIVE, CYCLE-FREE WITH VISITED, STATE-DRIVEN) ---
+  ;; Hauler base case: already at destination (no primitive actions needed)
+  (:method m_hauler_already_there
     :parameters (?h - hauler ?l - location)
     :task (get_hauler_to ?h ?l)
+    :precondition (and (hauler-at ?h ?l))
+    :subtasks ()
+  )
+
+  ;; Hauler direct 1-step flat move (preferred over recursion when directly connected)
+  (:method m_hauler_direct_flat
+    :parameters (?h - hauler ?from - location ?to - location)
+    :task (get_hauler_to ?h ?to)
+    :precondition (and
+      (hauler-at ?h ?from)
+      (not (= ?from ?to))
+      (flat-track-connected ?from ?to)
+    )
     :subtasks (and
-      (task0 (noop-hauler ?h ?l))
+      (t0 (move-hauler-flat ?h ?from ?to))
     )
   )
 
-  (:method m_hauler_move_flat
-    :parameters (?h - hauler ?l1 - location ?l2 - location)
-    :task (get_hauler_to ?h ?l2)
+  ;; Hauler direct 1-step steep move (restricted to tracked-hauler)
+  (:method m_hauler_direct_steep
+    :parameters (?h - tracked-hauler ?from - location ?to - location)
+    :task (get_hauler_to ?h ?to)
+    :precondition (and
+      (hauler-at ?h ?from)
+      (not (= ?from ?to))
+      (steep-track-connected ?from ?to)
+    )
     :subtasks (and
-      (task0 (move-hauler-flat ?h ?l1 ?l2))
+      (t0 (move-hauler-steep ?h ?from ?to))
     )
   )
 
-  (:method m_hauler_move_steep
-    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location)
-    :task (get_hauler_to ?h ?l2)
+  ;; Hauler recursive flat step: triggered ONLY when no direct link exists and ?mid is unvisited
+  (:method m_hauler_step_flat
+    :parameters (?h - hauler ?from - location ?mid - location ?to - location)
+    :task (get_hauler_to ?h ?to)
+    :precondition (and
+      (hauler-at ?h ?from)
+      (not (= ?from ?to))
+      (not (flat-track-connected ?from ?to))
+      (not (steep-track-connected ?from ?to))
+      (flat-track-connected ?from ?mid)
+      (not (= ?mid ?from))
+      (not (= ?mid ?to))
+      (not (hauler-visited ?h ?mid))
+    )
     :subtasks (and
-      (task0 (move-hauler-steep ?h ?l1 ?l2))
+      (t0 (mark-hauler-visited ?h ?from))    ;; Mark current node to prevent cycles
+      (t1 (move-hauler-flat ?h ?from ?mid))  ;; Advance one hop to intermediate node
+      (t2 (get_hauler_to ?h ?to))            ;; Recurse toward final destination
+      (t3 (unmark-hauler-visited ?h ?from))  ;; Clean up visited flag upon unwinding
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+      (t2 < t3)
     )
   )
 
-  (:method m_hauler_2_flat
-    :parameters (?h - hauler ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_hauler_to ?h ?l3)
-    :subtasks (and
-      (task0 (move-hauler-flat ?h ?l1 ?l2))
-      (task1 (move-hauler-flat ?h ?l2 ?l3))
+  ;; Hauler recursive steep step: restricted to tracked-hauler, triggered ONLY when no direct link exists
+  (:method m_hauler_step_steep
+    :parameters (?h - tracked-hauler ?from - location ?mid - location ?to - location)
+    :task (get_hauler_to ?h ?to)
+    :precondition (and
+      (hauler-at ?h ?from)
+      (not (= ?from ?to))
+      (not (flat-track-connected ?from ?to))
+      (not (steep-track-connected ?from ?to))
+      (steep-track-connected ?from ?mid)
+      (not (= ?mid ?from))
+      (not (= ?mid ?to))
+      (not (hauler-visited ?h ?mid))
     )
-    :ordering (and (task0 < task1))
+    :subtasks (and
+      (t0 (mark-hauler-visited ?h ?from))
+      (t1 (move-hauler-steep ?h ?from ?mid))
+      (t2 (get_hauler_to ?h ?to))
+      (t3 (unmark-hauler-visited ?h ?from))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+      (t2 < t3)
+    )
   )
 
-  (:method m_hauler_flat_then_steep
-    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_hauler_to ?h ?l3)
-    :subtasks (and
-      (task0 (move-hauler-flat ?h ?l1 ?l2))
-      (task1 (move-hauler-steep ?h ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  (:method m_hauler_steep_then_flat
-    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_hauler_to ?h ?l3)
-    :subtasks (and
-      (task0 (move-hauler-steep ?h ?l1 ?l2))
-      (task1 (move-hauler-flat ?h ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  (:method m_hauler_2_steep
-    :parameters (?h - tracked-hauler ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_hauler_to ?h ?l3)
-    :subtasks (and
-      (task0 (move-hauler-steep ?h ?l1 ?l2))
-      (task1 (move-hauler-steep ?h ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  ;; Navigazione picker (non ricorsiva / aciclica, max 2 passi)
-  (:method m_picker_here
+  ;; Picker base case: already at destination
+  (:method m_picker_already_there
     :parameters (?p - picker ?l - location)
     :task (get_picker_to ?p ?l)
-    :subtasks (and
-      (task0 (noop-picker ?p ?l))
-    )
-  )
-
-  (:method m_picker_move_flat
-    :parameters (?p - picker ?l1 - location ?l2 - location)
-    :task (get_picker_to ?p ?l2)
-    :subtasks (and
-      (task0 (move-picker-flat ?p ?l1 ?l2))
-    )
-  )
-
-  (:method m_picker_move_steep
-    :parameters (?p - picker ?l1 - location ?l2 - location)
-    :task (get_picker_to ?p ?l2)
-    :subtasks (and
-      (task0 (move-picker-steep ?p ?l1 ?l2))
-    )
-  )
-
-  (:method m_picker_2_flat
-    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_picker_to ?p ?l3)
-    :subtasks (and
-      (task0 (move-picker-flat ?p ?l1 ?l2))
-      (task1 (move-picker-flat ?p ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  (:method m_picker_flat_then_steep
-    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_picker_to ?p ?l3)
-    :subtasks (and
-      (task0 (move-picker-flat ?p ?l1 ?l2))
-      (task1 (move-picker-steep ?p ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  (:method m_picker_steep_then_flat
-    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_picker_to ?p ?l3)
-    :subtasks (and
-      (task0 (move-picker-steep ?p ?l1 ?l2))
-      (task1 (move-picker-flat ?p ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  (:method m_picker_2_steep
-    :parameters (?p - picker ?l1 - location ?l2 - location ?l3 - location)
-    :task (get_picker_to ?p ?l3)
-    :subtasks (and
-      (task0 (move-picker-steep ?p ?l1 ?l2))
-      (task1 (move-picker-steep ?p ?l2 ?l3))
-    )
-    :ordering (and (task0 < task1))
-  )
-
-  ;; Consegna completa di una varietà (totalmente ordinato)
-  (:method m_deliver_variety
-    :parameters (?p - picker ?v - vineyard-row ?var - variety ?l_row - location
-                 ?h - hauler ?tr - trailer ?c - crate ?t - tank ?l_hall - location
-                 ?n - num ?n1 - num)
-    :task (deliver_variety ?p ?v ?var ?l_row ?h ?tr ?c ?t ?l_hall)
-    :subtasks (and
-      (task0 (get_picker_to ?p ?l_row))
-      (task1 (get_hauler_to ?h ?l_row))
-      (task2 (unload-crate-from-trailer ?h ?tr ?c ?l_row ?n ?n1))
-      (task3 (harvest-vineyard-row ?p ?v ?l_row ?var ?c))
-      (task4 (load-crate-onto-trailer ?h ?tr ?c ?l_row ?n ?n1))
-      (task5 (get_hauler_to ?h ?l_hall))
-      (task6 (unload-crate-into-tank ?h ?tr ?c ?t ?l_hall ?var))
-    )
-    :ordering (and
-      (task0 < task1)
-      (task1 < task2)
-      (task2 < task3)
-      (task3 < task4)
-      (task4 < task5)
-      (task5 < task6)
-    )
-  )
-
-  ;; Lavaggio cassa direttamente sul rimorchio
-  (:method m_wash_and_reuse
-    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_wash - location)
-    :task (wash_and_reuse_crate ?h ?tr ?c ?l_wash)
-    :subtasks (and
-      (task0 (get_hauler_to ?h ?l_wash))
-      (task1 (wash-crate ?h ?tr ?c ?l_wash))
-    )
-    :ordering (and
-      (task0 < task1)
-    )
-  )
-
-  ;; --- 3. AZIONI PRIMITIVE ---
-  (:action noop-hauler
-    :parameters (?h - hauler ?l - location)
-    :precondition (and (hauler-at ?h ?l))
-    :effect ()
-  )
-
-  (:action noop-picker
-    :parameters (?p - picker ?l - location)
     :precondition (and (picker-at ?p ?l))
-    :effect ()
+    :subtasks ()
   )
 
+  ;; Picker direct 1-step flat move
+  (:method m_picker_direct_flat
+    :parameters (?p - picker ?from - location ?to - location)
+    :task (get_picker_to ?p ?to)
+    :precondition (and
+      (picker-at ?p ?from)
+      (not (= ?from ?to))
+      (flat-track-connected ?from ?to)
+    )
+    :subtasks (and
+      (t0 (move-picker-flat ?p ?from ?to))
+    )
+  )
+
+  ;; Picker direct 1-step steep move
+  (:method m_picker_direct_steep
+    :parameters (?p - picker ?from - location ?to - location)
+    :task (get_picker_to ?p ?to)
+    :precondition (and
+      (picker-at ?p ?from)
+      (not (= ?from ?to))
+      (steep-track-connected ?from ?to)
+    )
+    :subtasks (and
+      (t0 (move-picker-steep ?p ?from ?to))
+    )
+  )
+
+  ;; Picker recursive flat step: triggered ONLY when no direct link exists and ?mid is unvisited
+  (:method m_picker_step_flat
+    :parameters (?p - picker ?from - location ?mid - location ?to - location)
+    :task (get_picker_to ?p ?to)
+    :precondition (and
+      (picker-at ?p ?from)
+      (not (= ?from ?to))
+      (not (flat-track-connected ?from ?to))
+      (not (steep-track-connected ?from ?to))
+      (flat-track-connected ?from ?mid)
+      (not (= ?mid ?from))
+      (not (= ?mid ?to))
+      (not (picker-visited ?p ?mid))
+    )
+    :subtasks (and
+      (t0 (mark-picker-visited ?p ?from))
+      (t1 (move-picker-flat ?p ?from ?mid))
+      (t2 (get_picker_to ?p ?to))
+      (t3 (unmark-picker-visited ?p ?from))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+      (t2 < t3)
+    )
+  )
+
+  ;; Picker recursive steep step: triggered ONLY when no direct link exists and ?mid is unvisited
+  (:method m_picker_step_steep
+    :parameters (?p - picker ?from - location ?mid - location ?to - location)
+    :task (get_picker_to ?p ?to)
+    :precondition (and
+      (picker-at ?p ?from)
+      (not (= ?from ?to))
+      (not (flat-track-connected ?from ?to))
+      (not (steep-track-connected ?from ?to))
+      (steep-track-connected ?from ?mid)
+      (not (= ?mid ?from))
+      (not (= ?mid ?to))
+      (not (picker-visited ?p ?mid))
+    )
+    :subtasks (and
+      (t0 (mark-picker-visited ?p ?from))
+      (t1 (move-picker-steep ?p ?from ?mid))
+      (t2 (get_picker_to ?p ?to))
+      (t3 (unmark-picker-visited ?p ?from))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+      (t2 < t3)
+    )
+  )
+
+  ;; --- 3. STATE-DRIVEN METHODS FOR CRATE MANAGEMENT ---
+  ;; Case A: crate is already on the trailer, empty, and clean -> no action required
+  (:method m_crate_ready_on_trailer
+    :parameters (?h - hauler ?tr - trailer ?c - crate)
+    :task (ensure_crate_ready ?h ?tr ?c)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-on-trailer ?c ?tr)
+      (is-crate-empty ?c)
+      (is-crate-clean ?c)
+    )
+    :subtasks ()
+  )
+
+  ;; Case B: crate is on the trailer but dirty -> navigate to wash station and sanitize it
+  (:method m_crate_dirty_on_trailer
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_wash - location)
+    :task (ensure_crate_ready ?h ?tr ?c)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-on-trailer ?c ?tr)
+      (is-crate-empty ?c)
+      (not (is-crate-clean ?c))
+      (is-wash-station ?l_wash)
+    )
+    :subtasks (and
+      (t0 (get_hauler_to ?h ?l_wash))
+      (t1 (wash-crate ?h ?tr ?c ?l_wash))
+    )
+    :ordering (and (t0 < t1))
+  )
+
+  ;; Case C: crate is on the ground -> reach it, load it, and recursively verify cleanliness
+  (:method m_crate_on_ground
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l_c - location ?n - num ?n1 - num)
+    :task (ensure_crate_ready ?h ?tr ?c)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-at ?c ?l_c)
+      (is-crate-empty ?c)
+      (trailer-load ?tr ?n)
+      (next ?n ?n1)
+      (not (trailer-capacity ?tr ?n))
+    )
+    :subtasks (and
+      (t0 (get_hauler_to ?h ?l_c))
+      (t1 (load-crate-onto-trailer ?h ?tr ?c ?l_c ?n ?n1))
+      (t2 (ensure_crate_ready ?h ?tr ?c))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+    )
+  )
+
+  ;; Dynamic unload helper: binds current trailer-load only when unloading is about to execute
+  (:method m_unload_crate_step
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
+    :task (unload_crate_step ?h ?tr ?c ?l)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-on-trailer ?c ?tr)
+      (trailer-load ?tr ?n1)
+      (next ?n ?n1)
+    )
+    :subtasks (and
+      (t0 (unload-crate-from-trailer ?h ?tr ?c ?l ?n ?n1))
+    )
+  )
+
+  ;; Dynamic load helper: binds current trailer-load only when loading is about to execute
+  (:method m_load_crate_step
+    :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
+    :task (load_crate_step ?h ?tr ?c ?l)
+    :precondition (and
+      (hauler-tows ?h ?tr)
+      (crate-at ?c ?l)
+      (trailer-load ?tr ?n)
+      (next ?n ?n1)
+      (not (trailer-capacity ?tr ?n))
+    )
+    :subtasks (and
+      (t0 (load-crate-onto-trailer ?h ?tr ?c ?l ?n ?n1))
+    )
+  )
+
+  ;; --- 4. AUTONOMOUS VARIETY DELIVERY (TOTAL ORDERING FOR SEARCH EFFICIENCY) ---
+  ;; Fully autonomous end-to-end delivery: prepares a clean crate, dispatches picker and hauler,
+  ;; harvests the matching unharvested row, transports grapes to the target tank, and unloads.
+  ;; Total ordering prevents redundant interleavings during PANDA's progression search.
+  (:method m_deliver_variety
+    :parameters (?t - tank ?var - variety ?p - picker ?v - vineyard-row ?l_row - location
+                 ?h - hauler ?tr - trailer ?c - crate ?l_hall - location)
+    :task (deliver_variety ?t ?var)
+    :precondition (and
+      (tank-at ?t ?l_hall)
+      (vineyard-row-variety ?v ?var)
+      (vineyard-row-at ?v ?l_row)
+      (not (vineyard-row-harvested ?v))
+      (hauler-tows ?h ?tr)
+    )
+    :subtasks (and
+      (t0 (ensure_crate_ready ?h ?tr ?c))
+      (t1 (get_picker_to ?p ?l_row))
+      (t2 (get_hauler_to ?h ?l_row))
+      (t3 (unload_crate_step ?h ?tr ?c ?l_row))
+      (t4 (harvest-vineyard-row ?p ?v ?l_row ?var ?c))
+      (t5 (load_crate_step ?h ?tr ?c ?l_row))
+      (t6 (get_hauler_to ?h ?l_hall))
+      (t7 (unload-crate-into-tank ?h ?tr ?c ?t ?l_hall ?var))
+    )
+    :ordering (and
+      (t0 < t1)
+      (t1 < t2)
+      (t2 < t3)
+      (t3 < t4)
+      (t4 < t5)
+      (t5 < t6)
+      (t6 < t7)
+    )
+  )
+
+  ;; --- 5. PRIMITIVE ACTIONS ---
+  ;; Bookkeeping actions for cycle-free recursive navigation
+  (:action mark-hauler-visited
+    :parameters (?h - hauler ?l - location)
+    :precondition (and (not (hauler-visited ?h ?l)))
+    :effect (and (hauler-visited ?h ?l))
+  )
+
+  (:action unmark-hauler-visited
+    :parameters (?h - hauler ?l - location)
+    :precondition (and (hauler-visited ?h ?l))
+    :effect (and (not (hauler-visited ?h ?l)))
+  )
+
+  (:action mark-picker-visited
+    :parameters (?p - picker ?l - location)
+    :precondition (and (not (picker-visited ?p ?l)))
+    :effect (and (picker-visited ?p ?l))
+  )
+
+  (:action unmark-picker-visited
+    :parameters (?p - picker ?l - location)
+    :precondition (and (picker-visited ?p ?l))
+    :effect (and (not (picker-visited ?p ?l)))
+  )
+
+  ;; Picker movement actions
   (:action move-picker-flat
     :parameters (?p - picker ?from - location ?to - location)
     :precondition (and (picker-at ?p ?from)
@@ -253,6 +434,7 @@
                  (not (picker-at ?p ?from)))
   )
 
+  ;; Harvest an unharvested vineyard row into an empty, clean crate on the ground
   (:action harvest-vineyard-row
     :parameters (?p - picker ?v - vineyard-row ?l - location ?var - variety ?c - crate)
     :precondition (and (picker-at ?p ?l)
@@ -267,6 +449,7 @@
                  (not (is-crate-empty ?c)))
   )
 
+  ;; Hauler movement actions
   (:action move-hauler-flat
     :parameters (?h - hauler ?from - location ?to - location)
     :precondition (and (hauler-at ?h ?from)
@@ -283,6 +466,7 @@
                  (not (hauler-at ?h ?from)))
   )
 
+  ;; Load a crate from the ground onto a trailer, incrementing discrete load if below capacity
   (:action load-crate-onto-trailer
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
     :precondition (and (hauler-at ?h ?l)
@@ -297,6 +481,7 @@
                  (trailer-load ?tr ?n1))
   )
 
+  ;; Unload a crate from a trailer onto the ground, decrementing discrete trailer load
   (:action unload-crate-from-trailer
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
     :precondition (and (hauler-at ?h ?l)
@@ -310,6 +495,7 @@
                  (trailer-load ?tr ?n))
   )
 
+  ;; Sanitize an empty, dirty crate while loaded on a trailer at the wash station
   (:action wash-crate
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location)
     :precondition (and (hauler-at ?h ?l)
@@ -321,6 +507,7 @@
     :effect (and (is-crate-clean ?c))
   )
 
+  ;; Pour grapes from a crate on a trailer directly into a tank (leaves crate empty and dirty)
   (:action unload-crate-into-tank
     :parameters (?h - hauler ?tr - trailer ?c - crate ?t - tank ?l - location ?var - variety)
     :precondition (and (hauler-at ?h ?l)

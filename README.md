@@ -118,7 +118,7 @@ Hillside-Vineyard-Harvest/
                 │   └── vineyard_launch.py
                 ├── pddl/
                 │   ├── domain.pddl
-                │   └── problem5_copy_of_problem4.pddl
+                │   └── problem4_ROS.pddl
                 └── src/
                     └── fake_action_node.cpp
 ```
@@ -355,7 +355,7 @@ Each action is assigned a proportional duration (abstract time units, roughly co
 | :--- | :---: |
 | **Planner** | OPTIC (`-N`) |
 | **States Evaluated** | 11,674 |
-| **Search Time** | **12.07s** |
+| **Search Time** | **13,38s** |
 | **Makespan (Cost)** | **473.046** |
 | **Haulers Used** | `h-tracked`, `h-wheeled` |
 | **Crates Used** | `c1`, `c2` |
@@ -379,7 +379,7 @@ To validate the temporal plan with **VAL**, first strip OPTIC's header/summary l
 ```bash
 grep -E '^[0-9]+\.[0-9]+:' solution_problem4.txt > plan_p4_clean.txt
 
-\$VAL_PATH -v -t 0.001 domain.pddl problem4.pddl plan_p4_clean.txt
+$VAL_PATH -v -t 0.001 domain.pddl problem4.pddl plan_p4_clean.txt
 ```
 
 ---
@@ -405,8 +405,9 @@ vineyard_plansys2/
 ├── package.xml                          # Package metadata and dependencies
 ├── pddl/
 │   ├── domain.pddl                      # PlanSys2-compatible temporal PDDL domain
-│   └── problem5_copy_of_problem4.pddl   # Reference temporal PDDL problem instance
+│   └── problem4_ROS.pddl                # Reference temporal PDDL problem instance
 ├── launch/
+│   ├── commands.txt                     # Scripted instances, predicates, and full goal for PlanSys2
 │   └── vineyard_launch.py               # Monolithic launch file starting PlanSys2 + 9 action nodes
 ├── src/
 │   └── fake_action_node.cpp             # Parametric C++ ActionExecutorClient for all actions
@@ -444,25 +445,25 @@ ros2 run plansys2_terminal plansys2_terminal
 ```
 
 4. **Load the problem instance, compute the plan, and execute:**
-Inside the `plansys2_terminal` prompt (`>`), populate the knowledge base with `set instance`, `set predicate` (including `(is-tracked h_tracked)`), and `set goal`, then run:
+Inside the `plansys2_terminal` prompt (`>`), load the complete instance, initial predicates (including `(is-tracked h_tracked)`), and full goal from `commands.txt`, then run:
 
 ```text
-get domain actions
+source src/vineyard_plansys2/launch/commands.txt 1
 get plan
 run
 ```
 
 ### Results Analysis
 
-**PlanSys2** successfully parsed the adapted domain, activated all lifecycle nodes (`domain_expert`, `problem_expert`, `planner`, `executor`), and used **KAIROS** to compute a valid temporal plan covering all goal requirements (`t1`: `nebbiolo`; `t2`: `barbera` and `dolcetto`; both haulers and all four clean crates returned to `cellar_yard`).
+**PlanSys2** successfully parsed the adapted domain, activated all lifecycle nodes (`domain_expert`, `problem_expert`, `planner`, `executor`), and used **KAIROS** to compute a valid temporal plan covering all goal requirements (`t1`: `nebbiolo`; `t2`: `barbera` and `dolcetto`; `t3`: `moscato`; both haulers and all four clean crates returned to `cellar_yard`).
 
 | Metric | Value |
 | :--- | :---: |
 | **Planner Backend** | KAIROS (`plansys2/KairosPlanSolver`) |
-| **Plan Makespan** | **287.025** time units |
-| **Actions Executed** | 28 (with parallel steps at `t=0` and `t=40.003`) |
+| **Plan Makespan** | **356.032** time units |
+| **Actions Executed** | 35 (with parallel steps at `t=0` and `t=40.003`) |
 | **Haulers Used** | `h_tracked` (`h_wheeled` parked at `cellar_yard`) |
-| **Crates Used** | `c4` (3 wash cycles at `wash_station`) |
+| **Crates Used** | `c4` (4 wash cycles at `wash_station`) |
 | **Execution Status** | `execute_and_check_plan: Plan Succeeded` |
 
 During execution, `fake_action_node` instances ran concurrently where allowed by the temporal plan (e.g., `load-crate-onto-trailer` overlapping with `move-picker-steep` at `t=0`, and `move-picker-steep` overlapping with `move-hauler-steep` at `t=40.003`), completing every step cleanly and confirming end-to-end integration between PDDL 2.1 planning and ROS 2 execution.

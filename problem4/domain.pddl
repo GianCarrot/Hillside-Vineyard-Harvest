@@ -1,18 +1,22 @@
 (define (domain hillside_vineyard_harvest_p4)
+
   (:requirements :strips :typing :durative-actions)
+
+  ;; --- 1. TYPE HIERARCHY ---
   (:types
-    location
-    vineyard-row
-    crate
-    variety
-    tank
-    picker
-    hauler
-    tracked-hauler wheeled-hauler - hauler
-    trailer
-    num
+    location                         ;; Nodes in the vineyard map
+    vineyard-row                     ;; Rows of vines to be harvested
+    crate                            ;; Containers used to collect and transport grapes
+    variety                          ;; Grape varieties (e.g., nebbiolo, barbera)
+    tank                             ;; Fermentation tanks where grapes are unloaded
+    picker                           ;; Workers who harvest grapes
+    hauler                           ;; Generic transport vehicle
+    tracked-hauler wheeled-hauler - hauler ;; Tracked (flat + steep) vs. wheeled (flat only)
+    trailer                          ;; Towed cart capable of carrying multiple crates
+    num                              ;; Symbolic integers for discrete trailer load counting
   )
 
+  ;; --- 2. PREDICATES ---
   (:predicates
     ;; Positional predicates
     (picker-at ?p - picker ?l - location)
@@ -22,38 +26,38 @@
     (vineyard-row-at ?v - vineyard-row ?l - location)
 
     ;; Static topology predicates
-    (flat-track-connected ?l1 - location ?l2 - location)
-    (steep-track-connected ?l1 - location ?l2 - location)
-    (is-wash-station ?l - location)
+    (flat-track-connected ?l1 - location ?l2 - location)  ;; Navigable by all agents
+    (steep-track-connected ?l1 - location ?l2 - location) ;; Navigable only by pickers and tracked-haulers
+    (is-wash-station ?l - location)                       ;; Designates a crate sanitization location
 
-    ;; Vineyard-row state predicates
-    (vineyard-row-harvested ?v - vineyard-row)
-    (vineyard-row-unharvested ?v - vineyard-row)
-    (vineyard-row-variety ?v - vineyard-row ?var - variety)
+    ;; Vineyard-row state predicates (positive inversion used instead of negative preconditions)
+    (vineyard-row-harvested ?v - vineyard-row)              ;; True once harvesting completes
+    (vineyard-row-unharvested ?v - vineyard-row)            ;; True before harvesting starts
+    (vineyard-row-variety ?v - vineyard-row ?var - variety) ;; Links a row to its grape variety
 
-    ;; Crate state predicates
-    (crate-contains-variety ?c - crate ?var - variety)
-    (is-crate-empty ?c - crate)
-    (is-crate-clean ?c - crate)
-    (is-crate-dirty ?c - crate)
+    ;; Crate state predicates (explicit clean/dirty flags avoid negative preconditions)
+    (crate-contains-variety ?c - crate ?var - variety)    ;; True if the crate holds grapes of ?var
+    (is-crate-empty ?c - crate)                           ;; True if the crate holds no grapes
+    (is-crate-clean ?c - crate)                           ;; True if the crate is sanitized and ready for harvest
+    (is-crate-dirty ?c - crate)                           ;; True after unloading into a tank until washed
 
     ;; Tank state predicates
-    (tank-contains-variety ?t - tank ?var - variety)
+    (tank-contains-variety ?t - tank ?var - variety)      ;; True if ?var grapes have been poured into ?t
 
-    ;; Hauler & Trailer predicates
-    (hauler-tows ?h - hauler ?tr - trailer)
-    (crate-on-trailer ?c - crate ?tr - trailer)
-    (trailer-load ?tr - trailer ?n - num)
-    (trailer-capacity ?tr - trailer ?max - num)
-    (trailer-not-full ?tr - trailer ?n - num)
-    (next ?n1 - num ?n2 - num)
+    ;; Hauler and trailer state predicates
+    (hauler-tows ?h - hauler ?tr - trailer)               ;; Permanent pairing between a hauler and its trailer
+    (crate-on-trailer ?c - crate ?tr - trailer)           ;; True if crate ?c is currently loaded on trailer ?tr
+    (trailer-load ?tr - trailer ?n - num)                 ;; Current number of crates on trailer ?tr
+    (trailer-not-full ?tr - trailer ?n - num)             ;; Positive flag indicating load ?n is below max capacity
+    (next ?n1 - num ?n2 - num)                            ;; Successor relation (n2 = n1 + 1)
 
-    ;; Resource availability predicates
+    ;; Mutex / resource-availability predicates to prevent overlapping actions on the same agent
     (picker-free ?p - picker)
     (hauler-free ?h - hauler)
   )
 
-  ;; Picker actions
+  ;; --- 3. PICKER DURATIVE ACTIONS ---
+  ;; Move a picker along a flat track (duration: 10 time units)
   (:durative-action move-picker-flat
     :parameters (?p - picker ?from - location ?to - location)
     :duration (= ?duration 10)
@@ -70,6 +74,7 @@
     )
   )
 
+  ;; Move a picker along a steep track (duration: 20 time units)
   (:durative-action move-picker-steep
     :parameters (?p - picker ?from - location ?to - location)
     :duration (= ?duration 20)
@@ -86,7 +91,8 @@
     )
   )
 
-  ;; Design choice: picker harvests directly into a crate resting on a hauler's trailer
+  ;; Design choice: picker harvests directly into a clean crate resting on a hauler's trailer (duration: 15)
+  ;; Both picker and hauler are locked for the entire duration of the harvest
   (:durative-action harvest-vineyard-row-on-trailer
     :parameters (?p - picker ?h - hauler ?tr - trailer ?v - vineyard-row ?l - location ?var - variety ?c - crate)
     :duration (= ?duration 15)
@@ -115,7 +121,8 @@
     )
   )
 
-  ;; Hauler actions (trailer moves automatically with its towing hauler)
+  ;; --- 4. HAULER & TRAILER DURATIVE ACTIONS ---
+  ;; Move any hauler (and its towed trailer) along a flat track (duration: 10 time units)
   (:durative-action move-hauler-flat
     :parameters (?h - hauler ?from - location ?to - location)
     :duration (= ?duration 10)
@@ -132,6 +139,7 @@
     )
   )
 
+  ;; Move a tracked-hauler (and its towed trailer) along a steep track (duration: 20 time units)
   (:durative-action move-hauler-steep
     :parameters (?h - tracked-hauler ?from - location ?to - location)
     :duration (= ?duration 20)
@@ -148,6 +156,7 @@
     )
   )
 
+  ;; Load a crate from the ground onto a trailer, incrementing discrete load (duration: 5 time units)
   (:durative-action load-crate-onto-trailer
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
     :duration (= ?duration 5)
@@ -170,6 +179,7 @@
     )
   )
 
+  ;; Unload a crate from a trailer onto the ground, decrementing discrete load (duration: 5 time units)
   (:durative-action unload-crate-from-trailer
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location ?n - num ?n1 - num)
     :duration (= ?duration 5)
@@ -191,6 +201,7 @@
     )
   )
 
+  ;; Sanitize an empty, dirty crate while loaded on a trailer at the wash station (duration: 8 time units)
   (:durative-action wash-crate
     :parameters (?h - hauler ?tr - trailer ?c - crate ?l - location)
     :duration (= ?duration 8)
@@ -211,7 +222,8 @@
     )
   )
 
-  ;; Design choice: crate is poured into a tank directly from the trailer
+  ;; Design choice: pour grapes into a tank directly from the trailer (duration: 6 time units)
+  ;; Leaves the crate empty and dirty so it must be washed before reuse
   (:durative-action unload-crate-into-tank
     :parameters (?h - hauler ?tr - trailer ?c - crate ?t - tank ?l - location ?var - variety)
     :duration (= ?duration 6)

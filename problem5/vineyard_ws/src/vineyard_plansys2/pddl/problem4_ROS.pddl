@@ -1,5 +1,5 @@
-(define (problem vineyard-p4-instance)
-  (:domain hillside_vineyard_harvest_p4)
+(define (problem vineyard-p4-instance-ros)
+  (:domain hillside_vineyard_harvest_p4_ros)
   (:objects
     cellar-yard wash-station valley-plot north-terrace south-terrace fermentation-hall junction - location
     r-n1 r-s1 r-v1 r-v2 - vineyard-row

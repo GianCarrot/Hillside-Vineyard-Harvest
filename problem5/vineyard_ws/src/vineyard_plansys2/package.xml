@@ -3,9 +3,9 @@
 <package format="3">
   <name>vineyard_plansys2</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="gianl@todo.todo">gianl</maintainer>
-  <license>TODO: License declaration</license>
+  <description>PlanSys2 integration for the Hillside Vineyard Harvest domain</description>
+  <maintainer email="gianluca.rota@studenti.unitn.it">Gianluca Rota</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
