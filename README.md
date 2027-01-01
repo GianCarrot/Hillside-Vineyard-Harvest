@@ -262,9 +262,11 @@ From the `problem1/` or `problem2/` directory, set the Apptainer image path and 
 AppPATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/downward/downward.sif
 
 # Problem 1
+cd problem1/
 timeout 60 apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem1.pddl
 
 # Problem 2
+cd problem2/
 timeout 60 apptainer run $AppPATH --alias seq-sat-lama-2011 domain.pddl problem2.pddl
 ```
 
@@ -371,13 +373,13 @@ Each action is assigned a proportional duration (abstract time units, roughly co
 
 ### Results Analysis
 
-**OPTIC** was selected for its native support of PDDL 2.1 `:durative-actions`, its integration with `planutils` / `Apptainer`, and the `-N` flag for fast satisficing runs. It evaluated **11,674 states** and produced a valid concurrent plan in **12.07s** with a total makespan of **473.046** time units:
+**OPTIC** was selected for its native support of PDDL 2.1 `:durative-actions`, its integration with `planutils` / `Apptainer`, and the `-N` flag for fast satisficing runs. It evaluated **11,674 states** and produced a valid concurrent plan in **12.34s** with a total makespan of **473.046** time units:
 
 | Metric | Value |
 | :--- | :---: |
 | **Planner** | OPTIC (`-N`) |
-| **States Evaluated** | 11,674 |
-| **Search Time** | **13,38s** |
+| **States Evaluated** | 11674 |
+| **Search Time** | **12.34s** |
 | **Makespan (Cost)** | **473.046** |
 | **Haulers Used** | `h-tracked`, `h-wheeled` |
 | **Crates Used** | `c1`, `c2` |
@@ -482,7 +484,7 @@ run
 | Metric | Value |
 | :--- | :---: |
 | **Planner Backend** | KAIROS (`plansys2/KairosPlanSolver`) |
-| **Plan Makespan** | **356.032** time units |
+| **Plan Makespan** | **351.032** time units |
 | **Actions Executed** | 35 (with parallel steps at `t=0` and `t=40.003`) |
 | **Haulers Used** | `h_tracked` (`h_wheeled` parked at `cellar_yard`) |
 | **Crates Used** | `c4` (4 wash cycles at `wash_station`) |
