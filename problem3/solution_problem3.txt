@@ -124,7 +124,7 @@ Lifted reachability analysis and domain cleanup ... done.
 	number of epsilon methods = 0
 	number of primitive tasks = 29
 	number of constants = 30
-Grounded planning graph ... done in 211ms.
+Grounded planning graph ... done in 176ms.
 	Number of Grounded Actions 598
 	Number of Grounded Literals 246
 	number of abstract tasks = 6
@@ -171,7 +171,7 @@ Removing unnecessary predicates ... done.
 	number of primitive tasks = 406
 	number of constants = 0
 Omitting lifted reachability analysis ... 
-Grounded planning graph ... done in 46ms.
+Grounded planning graph ... done in 33ms.
 	Number of Grounded Actions 322
 	Number of Grounded Literals 101
 	number of abstract tasks = 40
@@ -229,7 +229,7 @@ Removing unnecessary predicates ... done.
 	number of primitive tasks = 298
 	number of constants = 0
 Omitting lifted reachability analysis ... 
-Grounded planning graph ... done in 22ms.
+Grounded planning graph ... done in 16ms.
 	Number of Grounded Actions 298
 	Number of Grounded Literals 89
 	number of abstract tasks = 41
@@ -293,14 +293,14 @@ Domain is regular: false
 Domain is tail recursive: false
 Domain is totally ordered: true
 Domain has last task in all methods: true
-Time remaining for planner 9223372036854773905ms
+Time remaining for planner 9223372036854773941ms
 Reducing flat domain ... done.
  - Reduced number of operators from 406 to 298
  - Reduced number of state-bits from 113 to 89
 Generating Relaxed Composition Model ...
 Calculating top down reachability ...
  - Found 339 SCCs with up to 1 tasks.
- - Reachability calculated in 5 ms.
+ - Reachability calculated in 6 ms.
  - model has 481 operators
  - model has 726 state features
  - operators' mean count of (pre, add, del) = (3.38, 1.42, 0.45)
@@ -318,7 +318,7 @@ Starting priority queue search
 Found solution 1 length 120
 Number of nodes in final fringe: 1378
 Generated search nodes (total): 20998
-Search time: 776 ms
+Search time: 702 ms
 
 Found a solution:
 __top_3 @ __artificialTopCompilation__top_3
@@ -494,7 +494,7 @@ It contains 169 modifications, including 120 actions.
 Panda says: SOLUTION
 ============ global ============
 randomseed     = 42
-peak memory    = 259511064
+peak memory    = 133329000
 planner result = SOLUTION
 ============ properties ============
 acyclic                  = false
@@ -523,40 +523,40 @@ numPrimTasks           = 120
 numShopTasks           = 0
 numDecompositions      = 49
 findShortestPlan       = 0
-foundShortestPlanAfter = 768
-foundFirstPlanAfter    = 768
+foundShortestPlanAfter = 682
+foundFirstPlanAfter    = 683
 foundPlans             = 1
 
 ----------------- TIMINGS -----------------
 ============ total ============
-total = 2749
+total = 2639
 ============ parsing ============
-total                         = 631
-file parser                   = 301
-sort expansion                = 138
-closed world assumption       = 56
+total                         = 635
+file parser                   = 302
+sort expansion                = 132
+closed world assumption       = 64
 inherit preconditions         = 0
-shop methods                  = 34
-eliminate identical variables = 27
+shop methods                  = 31
+eliminate identical variables = 26
 strip domain of hybridity     = 3
-flatten formula               = 69
+flatten formula               = 74
 ============ preprocessing ============
-total                                      = 1179
-compile negative preconditions             = 28
+total                                      = 1129
+compile negative preconditions             = 30
 compile unit methods                       = 0
-split parameter                            = 26
-expand choiceless abstract tasks           = 33
+split parameter                            = 27
+expand choiceless abstract tasks           = 34
 compile methods with identical tasks       = 0
-removing unnecessary predicates            = 154
-lifted reachabiltiy analysis               = 53
-grounded planning graph analysis           = 424
-grounded task decomposition graph analysis = 336
-grounding                                  = 99
-create artificial top task                 = 7
+removing unnecessary predicates            = 109
+lifted reachabiltiy analysis               = 64
+grounded planning graph analysis           = 359
+grounded task decomposition graph analysis = 345
+grounding                                  = 136
+create artificial top task                 = 4
 ============ progression ============
-searchTime = 769
+searchTime = 684
 
-#1 "30 problem:05:number of primitive actions"="298";"30 problem:01:number of constants"="0";"30 problem:04:number of abstract actions"="41";"02 properties:04:tail recursive"="false";"30 progression:04:numSearchNodes"="20998";"30 progression:06:numPrimTasks"="120";"00 global:80:peak memory"="259511064";"30 progression:93:foundFirstPlanAfter"="768";"02 properties:02:mostly acyclic"="false";"30 problem:06:number of methods"="183";"30 problem:07:number of primitive shop actions"="156";"02 properties:05:totally ordered"="true";"02 properties:06:last task in all methods"="true";"30 problem:03:number of actions"="339";"30 problem:08:number of primitive non-shop actions"="142";"30 problem:02:number of predicates"="89";"30 progression:01:status"="solved";"30 progression:03:heuristic"="hhRelataxedComposition-with-hFF-EQ";"30 problem:10:average method size"="4";"02 properties:03:regular"="false";"30 problem:09:size of largest method"="9";"30 progression:08:numDecompositions"="49";"00 global:90:planner result"="SOLUTION";"02 properties:01:acyclic"="false";"30 progression:02:aStar"="1";"30 progression:92:foundShortestPlanAfter"="768";"00 global:02:randomseed"="42";"30 progression:07:numShopTasks"="0";"30 progression:91:findShortestPlan"="0";"30 progression:94:foundPlans"="1";"01 parsing:01:file parser"="301";"01 parsing:08:flatten formula"="69";"02 preprocessing:07:compile methods with identical tasks"="0";"01 parsing:07:strip domain of hybridity"="3";"02 preprocessing:08:removing unnecessary predicates"="154";"01 parsing:03:closed world assumption"="56";"02 preprocessing:11:lifted reachabiltiy analysis"="53";"01 parsing:02:sort expansion"="138";"01 parsing:00:total"="631";"30 progression:01:searchTime"="769";"01 parsing:04:inherit preconditions"="0";"02 preprocessing:01:compile negative preconditions"="28";"00 total:00:total"="2749";"02 preprocessing:12:grounded planning graph analysis"="424";"02 preprocessing:02:compile unit methods"="0";"02 preprocessing:23:grounded task decomposition graph analysis"="336";"02 preprocessing:04:split parameter"="26";"01 parsing:05:shop methods"="34";"01 parsing:06:eliminate identical variables"="27";"02 preprocessing:05:expand choiceless abstract tasks"="33";"02 preprocessing:00:total"="1179";"02 preprocessing:99:create artificial top task"="7";"02 preprocessing:84:grounding"="99"
+#1 "30 problem:05:number of primitive actions"="298";"30 problem:01:number of constants"="0";"30 problem:04:number of abstract actions"="41";"02 properties:04:tail recursive"="false";"30 progression:04:numSearchNodes"="20998";"30 progression:06:numPrimTasks"="120";"00 global:80:peak memory"="133329000";"30 progression:93:foundFirstPlanAfter"="683";"02 properties:02:mostly acyclic"="false";"30 problem:06:number of methods"="183";"30 problem:07:number of primitive shop actions"="156";"02 properties:05:totally ordered"="true";"02 properties:06:last task in all methods"="true";"30 problem:03:number of actions"="339";"30 problem:08:number of primitive non-shop actions"="142";"30 problem:02:number of predicates"="89";"30 progression:01:status"="solved";"30 progression:03:heuristic"="hhRelataxedComposition-with-hFF-EQ";"30 problem:10:average method size"="4";"02 properties:03:regular"="false";"30 problem:09:size of largest method"="9";"30 progression:08:numDecompositions"="49";"00 global:90:planner result"="SOLUTION";"02 properties:01:acyclic"="false";"30 progression:02:aStar"="1";"30 progression:92:foundShortestPlanAfter"="682";"00 global:02:randomseed"="42";"30 progression:07:numShopTasks"="0";"30 progression:91:findShortestPlan"="0";"30 progression:94:foundPlans"="1";"01 parsing:01:file parser"="302";"01 parsing:08:flatten formula"="74";"02 preprocessing:07:compile methods with identical tasks"="0";"01 parsing:07:strip domain of hybridity"="3";"02 preprocessing:08:removing unnecessary predicates"="109";"01 parsing:03:closed world assumption"="64";"02 preprocessing:11:lifted reachabiltiy analysis"="64";"01 parsing:02:sort expansion"="132";"01 parsing:00:total"="635";"30 progression:01:searchTime"="684";"01 parsing:04:inherit preconditions"="0";"02 preprocessing:01:compile negative preconditions"="30";"00 total:00:total"="2639";"02 preprocessing:12:grounded planning graph analysis"="359";"02 preprocessing:02:compile unit methods"="0";"02 preprocessing:23:grounded task decomposition graph analysis"="345";"02 preprocessing:04:split parameter"="27";"01 parsing:05:shop methods"="31";"01 parsing:06:eliminate identical variables"="26";"02 preprocessing:05:expand choiceless abstract tasks"="34";"02 preprocessing:00:total"="1129";"02 preprocessing:99:create artificial top task"="4";"02 preprocessing:84:grounding"="136"
 SOLUTION SEQUENCE
 0: SHOP_methodm_deliver_variety_15_precondition(nebbiolo,fermentation-hall,north-terrace,tr1,r-n1,t1,h-tracked)
 1: SHOP_methodm_crate_on_ground_12_precondition(cellar-yard,c2,n1,tr1,n0,h-tracked)

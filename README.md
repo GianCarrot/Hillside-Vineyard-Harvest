@@ -292,40 +292,43 @@ VAL_PATH=$HOME/.local/lib/python3.14/site-packages/planutils/packages/val/bin/Va
 
 ## HTN Planning (HDDL)
 
-- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks, ordered subtasks, and domain methods grounded on the same physical and hygiene constraints as the trailer-extended formulation.
-- **No-op Actions:** Includes `noop-picker` and `noop-hauler` actions to handle already-positioned or idle robots during method decomposition.
-- **Valid vs. Optimal:** Generates a **54-step** valid plan (`solution_problem3.txt`) that fulfills all tank recipes (`nebbiolo`, `barbera`, `dolcetto`, `moscato`), washes the crate after each pour, and returns all robots and clean crates to `cellar-yard`.
+- **Hierarchical Decomposition:** Models the harvest workflow using compound tasks (`deliver_variety`, `ensure_crate_ready`, `get_hauler_to`, `get_picker_to`), ordered subtasks (`totally ordered = true`), and domain methods grounded on the same physical and hygiene constraints as the trailer-extended formulation.
+- **Loop-Free Navigation (No `noop` Actions):** Replaces explicit `noop-picker` and `noop-hauler` actions with empty base-case methods (`m_picker_already_there`, `m_hauler_already_there`) and cycle-prevention bookkeeping (`mark-*-visited` / `unmark-*-visited`).
+- **Valid vs. Optimal:** Generates a valid plan of **120 primitive actions** (`solution_problem3.txt`, out of 169 modifications including 49 decompositions) that fulfills all tank recipes (`nebbiolo`, `barbera`, `dolcetto`, `moscato`) and returns both haulers to `cellar-yard`.
 
 ### Results Analysis
 
-The **HTN** solver generates a valid **54-step** plan (`solution_problem3.txt`, indices `0` to `53`) that fulfills all tank recipes and final-state conditions:
+Using A* search with the `hhRelataxedComposition-with-hFF-EQ` heuristic, **PANDA** solves the instance in **684 ms** of search time (**2,639 ms** total, **20,998** search nodes, **133.3 MB** peak memory):
 
 | Metric | Classical PDDL (`problem2`, best) | HTN / HDDL (`problem3`) |
 | :--- | :---: | :---: |
-| **Plan Length** | **39 steps** | 54 steps |
-| **Crates Used** | `c1`, `c2` | `c1` |
-| **Haulers Used** | `h-tracked` | `h-tracked` (+ idle `h-wheeled`) |
-| **Wash Cycles** | 2 | 4 |
-| **No-op Actions** | 0 | 4 (`3 noop-picker`, `1 noop-hauler`) |
+| **Plan Length** | **39 actions** | 120 primitive actions* |
+| **Crates Used** | `c1`, `c2` | `c2` |
+| **Haulers Used** | `h-tracked` | `h-tracked` (+ parked `h-wheeled`) |
+| **Wash Cycles** | 2 | 3 |
+| **No-op Actions** | 0 | 0 (empty subtasks replace `noop`) |
+
+*\*Includes `mark-*-visited`, `unmark-*-visited`, and internal PANDA `SHOP_method..._precondition` checks.*
+
+> **Why `SHOP_method..._precondition` appears in the plan:** Following the **SHOP** (*Simple Hierarchical Ordered Planner*) paradigm, HDDL methods declare explicit state preconditions. During parsing, PANDA enables `CompileSHOPMethods` to translate each method precondition into a dummy primitive action placed at the start of its subtasks. This lets the progression search verify method applicability using the same mechanism as regular primitive actions, which increases the reported total of 120 actions.
 
 As expected in satisficing HTN planning, the solver prioritizes **hierarchical validity** over global plan optimization. Unlike Fast Downward's anytime refinement (`seq-sat-lama-2011`), which actively minimizes action count, the HTN planner accepts the first decomposition that satisfies all compound tasks and domain constraints:
 
-- **Harvest Sequence:** Using a single crate (`c1`) and a single hauler (`h-tracked`), the plan executes four sequential harvest-delivery-wash cycles:
+- **Harvest Sequence:** Using a single crate (`c2`) and a single hauler (`h-tracked` with `tr1`), the plan executes four sequential cycles:
   1. `nebbiolo` from `r-n1` (`north-terrace`, picked by `p2`) → `t1` → `wash-station`
   2. `barbera` from `r-v1` (`valley-plot`, picked by `p1`) → `t2` → `wash-station`
   3. `dolcetto` from `r-v2` (`valley-plot`, picked by `p1`) → `t2` → `wash-station`
-  4. `moscato` from `r-s1` (`south-terrace`, picked by `p2`) → `t3` → `wash-station`
-- **Final State:** After the last wash cycle, `h-tracked` returns to `cellar-yard` and unloads `c1`, while `h-wheeled` remains parked there throughout the mission (`noop-hauler`).
-- **Observed Sub-optimality:** Relying exclusively on `c1` and `h-tracked` introduces redundant travel across `junction` and forces four separate trips to the `wash-station`. These inefficiencies reflect the trade-off between **explicit procedural control** in HDDL methods and **automated optimization** in classical/temporal planners.
+  4. `moscato` from `r-s1` (`south-terrace`, picked by `p2`) → `t3`
+- **Final State:** After unloading `moscato` into `t3`, `h-tracked` returns to `cellar-yard` via `junction`, while `h-wheeled` remains parked there throughout the mission (`m_hauler_already_there`).
+- **Observed Sub-optimality:** Relying exclusively on `c2` and `h-tracked` introduces redundant travel across `junction` and forces three separate trips to `wash-station`. These inefficiencies reflect the trade-off between **explicit procedural control** in HDDL methods and **automated optimization** in classical/temporal planners.
 
 ### Execution (WSL / Ubuntu)
 From the `problem3/` directory, run the PANDA HTN planner on the HDDL domain and problem files:
 
 ```bash
-# Example using pandaPI via planutils
+# Run PANDA with the built-in HDDL parser
 java -jar PANDA.jar -parser hddl domain.hddl problem3.hddl > solution_problem3.txt
 ```
-
 ---
 
 ## Temporal Planning (PDDL 2.1)
