@@ -1,0 +1,59 @@
+[0.077s] Invoking command in '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical /usr/bin/cmake /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/vineyard_ws/src/vineyard_plansys2 -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2
+[0.858s] -- The C compiler identification is GNU 15.2.0
+[2.799s] -- The CXX compiler identification is GNU 15.2.0
+[3.624s] -- Detecting C compiler ABI info
+[4.339s] -- Detecting C compiler ABI info - done
+[4.427s] -- Check for working C compiler: /usr/bin/cc - skipped
+[4.431s] -- Detecting C compile features
+[4.433s] -- Detecting C compile features - done
+[4.483s] -- Detecting CXX compiler ABI info
+[5.194s] -- Detecting CXX compiler ABI info - done
+[5.287s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[5.288s] -- Detecting CXX compile features
+[5.290s] -- Detecting CXX compile features - done
+[5.367s] -- Found ament_cmake: 2.8.10 (/opt/ros/lyrical/share/ament_cmake/cmake)
+[10.454s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[12.003s] -- Found rclcpp: 32.0.7 (/opt/ros/lyrical/share/rclcpp/cmake)
+[13.141s] -- Found rosidl_generator_c: 5.2.3 (/opt/ros/lyrical/share/rosidl_generator_c/cmake)
+[13.517s] -- Found rosidl_generator_cpp: 5.2.3 (/opt/ros/lyrical/share/rosidl_generator_cpp/cmake)
+[14.159s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[14.636s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[16.348s] -- Found rmw_implementation_cmake: 7.10.3 (/opt/ros/lyrical/share/rmw_implementation_cmake/cmake)
+[16.446s] -- Found rmw_fastrtps_cpp: 9.4.12 (/opt/ros/lyrical/share/rmw_fastrtps_cpp/cmake)
+[17.539s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[19.378s] -- Found plansys2_executor: 4.0.0 (/opt/ros/lyrical/share/plansys2_executor/cmake)
+[25.157s] -- Found plansys2_bt_actions: 4.0.0 (/opt/ros/lyrical/share/plansys2_bt_actions/cmake)
+[25.707s] -- Configuring done (25.5s)
+[26.213s] -- Generating done (0.5s)
+[29.293s] -- Build files have been written to: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2
+[29.302s] Invoked command in '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical /usr/bin/cmake /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/vineyard_ws/src/vineyard_plansys2 -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2
+[29.310s] Invoking command in '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical /usr/bin/cmake --build /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2 -- -j16 -l16
+[29.494s] [ 50%] [32mBuilding CXX object CMakeFiles/fake_action_node.dir/src/fake_action_node.cpp.o[0m
+[36.382s] [100%] [1m[32mLinking CXX executable fake_action_node[0m
+[37.372s] [100%] Built target fake_action_node
+[37.397s] Invoked command in '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical /usr/bin/cmake --build /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2 -- -j16 -l16
+[37.421s] Invoking command in '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical /usr/bin/cmake --install /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2
+[37.438s] -- Install configuration: ""
+[37.446s] -- Execute custom install script
+[37.462s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/lib/vineyard_plansys2/fake_action_node
+[37.524s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/launch/commands.txt
+[37.555s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/launch/vineyard_launch.py
+[37.612s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/pddl/domain.pddl
+[37.645s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/pddl/problem4_ROS.pddl
+[37.710s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/ament_index/resource_index/package_run_dependencies/vineyard_plansys2
+[37.760s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/ament_index/resource_index/parent_prefix_path/vineyard_plansys2
+[37.803s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/ament_prefix_path.sh
+[37.840s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/ament_prefix_path.dsv
+[37.874s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/path.sh
+[37.910s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/path.dsv
+[37.946s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.bash
+[37.978s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.fish
+[38.009s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.sh
+[38.041s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.zsh
+[38.073s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.dsv
+[38.107s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/package.dsv
+[38.156s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/ament_index/resource_index/packages/vineyard_plansys2
+[38.205s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/cmake/vineyard_plansys2Config.cmake
+[38.234s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/cmake/vineyard_plansys2Config-version.cmake
+[38.274s] -- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/package.xml
+[38.318s] Invoked command in '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/lyrical /usr/bin/cmake --install /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2

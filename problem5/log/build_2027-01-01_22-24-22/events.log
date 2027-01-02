@@ -1,0 +1,136 @@
+[0.000000] (-) TimerEvent: {}
+[0.001007] (vineyard_plansys2) JobQueued: {'identifier': 'vineyard_plansys2', 'dependencies': OrderedDict()}
+[0.001775] (vineyard_plansys2) JobStarted: {'identifier': 'vineyard_plansys2'}
+[0.020533] (vineyard_plansys2) JobProgress: {'identifier': 'vineyard_plansys2', 'progress': 'cmake'}
+[0.031130] (vineyard_plansys2) JobProgress: {'identifier': 'vineyard_plansys2', 'progress': 'build'}
+[0.033830] (vineyard_plansys2) Command: {'cmd': ['/usr/bin/cmake', '--build', '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2', '--', '-j16', '-l16'], 'cwd': '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'gianl', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/lyrical/opt/gz_math_vendor/lib:/opt/ros/lyrical/opt/gz_utils_vendor/lib:/opt/ros/lyrical/opt/rviz_ogre_vendor/lib:/opt/ros/lyrical/lib/x86_64-linux-gnu:/opt/ros/lyrical/opt/gz_cmake_vendor/lib:/opt/ros/lyrical/lib', 'HOME': '/home/gianl', 'ROS_PYTHON_VERSION': '3', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'WSL_DISTRO_NAME': 'Ubuntu', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'lyrical', 'LOGNAME': 'gianl', 'NAME': 'DESKTOP-BU3868V', 'WSL_INTEROP': '/run/WSL/355_interop', 'PULSE_SERVER': 'unix:/mnt/wslg/PulseServer', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'TERM': 'xterm-256color', 'PATH': '/home/gianl/.local/bin:/opt/ros/lyrical/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/WindowsApps/MicrosoftCorporationII.WindowsSubsystemForLinux_3.0.5.0_x64__8wekyb3d8bbwe:/mnt/c/Program Files/ImageMagick-6.9.13-Q16-HDRI:/mnt/c/Program Files/Common Files/Oracle/Java/javapath:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files (x86)/MySQL/Connector J 8.0:/mnt/c/Program Files/Microsoft SQL Server/150/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files (x86)/dotnet/:/mnt/c/Program Files (x86)/Java/jdk-19_windows-x64_bin/jdk-19:/mnt/c/MinGW/bin:/mnt/c/Program Files/nodejs/:/mnt/c/Apache/Maven/apache-maven-3.9.7/bin:/mnt/c/Program Files/Java/jdk-21.0.3/bin:/mnt/c/Program Files/Java/jdk-21/bin:/mnt/c/ProgramData/Microsoft/Windows/Start Menu/Programs/Ghostscript:/mnt/c/Program Files/Tesseract-OCR:/mnt/c/Users/gianl/AppData/Local/Packages/PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0/LocalCache/local-packages/Python312/Scripts:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/WSL/:/mnt/c/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/:/mnt/c/Program Files/MySQL/MySQL Shell 8.0/bin/:/mnt/c/Users/gianl/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/gianl/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/xampp/php:/mnt/c/Users/gianl/AppData/Local/ComposerSetup/bin:/mnt/c/Users/gianl/AppData/Roaming/Composer/vendor/bin:/mnt/c/Users/gianl/.dotnet/tools:/mnt/c/Users/gianl/AppData/Local/GitHubDesktop/bin:/mnt/c/ghcup/bin:/mnt/c/MinGW/bin:/mnt/c/Users/gianl/AppData/Roaming/npm:/mnt/c/Program Files/JetBrains/PyCharm 2024.3.1.1/bin:/mnt/c/ProgramData/Microsoft/Windows/Start Menu/Programs/Ghostscript:/mnt/c/Users/gianl/AppData/Local/Programs/MiKTeX/miktex/bin/x64/:/mnt/c/Program Files/Tesseract-OCR:/mnt/c/Users/gianl/AppData/Local/Packages/PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0/LocalCache/local-packages/Python312/Scripts:/mnt/c/Program Files/ImageMagick-6.9.13-Q16-HDRI:/mnt/c/Program Files/ImageMagick-6.9.13-Q16-HDRI:/mnt/c/Users/gianl/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/mnt/c/Users/gianl/AppData/Local/Programs/DockerDesktop/resources/bin:/snap/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.swp=00;90:*.tmp=00;90:*.dpkg-dist=00;90:*.dpkg-old=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:', 'AMENT_PREFIX_PATH': '/opt/ros/lyrical', 'SHELL': '/bin/bash', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'PWD': '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2', 'XDG_DATA_DIRS': '/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages', 'COLCON': '1', 'WSL2_GUI_APPS_ENABLED': '1', 'HOSTTYPE': 'x86_64', 'CMAKE_PREFIX_PATH': '/opt/ros/lyrical/opt/gz_math_vendor:/opt/ros/lyrical/opt/gz_utils_vendor:/opt/ros/lyrical/opt/gz_cmake_vendor:/opt/ros/lyrical', 'WSLENV': ''}), 'shell': False}
+[0.098369] (-) TimerEvent: {}
+[0.199335] (-) TimerEvent: {}
+[0.281623] (vineyard_plansys2) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/fake_action_node.dir/src/fake_action_node.cpp.o\x1b[0m\n'}
+[0.299451] (-) TimerEvent: {}
+[0.400258] (-) TimerEvent: {}
+[0.501297] (-) TimerEvent: {}
+[0.602402] (-) TimerEvent: {}
+[0.703474] (-) TimerEvent: {}
+[0.804818] (-) TimerEvent: {}
+[0.905853] (-) TimerEvent: {}
+[1.006789] (-) TimerEvent: {}
+[1.107885] (-) TimerEvent: {}
+[1.209488] (-) TimerEvent: {}
+[1.310692] (-) TimerEvent: {}
+[1.412091] (-) TimerEvent: {}
+[1.513089] (-) TimerEvent: {}
+[1.614271] (-) TimerEvent: {}
+[1.715464] (-) TimerEvent: {}
+[1.816795] (-) TimerEvent: {}
+[1.917922] (-) TimerEvent: {}
+[2.019165] (-) TimerEvent: {}
+[2.120450] (-) TimerEvent: {}
+[2.221717] (-) TimerEvent: {}
+[2.322972] (-) TimerEvent: {}
+[2.424280] (-) TimerEvent: {}
+[2.525631] (-) TimerEvent: {}
+[2.626736] (-) TimerEvent: {}
+[2.728089] (-) TimerEvent: {}
+[2.829274] (-) TimerEvent: {}
+[2.930414] (-) TimerEvent: {}
+[3.031707] (-) TimerEvent: {}
+[3.132908] (-) TimerEvent: {}
+[3.233888] (-) TimerEvent: {}
+[3.335137] (-) TimerEvent: {}
+[3.436288] (-) TimerEvent: {}
+[3.537332] (-) TimerEvent: {}
+[3.638403] (-) TimerEvent: {}
+[3.739816] (-) TimerEvent: {}
+[3.841107] (-) TimerEvent: {}
+[3.942334] (-) TimerEvent: {}
+[4.043520] (-) TimerEvent: {}
+[4.144495] (-) TimerEvent: {}
+[4.245306] (-) TimerEvent: {}
+[4.346281] (-) TimerEvent: {}
+[4.447112] (-) TimerEvent: {}
+[4.547917] (-) TimerEvent: {}
+[4.649125] (-) TimerEvent: {}
+[4.750692] (-) TimerEvent: {}
+[4.852133] (-) TimerEvent: {}
+[4.953272] (-) TimerEvent: {}
+[5.054088] (-) TimerEvent: {}
+[5.155072] (-) TimerEvent: {}
+[5.255822] (-) TimerEvent: {}
+[5.356500] (-) TimerEvent: {}
+[5.457482] (-) TimerEvent: {}
+[5.558438] (-) TimerEvent: {}
+[5.659126] (-) TimerEvent: {}
+[5.760050] (-) TimerEvent: {}
+[5.860932] (-) TimerEvent: {}
+[5.961771] (-) TimerEvent: {}
+[6.062646] (-) TimerEvent: {}
+[6.163666] (-) TimerEvent: {}
+[6.264514] (-) TimerEvent: {}
+[6.365241] (-) TimerEvent: {}
+[6.466034] (-) TimerEvent: {}
+[6.566881] (-) TimerEvent: {}
+[6.668113] (-) TimerEvent: {}
+[6.769209] (-) TimerEvent: {}
+[6.870366] (-) TimerEvent: {}
+[6.971107] (-) TimerEvent: {}
+[7.072220] (-) TimerEvent: {}
+[7.173338] (-) TimerEvent: {}
+[7.274882] (-) TimerEvent: {}
+[7.375928] (-) TimerEvent: {}
+[7.477002] (-) TimerEvent: {}
+[7.577924] (-) TimerEvent: {}
+[7.657222] (vineyard_plansys2) StdoutLine: {'line': b'\x1b[1m\x1b[32mLinking CXX executable fake_action_node\x1b[0m\n'}
+[7.678047] (-) TimerEvent: {}
+[7.778880] (-) TimerEvent: {}
+[7.879773] (-) TimerEvent: {}
+[7.980757] (-) TimerEvent: {}
+[8.081892] (-) TimerEvent: {}
+[8.183028] (-) TimerEvent: {}
+[8.284141] (-) TimerEvent: {}
+[8.384992] (-) TimerEvent: {}
+[8.485888] (-) TimerEvent: {}
+[8.582349] (vineyard_plansys2) StdoutLine: {'line': b'Built target fake_action_node\n'}
+[8.585982] (-) TimerEvent: {}
+[8.594674] (vineyard_plansys2) CommandEnded: {'returncode': 0}
+[8.610701] (vineyard_plansys2) JobProgress: {'identifier': 'vineyard_plansys2', 'progress': 'install'}
+[8.622998] (vineyard_plansys2) Command: {'cmd': ['/usr/bin/cmake', '--install', '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2'], 'cwd': '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2', 'env': OrderedDict({'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'gianl', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/lyrical/opt/gz_math_vendor/lib:/opt/ros/lyrical/opt/gz_utils_vendor/lib:/opt/ros/lyrical/opt/rviz_ogre_vendor/lib:/opt/ros/lyrical/lib/x86_64-linux-gnu:/opt/ros/lyrical/opt/gz_cmake_vendor/lib:/opt/ros/lyrical/lib', 'HOME': '/home/gianl', 'ROS_PYTHON_VERSION': '3', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'WSL_DISTRO_NAME': 'Ubuntu', 'WAYLAND_DISPLAY': 'wayland-0', 'ROS_DISTRO': 'lyrical', 'LOGNAME': 'gianl', 'NAME': 'DESKTOP-BU3868V', 'WSL_INTEROP': '/run/WSL/355_interop', 'PULSE_SERVER': 'unix:/mnt/wslg/PulseServer', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'TERM': 'xterm-256color', 'PATH': '/home/gianl/.local/bin:/opt/ros/lyrical/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/WindowsApps/MicrosoftCorporationII.WindowsSubsystemForLinux_3.0.5.0_x64__8wekyb3d8bbwe:/mnt/c/Program Files/ImageMagick-6.9.13-Q16-HDRI:/mnt/c/Program Files/Common Files/Oracle/Java/javapath:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/dotnet/:/mnt/c/Program Files (x86)/MySQL/Connector J 8.0:/mnt/c/Program Files/Microsoft SQL Server/150/Tools/Binn/:/mnt/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/:/mnt/c/Program Files (x86)/dotnet/:/mnt/c/Program Files (x86)/Java/jdk-19_windows-x64_bin/jdk-19:/mnt/c/MinGW/bin:/mnt/c/Program Files/nodejs/:/mnt/c/Apache/Maven/apache-maven-3.9.7/bin:/mnt/c/Program Files/Java/jdk-21.0.3/bin:/mnt/c/Program Files/Java/jdk-21/bin:/mnt/c/ProgramData/Microsoft/Windows/Start Menu/Programs/Ghostscript:/mnt/c/Program Files/Tesseract-OCR:/mnt/c/Users/gianl/AppData/Local/Packages/PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0/LocalCache/local-packages/Python312/Scripts:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/WSL/:/mnt/c/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/:/mnt/c/Program Files/MySQL/MySQL Shell 8.0/bin/:/mnt/c/Users/gianl/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/gianl/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/xampp/php:/mnt/c/Users/gianl/AppData/Local/ComposerSetup/bin:/mnt/c/Users/gianl/AppData/Roaming/Composer/vendor/bin:/mnt/c/Users/gianl/.dotnet/tools:/mnt/c/Users/gianl/AppData/Local/GitHubDesktop/bin:/mnt/c/ghcup/bin:/mnt/c/MinGW/bin:/mnt/c/Users/gianl/AppData/Roaming/npm:/mnt/c/Program Files/JetBrains/PyCharm 2024.3.1.1/bin:/mnt/c/ProgramData/Microsoft/Windows/Start Menu/Programs/Ghostscript:/mnt/c/Users/gianl/AppData/Local/Programs/MiKTeX/miktex/bin/x64/:/mnt/c/Program Files/Tesseract-OCR:/mnt/c/Users/gianl/AppData/Local/Packages/PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0/LocalCache/local-packages/Python312/Scripts:/mnt/c/Program Files/ImageMagick-6.9.13-Q16-HDRI:/mnt/c/Program Files/ImageMagick-6.9.13-Q16-HDRI:/mnt/c/Users/gianl/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/mnt/c/Users/gianl/AppData/Local/Programs/DockerDesktop/resources/bin:/snap/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.swp=00;90:*.tmp=00;90:*.dpkg-dist=00;90:*.dpkg-old=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:', 'AMENT_PREFIX_PATH': '/opt/ros/lyrical', 'SHELL': '/bin/bash', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'PWD': '/mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/build/vineyard_plansys2', 'XDG_DATA_DIRS': '/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/opt/ros/lyrical/opt/gz_math_vendor/lib/python:/opt/ros/lyrical/lib/python3.14/site-packages', 'COLCON': '1', 'WSL2_GUI_APPS_ENABLED': '1', 'HOSTTYPE': 'x86_64', 'CMAKE_PREFIX_PATH': '/opt/ros/lyrical/opt/gz_math_vendor:/opt/ros/lyrical/opt/gz_utils_vendor:/opt/ros/lyrical/opt/gz_cmake_vendor:/opt/ros/lyrical', 'WSLENV': ''}), 'shell': False}
+[8.642052] (vineyard_plansys2) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[8.651643] (vineyard_plansys2) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[8.672489] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/lib/vineyard_plansys2/fake_action_node\n'}
+[8.686082] (-) TimerEvent: {}
+[8.724537] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/launch/commands.txt\n'}
+[8.758349] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/launch/vineyard_launch.py\n'}
+[8.786269] (-) TimerEvent: {}
+[8.811216] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/pddl/domain.pddl\n'}
+[8.845212] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/pddl/problem4_ROS.pddl\n'}
+[8.886465] (-) TimerEvent: {}
+[8.904148] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/ament_index/resource_index/package_run_dependencies/vineyard_plansys2\n'}
+[8.948177] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/ament_index/resource_index/parent_prefix_path/vineyard_plansys2\n'}
+[8.969413] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/ament_prefix_path.sh\n'}
+[8.986619] (-) TimerEvent: {}
+[8.995523] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/ament_prefix_path.dsv\n'}
+[9.017233] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/path.sh\n'}
+[9.042440] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/environment/path.dsv\n'}
+[9.063700] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.bash\n'}
+[9.086779] (-) TimerEvent: {}
+[9.090891] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.fish\n'}
+[9.114689] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.sh\n'}
+[9.138540] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.zsh\n'}
+[9.160990] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/local_setup.dsv\n'}
+[9.175322] (vineyard_plansys2) StdoutLine: {'line': b'-- Symlinking: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/package.dsv\n'}
+[9.186908] (-) TimerEvent: {}
+[9.240092] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/ament_index/resource_index/packages/vineyard_plansys2\n'}
+[9.263077] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/cmake/vineyard_plansys2Config.cmake\n'}
+[9.281382] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/cmake/vineyard_plansys2Config-version.cmake\n'}
+[9.287088] (-) TimerEvent: {}
+[9.309723] (vineyard_plansys2) StdoutLine: {'line': b'-- Up-to-date symlink: /mnt/c/Users/gianl/OneDrive/Documenti/Gianluca/Uni_Trento/CDL/Second_Year/Automated_Planning/Project/Gianluca_Rota_268032_Hillside_Vineyard_Harvest/problem5/install/vineyard_plansys2/share/vineyard_plansys2/package.xml\n'}
+[9.314757] (vineyard_plansys2) CommandEnded: {'returncode': 0}
+[9.387248] (-) TimerEvent: {}
+[9.488120] (-) TimerEvent: {}
+[9.588855] (-) TimerEvent: {}
+[9.689878] (-) TimerEvent: {}
+[9.790651] (-) TimerEvent: {}
+[9.891656] (-) TimerEvent: {}
+[9.953725] (vineyard_plansys2) JobEnded: {'identifier': 'vineyard_plansys2', 'rc': 0}
+[9.962039] (-) EventReactorShutdown: {}

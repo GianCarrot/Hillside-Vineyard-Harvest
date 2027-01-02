@@ -1,0 +1,5 @@
+source;share/vineyard_plansys2/local_setup.bash
+source;share/vineyard_plansys2/local_setup.dsv
+source;share/vineyard_plansys2/local_setup.fish
+source;share/vineyard_plansys2/local_setup.sh
+source;share/vineyard_plansys2/local_setup.zsh
