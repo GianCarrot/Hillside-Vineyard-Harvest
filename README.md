@@ -57,6 +57,7 @@ This workflow covers the PDDL modeling, problem instances, generated plans, and 
     - [Domain Adaptations \& Node Logic](#domain-adaptations--node-logic)
     - [Build \& Execution (WSL / Ubuntu)](#build--execution-wsl--ubuntu)
     - [Results Analysis](#results-analysis-4)
+  - [Summary Comparison](#summary-comparison)
 
 ---
 
@@ -116,6 +117,7 @@ Hillside-Vineyard-Harvest/
                 ├── config/
                 ├── include/
                 ├── launch/
+                │   └── commands.txt
                 │   └── vineyard_launch.py
                 ├── pddl/
                 │   ├── domain.pddl
@@ -320,7 +322,7 @@ $VAL_PATH domain.pddl problem{1,2}.pddl sas_plan.{1,2,3,4}
 
 ### Results Analysis
 
-Using A* search with the `hhRelataxedComposition-with-hFF-EQ` heuristic, **PANDA** solves the instance in **1,282 ms** of search time (**3,360 ms** total, **37,623** search nodes, **265.7 MB** peak memory):
+Using A* search with the `hhRelaxedComposition-with-hFF-EQ` heuristic, **PANDA** solves the instance in **1,282 ms** of search time (**3,360 ms** total, **37,623** search nodes, **265.7 MB** peak memory):
 
 | Metric | Classical PDDL (`problem2`, best) | HTN / HDDL (`problem3`) |
 | :--- | :---: | :---: |
@@ -454,13 +456,20 @@ vineyard_plansys2/
 
 ### Build & Execution (WSL / Ubuntu)
 
+The following steps reproduce the full end-to-end execution of the adapted temporal PDDL 2.1 domain inside **PlanSys2** on **ROS 2 (Lyrical)**. All action executions are *simulated* by `fake_action_node` instances (no physical robots are controlled).
+
 1. **Build the workspace** (from `problem5/vineyard_ws/`):
 
+Compiles the `vineyard_plansys2` C++ package and links the ROS 2 / PlanSys2 libraries. Using `--symlink-install` keeps launch, PDDL, and script files linked directly to the source tree so edits do not require a full rebuild.
+
 ```bash
+cd problem5/vineyard_ws
 colcon build --symlink-install
 ```
 
-2. **Terminal 1 — Launch PlanSys2 and the 9 fake action nodes:**
+2. **Terminal 1 — Launch PlanSys2 and the 9 simulated action nodes:**
+
+Sources the ROS 2 base environment and the local workspace overlay, then starts the monolithic PlanSys2 stack (`domain_expert`, `problem_expert`, `planner`, `executor`) together with the 9 `fake_action_node` executors (one per durative action). `2>&1 | tee ../launch_log.txt` displays both standard output and errors in real time while saving a copy to `problem5/launch_log.txt`.
 
 ```bash
 cd problem5/vineyard_ws
@@ -471,6 +480,15 @@ ros2 launch vineyard_plansys2 vineyard_launch.py 2>&1 | tee ../launch_log.txt
 
 3. **Terminal 2 — Run the scripted PlanSys2 terminal session:**
 
+Feeds `launch/commands.txt` directly into `plansys2_terminal` to avoid manual typing errors. The script automatically:
+
+- loads all object instances, initial predicates, and the goal (matching `pddl/problem4_ROS.pddl`);
+- computes the temporal plan via **KAIROS** (`get plan`);
+- dispatches the plan to the simulated action nodes (`run`);
+- dumps the final state predicates for inspection (`get problem predicates`).
+
+All console output is recorded to `problem5/terminal_log.txt`.
+
 ```bash
 cd problem5/vineyard_ws
 source /opt/ros/lyrical/setup.bash
@@ -478,7 +496,13 @@ source install/setup.bash
 ros2 run plansys2_terminal plansys2_terminal < src/vineyard_plansys2/launch/commands.txt 2>&1 | tee ../terminal_log.txt
 ```
 
-*(Note: `commands.txt` automatically runs `get plan`, `run`, and `get problem predicates` after loading instances, predicates, and the goal.)*
+4. **Extract the executed plan**
+
+Parses `problem5/terminal_log.txt` with `awk` to isolate only the non-empty lines printed between the `plan:` header and the next `>` terminal prompt, saving the clean plan sequence to `problem5/solution_problem5.txt` (from `problem5/vineyard_ws/`):
+
+```bash
+awk '/^plan:/{flag=1; next} /^>/{flag=0} flag && NF' ../terminal_log.txt > ../solution_problem5.txt
+```
 
 ### Results Analysis
 
@@ -495,3 +519,16 @@ ros2 run plansys2_terminal plansys2_terminal < src/vineyard_plansys2/launch/comm
 | **Execution Status** | `execute_and_check_plan: Plan Succeeded` |
 
 During execution, `fake_action_node` instances ran concurrently where allowed by the temporal plan (e.g., `load-crate-onto-trailer` overlapping with `move-picker-steep` at `t=0`, and `move-picker-steep` overlapping with `move-hauler-steep` at `t=40.003`), completing every step cleanly (`PLAN_END: succeeded`) and confirming end-to-end integration between PDDL 2.1 planning and ROS 2 execution.
+
+## Summary Comparison
+
+| Scenario | Planner | Actions / Length | Makespan | Validation |
+| :--- | :--- | :---: | :---: | :--- |
+| **P1 – Base** | Fast Downward (`seq-sat-lama-2011`) | 40 steps (best) | — | VAL (`Plan valid`, value `40`) |
+| **P2 – Trailers** | Fast Downward (`seq-sat-lama-2011`) | 39 steps (best) | — | VAL (`Plan valid`, value `39`) |
+| **P2 – Medium / Large** | Fast Downward (`lama-first` / `seq-opt-lmcut`) | 54 / 45 (timeout opt.) | — | VAL (satisficing plans) |
+| **P3 – HTN** | PANDA (`-parser hddl`) | 132* (46 domain) | — | Internal progression check |
+| **P4 – Temporal** | OPTIC (`-N`) | 92 durative actions | 473.046 | VAL (`-t 0.001`, `Plan valid`) |
+| **P5 – PlanSys2 / ROS 2** | KAIROS (`KairosPlanSolver`) | 35 durative actions | 356.032 | Simulated execution (`Plan Succeeded`) |
+
+*\*Note: Metrics are not directly comparable across paradigms. Classical plans report unit-cost sequential action counts; the 132 primitive actions reported by PANDA include 46 domain actions, 28 cycle-prevention bookkeeping steps (`mark`/`unmark-visited`), and 58 internal `SHOP_method..._precondition` checks. Temporal planners (OPTIC, KAIROS) optimize or report parallel makespan in abstract time units rather than step count, and `problem5` runs on the adapted 6-row, 4-crate ROS 2 instance (`problem4_ROS.pddl`).*

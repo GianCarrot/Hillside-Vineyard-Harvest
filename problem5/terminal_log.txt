@@ -1,342 +1,0 @@
-[INFO] [1798839190.054006943] [terminal]: No problem file specified.
-ROS2 Planning System console. Type "quit" or Ctrl-D to finish
-> set instance cellar_yard location
-> 
-> set instance wash_station location
-> 
-> set instance north_terrace location
-> 
-> set instance south_terrace location
-> 
-> set instance valley_plot location
-> 
-> set instance fermentation_hall location
-> 
-> set instance nebbiolo variety
-> 
-> set instance barbera variety
-> 
-> set instance dolcetto variety
-> 
-> set instance moscato variety
-> 
-> set instance row_n1 vineyard-row
-> 
-> set instance row_n2 vineyard-row
-> 
-> set instance row_s1 vineyard-row
-> 
-> set instance row_s2 vineyard-row
-> 
-> set instance row_v1 vineyard-row
-> 
-> set instance row_v2 vineyard-row
-> 
-> set instance c1 crate
-> 
-> set instance c2 crate
-> 
-> set instance c3 crate
-> 
-> set instance c4 crate
-> 
-> set instance t1 tank
-> 
-> set instance t2 tank
-> 
-> set instance t3 tank
-> 
-> set instance t4 tank
-> 
-> set instance p1 picker
-> 
-> set instance p2 picker
-> 
-> set instance h_tracked hauler
-> 
-> set instance h_wheeled hauler
-> 
-> set instance tr_tracked trailer
-> 
-> set instance tr_wheeled trailer
-> 
-> set instance n0 num
-> 
-> set instance n1 num
-> 
-> set instance n2 num
-> 
-> set instance n3 num
-> 
-> 
-> 
-> set predicate (is-wash-station wash_station)
-> 
-> set predicate (flat-track-connected cellar_yard wash_station)
-> 
-> set predicate (flat-track-connected wash_station cellar_yard)
-> 
-> set predicate (flat-track-connected wash_station valley_plot)
-> 
-> set predicate (flat-track-connected valley_plot wash_station)
-> 
-> set predicate (flat-track-connected valley_plot fermentation_hall)
-> 
-> set predicate (flat-track-connected fermentation_hall valley_plot)
-> 
-> set predicate (steep-track-connected cellar_yard north_terrace)
-> 
-> set predicate (steep-track-connected north_terrace cellar_yard)
-> 
-> set predicate (steep-track-connected north_terrace valley_plot)
-> 
-> set predicate (steep-track-connected valley_plot north_terrace)
-> 
-> set predicate (steep-track-connected valley_plot south_terrace)
-> 
-> set predicate (steep-track-connected south_terrace valley_plot)
-> 
-> set predicate (steep-track-connected south_terrace fermentation_hall)
-> 
-> set predicate (steep-track-connected fermentation_hall south_terrace)
-> 
-> set predicate (next n0 n1)
-> 
-> set predicate (next n1 n2)
-> 
-> set predicate (next n2 n3)
-> 
-> set predicate (tank-at t1 fermentation_hall)
-> 
-> set predicate (tank-at t2 fermentation_hall)
-> 
-> set predicate (tank-at t3 fermentation_hall)
-> 
-> set predicate (tank-at t4 fermentation_hall)
-> 
-> set predicate (vineyard-row-at row_n1 north_terrace)
-> 
-> set predicate (vineyard-row-at row_n2 north_terrace)
-> 
-> set predicate (vineyard-row-variety row_n1 nebbiolo)
-> 
-> set predicate (vineyard-row-variety row_n2 nebbiolo)
-> 
-> set predicate (vineyard-row-at row_s1 south_terrace)
-> 
-> set predicate (vineyard-row-at row_s2 south_terrace)
-> 
-> set predicate (vineyard-row-variety row_s1 barbera)
-> 
-> set predicate (vineyard-row-variety row_s2 barbera)
-> 
-> set predicate (vineyard-row-at row_v1 valley_plot)
-> 
-> set predicate (vineyard-row-at row_v2 valley_plot)
-> 
-> set predicate (vineyard-row-variety row_v1 dolcetto)
-> 
-> set predicate (vineyard-row-variety row_v2 moscato)
-> 
-> set predicate (vineyard-row-unharvested row_n1)
-> 
-> set predicate (vineyard-row-unharvested row_n2)
-> 
-> set predicate (vineyard-row-unharvested row_s1)
-> 
-> set predicate (vineyard-row-unharvested row_s2)
-> 
-> set predicate (vineyard-row-unharvested row_v1)
-> 
-> set predicate (vineyard-row-unharvested row_v2)
-> 
-> set predicate (crate-at c1 cellar_yard)
-> 
-> set predicate (crate-at c2 cellar_yard)
-> 
-> set predicate (crate-at c3 cellar_yard)
-> 
-> set predicate (crate-at c4 cellar_yard)
-> 
-> set predicate (is-crate-empty c1)
-> 
-> set predicate (is-crate-empty c2)
-> 
-> set predicate (is-crate-empty c3)
-> 
-> set predicate (is-crate-empty c4)
-> 
-> set predicate (is-crate-clean c1)
-> 
-> set predicate (is-crate-clean c2)
-> 
-> set predicate (is-crate-clean c3)
-> 
-> set predicate (is-crate-clean c4)
-> 
-> set predicate (picker-at p1 valley_plot)
-> 
-> set predicate (picker-at p2 north_terrace)
-> 
-> set predicate (picker-free p1)
-> 
-> set predicate (picker-free p2)
-> 
-> set predicate (is-tracked h_tracked)
-> 
-> set predicate (hauler-at h_tracked cellar_yard)
-> 
-> set predicate (hauler-at h_wheeled cellar_yard)
-> 
-> set predicate (hauler-free h_tracked)
-> 
-> set predicate (hauler-free h_wheeled)
-> 
-> set predicate (hauler-tows h_tracked tr_tracked)
-> 
-> set predicate (hauler-tows h_wheeled tr_wheeled)
-> 
-> set predicate (trailer-load tr_tracked n0)
-> 
-> set predicate (trailer-capacity tr_tracked n2)
-> 
-> set predicate (trailer-not-full tr_tracked n0)
-> 
-> set predicate (trailer-not-full tr_tracked n1)
-> 
-> set predicate (trailer-load tr_wheeled n0)
-> 
-> set predicate (trailer-capacity tr_wheeled n3)
-> 
-> set predicate (trailer-not-full tr_wheeled n0)
-> 
-> set predicate (trailer-not-full tr_wheeled n1)
-> 
-> set predicate (trailer-not-full tr_wheeled n2)
-> 
-> 
-> 
-> set goal (and (tank-contains-variety t1 nebbiolo) (tank-contains-variety t2 barbera) (tank-contains-variety t2 dolcetto) (tank-contains-variety t3 moscato) (hauler-at h_tracked cellar_yard) (hauler-at h_wheeled cellar_yard) (crate-at c1 cellar_yard) (crate-at c2 cellar_yard) (crate-at c3 cellar_yard) (crate-at c4 cellar_yard) (is-crate-clean c1) (is-crate-clean c2) (is-crate-clean c3) (is-crate-clean c4))
-> 
-> get plan
-plan: 
-0:	(load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1)	[5]
-0:	(move-picker-steep p1 valley_plot south_terrace)	[20]
-5.001:	(move-hauler-steep h_tracked cellar_yard north_terrace)	[20]
-25.002:	(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4)	[15]
-40.003:	(move-picker-steep p2 north_terrace valley_plot)	[20]
-40.003:	(move-hauler-steep h_tracked north_terrace valley_plot)	[20]
-60.004:	(move-hauler-flat h_tracked valley_plot fermentation_hall)	[10]
-70.005:	(unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo)	[6]
-76.006:	(move-hauler-flat h_tracked fermentation_hall valley_plot)	[10]
-86.007:	(move-hauler-flat h_tracked valley_plot wash_station)	[10]
-96.008:	(wash-crate h_tracked tr_tracked c4 wash_station)	[8]
-104.009:	(move-hauler-flat h_tracked wash_station valley_plot)	[10]
-114.01:	(move-hauler-steep h_tracked valley_plot south_terrace)	[20]
-134.011:	(harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4)	[15]
-149.012:	(move-hauler-steep h_tracked south_terrace fermentation_hall)	[20]
-169.013:	(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera)	[6]
-175.014:	(move-hauler-flat h_tracked fermentation_hall valley_plot)	[10]
-185.015:	(move-hauler-flat h_tracked valley_plot wash_station)	[10]
-195.016:	(wash-crate h_tracked tr_tracked c4 wash_station)	[8]
-203.017:	(move-hauler-flat h_tracked wash_station valley_plot)	[10]
-213.018:	(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4)	[15]
-228.019:	(move-hauler-flat h_tracked valley_plot fermentation_hall)	[10]
-238.02:	(unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato)	[6]
-244.021:	(move-hauler-flat h_tracked fermentation_hall valley_plot)	[10]
-254.022:	(move-hauler-flat h_tracked valley_plot wash_station)	[10]
-264.023:	(wash-crate h_tracked tr_tracked c4 wash_station)	[8]
-272.024:	(move-hauler-flat h_tracked wash_station valley_plot)	[10]
-282.025:	(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4)	[15]
-297.026:	(move-hauler-flat h_tracked valley_plot fermentation_hall)	[10]
-307.027:	(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto)	[6]
-313.028:	(move-hauler-flat h_tracked fermentation_hall valley_plot)	[10]
-323.029:	(move-hauler-flat h_tracked valley_plot wash_station)	[10]
-333.03:	(wash-crate h_tracked tr_tracked c4 wash_station)	[8]
-341.031:	(move-hauler-flat h_tracked wash_station cellar_yard)	[10]
-351.032:	(unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1)	[5]
-> 
-> run
-[K[K[K[K[(load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 0%][K[(load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 25%][(move-picker-steep p1 valley_plot south_terrace) 25%][K[(load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 50%][(move-picker-steep p1 valley_plot south_terrace) 50%][K[(load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 75%][(move-picker-steep p1 valley_plot south_terrace) 75%][K[(load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 100%][(move-picker-steep p1 valley_plot south_terrace) 100%][K[(move-hauler-steep h_tracked cellar_yard north_terrace) 0%][K[(move-hauler-steep h_tracked cellar_yard north_terrace) 25%][K[(move-hauler-steep h_tracked cellar_yard north_terrace) 50%][K[(move-hauler-steep h_tracked cellar_yard north_terrace) 75%][K[(move-hauler-steep h_tracked cellar_yard north_terrace) 100%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4) 0%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4) 25%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4) 50%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4) 75%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4) 75%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4) 100%][K[(move-hauler-steep h_tracked north_terrace valley_plot) 0%][(move-picker-steep p2 north_terrace valley_plot) 0%][K[(move-hauler-steep h_tracked north_terrace valley_plot) 25%][(move-picker-steep p2 north_terrace valley_plot) 25%][K[(move-hauler-steep h_tracked north_terrace valley_plot) 50%][(move-picker-steep p2 north_terrace valley_plot) 50%][K[(move-hauler-steep h_tracked north_terrace valley_plot) 75%][(move-picker-steep p2 north_terrace valley_plot) 75%][K[(move-hauler-steep h_tracked north_terrace valley_plot) 100%][(move-picker-steep p2 north_terrace valley_plot) 100%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 0%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 25%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 50%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 75%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 100%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo) 0%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo) 25%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo) 75%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo) 100%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 0%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 25%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 50%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 75%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 75%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 100%][K[(move-hauler-flat h_tracked valley_plot wash_station) 0%][K[(move-hauler-flat h_tracked valley_plot wash_station) 25%][K[(move-hauler-flat h_tracked valley_plot wash_station) 50%][K[(move-hauler-flat h_tracked valley_plot wash_station) 75%][K[(move-hauler-flat h_tracked valley_plot wash_station) 100%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 0%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 25%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 50%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 75%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 100%][K[(move-hauler-flat h_tracked wash_station valley_plot) 0%][K[(move-hauler-flat h_tracked wash_station valley_plot) 25%][K[(move-hauler-flat h_tracked wash_station valley_plot) 50%][K[(move-hauler-flat h_tracked wash_station valley_plot) 75%][K[(move-hauler-flat h_tracked wash_station valley_plot) 100%][K[(move-hauler-steep h_tracked valley_plot south_terrace) 0%][K[(move-hauler-steep h_tracked valley_plot south_terrace) 25%][K[(move-hauler-steep h_tracked valley_plot south_terrace) 25%][K[(move-hauler-steep h_tracked valley_plot south_terrace) 50%][K[(move-hauler-steep h_tracked valley_plot south_terrace) 75%][K[(move-hauler-steep h_tracked valley_plot south_terrace) 100%][K[(harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4) 0%][K[(harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4) 25%][K[(harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4) 50%][K[(harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4) 75%][K[K[(move-hauler-steep h_tracked south_terrace fermentation_hall) 25%][K[(move-hauler-steep h_tracked south_terrace fermentation_hall) 50%][K[(move-hauler-steep h_tracked south_terrace fermentation_hall) 75%][K[(move-hauler-steep h_tracked south_terrace fermentation_hall) 100%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera) 0%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera) 25%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera) 50%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera) 75%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera) 75%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera) 100%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 0%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 25%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 50%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 75%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 100%][K[(move-hauler-flat h_tracked valley_plot wash_station) 0%][K[(move-hauler-flat h_tracked valley_plot wash_station) 25%][K[(move-hauler-flat h_tracked valley_plot wash_station) 50%][K[(move-hauler-flat h_tracked valley_plot wash_station) 75%][K[(move-hauler-flat h_tracked valley_plot wash_station) 100%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 0%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 25%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 50%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 75%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 100%][K[(move-hauler-flat h_tracked wash_station valley_plot) 0%][K[(move-hauler-flat h_tracked wash_station valley_plot) 25%][K[(move-hauler-flat h_tracked wash_station valley_plot) 50%][K[(move-hauler-flat h_tracked wash_station valley_plot) 75%][K[(move-hauler-flat h_tracked wash_station valley_plot) 100%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4) 0%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4) 0%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4) 25%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4) 50%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4) 75%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4) 100%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 0%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 25%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 50%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 75%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 100%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato) 0%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato) 25%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato) 50%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato) 100%][K[K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 25%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 50%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 75%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 100%][K[(move-hauler-flat h_tracked valley_plot wash_station) 0%][K[(move-hauler-flat h_tracked valley_plot wash_station) 25%][K[(move-hauler-flat h_tracked valley_plot wash_station) 50%][K[(move-hauler-flat h_tracked valley_plot wash_station) 75%][K[(move-hauler-flat h_tracked valley_plot wash_station) 100%][K[(move-hauler-flat h_tracked valley_plot wash_station) 100%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 0%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 25%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 50%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 75%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 100%][K[(move-hauler-flat h_tracked wash_station valley_plot) 0%][K[(move-hauler-flat h_tracked wash_station valley_plot) 25%][K[(move-hauler-flat h_tracked wash_station valley_plot) 50%][K[(move-hauler-flat h_tracked wash_station valley_plot) 75%][K[(move-hauler-flat h_tracked wash_station valley_plot) 100%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4) 0%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4) 25%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4) 50%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4) 75%][K[(harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4) 100%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 0%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 25%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 50%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 75%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 75%][K[(move-hauler-flat h_tracked valley_plot fermentation_hall) 100%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto) 0%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto) 25%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto) 50%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto) 75%][K[(unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto) 100%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 0%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 25%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 50%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 75%][K[(move-hauler-flat h_tracked fermentation_hall valley_plot) 100%][K[(move-hauler-flat h_tracked valley_plot wash_station) 0%][K[(move-hauler-flat h_tracked valley_plot wash_station) 25%][K[(move-hauler-flat h_tracked valley_plot wash_station) 50%][K[(move-hauler-flat h_tracked valley_plot wash_station) 75%][K[K[(wash-crate h_tracked tr_tracked c4 wash_station) 25%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 50%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 75%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 75%][K[(wash-crate h_tracked tr_tracked c4 wash_station) 100%][K[K[(move-hauler-flat h_tracked wash_station cellar_yard) 25%][K[(move-hauler-flat h_tracked wash_station cellar_yard) 50%][K[(move-hauler-flat h_tracked wash_station cellar_yard) 75%][K[(move-hauler-flat h_tracked wash_station cellar_yard) 100%][K[(unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 0%][K[(unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 25%][K[(unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 50%][K[(unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 75%][K[(unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1) 100%][INFO] [1798839225.842041990] [terminal]: execute_and_check_plan: Plan Succeeded
-
-Successfully finished
-> 
-> get problem predicates
-Predicates: 76
-(is-wash-station wash_station)
-(flat-track-connected cellar_yard wash_station)
-(flat-track-connected wash_station cellar_yard)
-(flat-track-connected wash_station valley_plot)
-(flat-track-connected valley_plot wash_station)
-(flat-track-connected valley_plot fermentation_hall)
-(flat-track-connected fermentation_hall valley_plot)
-(steep-track-connected cellar_yard north_terrace)
-(steep-track-connected north_terrace cellar_yard)
-(steep-track-connected north_terrace valley_plot)
-(steep-track-connected valley_plot north_terrace)
-(steep-track-connected valley_plot south_terrace)
-(steep-track-connected south_terrace valley_plot)
-(steep-track-connected south_terrace fermentation_hall)
-(steep-track-connected fermentation_hall south_terrace)
-(next n0 n1)
-(next n1 n2)
-(next n2 n3)
-(tank-at t1 fermentation_hall)
-(tank-at t2 fermentation_hall)
-(tank-at t3 fermentation_hall)
-(tank-at t4 fermentation_hall)
-(vineyard-row-at row_n1 north_terrace)
-(vineyard-row-at row_n2 north_terrace)
-(vineyard-row-variety row_n1 nebbiolo)
-(vineyard-row-variety row_n2 nebbiolo)
-(vineyard-row-at row_s1 south_terrace)
-(vineyard-row-at row_s2 south_terrace)
-(vineyard-row-variety row_s1 barbera)
-(vineyard-row-variety row_s2 barbera)
-(vineyard-row-at row_v1 valley_plot)
-(vineyard-row-at row_v2 valley_plot)
-(vineyard-row-variety row_v1 dolcetto)
-(vineyard-row-variety row_v2 moscato)
-(vineyard-row-unharvested row_n1)
-(vineyard-row-unharvested row_s1)
-(crate-at c1 cellar_yard)
-(crate-at c2 cellar_yard)
-(crate-at c3 cellar_yard)
-(is-crate-empty c1)
-(is-crate-empty c2)
-(is-crate-empty c3)
-(is-crate-clean c1)
-(is-crate-clean c2)
-(is-crate-clean c3)
-(is-tracked h_tracked)
-(hauler-at h_wheeled cellar_yard)
-(hauler-free h_wheeled)
-(hauler-tows h_tracked tr_tracked)
-(hauler-tows h_wheeled tr_wheeled)
-(trailer-capacity tr_tracked n2)
-(trailer-not-full tr_tracked n0)
-(trailer-not-full tr_tracked n1)
-(trailer-load tr_wheeled n0)
-(trailer-capacity tr_wheeled n3)
-(trailer-not-full tr_wheeled n0)
-(trailer-not-full tr_wheeled n1)
-(trailer-not-full tr_wheeled n2)
-(picker-at p1 south_terrace)
-(vineyard-row-harvested row_n2)
-(picker-at p2 valley_plot)
-(tank-contains-variety t1 nebbiolo)
-(vineyard-row-harvested row_s2)
-(picker-free p1)
-(tank-contains-variety t2 barbera)
-(vineyard-row-harvested row_v2)
-(tank-contains-variety t3 moscato)
-(vineyard-row-harvested row_v1)
-(picker-free p2)
-(tank-contains-variety t2 dolcetto)
-(is-crate-empty c4)
-(is-crate-clean c4)
-(hauler-at h_tracked cellar_yard)
-(crate-at c4 cellar_yard)
-(trailer-load tr_tracked n0)
-(hauler-free h_tracked)
-> Finishing...

@@ -1,317 +1,317 @@
-[INFO] [launch]: All log files can be found below /home/gianl/.ros/log/2027-01-01-22-32-50-661106-DESKTOP-BU3868V-1299
+[INFO] [launch]: All log files can be found below /home/gianl/.ros/log/2027-01-02-10-49-28-135404-DESKTOP-BU3868V-650
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [plansys2_node-1]: process started with pid [1318]
-[INFO] [fake_action_node-2]: process started with pid [1319]
-[INFO] [fake_action_node-3]: process started with pid [1320]
-[INFO] [fake_action_node-4]: process started with pid [1321]
-[INFO] [fake_action_node-5]: process started with pid [1322]
-[INFO] [fake_action_node-6]: process started with pid [1323]
-[INFO] [fake_action_node-7]: process started with pid [1324]
-[INFO] [fake_action_node-8]: process started with pid [1325]
-[INFO] [fake_action_node-9]: process started with pid [1326]
-[INFO] [fake_action_node-10]: process started with pid [1329]
-[plansys2_node-1] [INFO] [1798839171.123199777] [plansys2]: Set PlanSys2 to execute with normal priority
-[plansys2_node-1] [INFO] [1798839171.471372300] [planner]: [planner] Configuring...
-[plansys2_node-1] [INFO] [1798839171.477233098] [planner]: Created solver : KAIROS of type plansys2/KairosPlanSolver
-[plansys2_node-1] [INFO] [1798839171.477351798] [planner]: [planner] Solver Timeout 15
-[plansys2_node-1] [INFO] [1798839171.485963395] [planner]: [planner] Configured
-[plansys2_node-1] [INFO] [1798839171.486384795] [domain_expert]: [domain_expert] Configuring...
-[plansys2_node-1] [INFO] [1798839171.496801391] [domain_expert]: [domain_expert] Configured
-[plansys2_node-1] [INFO] [1798839171.497676891] [problem_expert]: [problem_expert] Configuring...
-[plansys2_node-1] [INFO] [1798839171.504421589] [problem_expert]: [problem_expert] Configured
-[plansys2_node-1] [INFO] [1798839171.504734089] [executor]: [executor] Configuring...
-[plansys2_node-1] [INFO] [1798839171.640271040] [executor]: [executor] Configured
-[plansys2_node-1] [INFO] [1798839171.640659440] [domain_expert]: [domain_expert] Activating...
-[plansys2_node-1] [INFO] [1798839171.640700540] [domain_expert]: [domain_expert] Activated
-[plansys2_node-1] [INFO] [1798839171.641224440] [problem_expert]: [problem_expert] Activating...
-[plansys2_node-1] [INFO] [1798839171.641382940] [problem_expert]: [problem_expert] Activated
-[plansys2_node-1] [INFO] [1798839171.642011840] [planner]: [planner] Activating...
-[plansys2_node-1] [INFO] [1798839171.642061540] [planner]: [planner] Activated
-[plansys2_node-1] [INFO] [1798839171.642384240] [executor]: [executor] Activating...
-[plansys2_node-1] [INFO] [1798839171.642414539] [executor]: [executor] Activated
-[plansys2_node-1] [INFO] [1798839191.312250703] [planner.kairos]: Plan with 35 actions, makespan 356.032, first in 22.6 ms, returned after 124.9 ms (no improvement)
-[plansys2_node-1] [INFO] [1798839191.440378079] [planner.kairos]: Plan with 35 actions, makespan 356.032, first in 16.3 ms, returned after 119.6 ms (no improvement)
-[plansys2_node-1] [INFO] [1798839191.442585879] [executor]: Received goal request with order
-[plansys2_node-1] [INFO] [1798839191.443042479] [executor]: Accepted new goal
-[plansys2_node-1] [INFO] [1798839191.852565903] [executor]: [trace]     0.001 PLAN_START: each action as soon as it can, 35 actions, STNBTBuilder
-[plansys2_node-1] [INFO] [1798839191.858581902] [executor]: [trace]     0.007 START (load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):0 planned 0.000 late +0.007
-[plansys2_node-1] [INFO] [1798839191.862928401] [executor]: [trace]     0.012 START (move-picker-steep p1 valley_plot south_terrace):0 planned 0.000 late +0.012
-[plansys2_node-1] [INFO] [1798839191.887034397] [executor]: [trace]     0.036 PERFORM (load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):0: by load_crate_onto_trailer_action_node
-[plansys2_node-1] [INFO] [1798839191.888487796] [executor]: [trace]     0.037 PERFORM (move-picker-steep p1 valley_plot south_terrace):0: by move_picker_steep_action_node
-[fake_action_node-7] [INFO] [1798839192.062521764] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 25%
-[fake_action_node-3] [INFO] [1798839192.066715163] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 25%
-[fake_action_node-7] [INFO] [1798839192.261462627] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 50%
-[fake_action_node-3] [INFO] [1798839192.266006326] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 50%
-[fake_action_node-7] [INFO] [1798839192.461498990] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 75%
-[fake_action_node-3] [INFO] [1798839192.465823289] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 75%
-[fake_action_node-7] [INFO] [1798839192.661378753] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 100%
-[fake_action_node-3] [INFO] [1798839192.665845052] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 100%
-[fake_action_node-7] [INFO] [1798839192.861955616] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] COMPLETED
-[fake_action_node-3] [INFO] [1798839192.866016515] [move_picker_steep_action_node]: [move-picker-steep] COMPLETED
-[plansys2_node-1] [INFO] [1798839192.879439713] [executor]: [trace]     1.028 END (load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):0 planned 5.000 late -3.972
-[plansys2_node-1] [INFO] [1798839192.882480612] [executor]: [trace]     1.031 START (move-hauler-steep h_tracked cellar_yard north_terrace):5001 planned 5.001 late -3.970
-[plansys2_node-1] [INFO] [1798839192.885510511] [executor]: [trace]     1.034 END (move-picker-steep p1 valley_plot south_terrace):0 planned 20.000 late -18.966
-[plansys2_node-1] [INFO] [1798839192.895194710] [executor]: [trace]     1.044 PERFORM (move-hauler-steep h_tracked cellar_yard north_terrace):5001: by move_hauler_steep_action_node
-[fake_action_node-6] [INFO] [1798839193.084627375] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 25%
-[fake_action_node-6] [INFO] [1798839193.285013537] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 50%
-[fake_action_node-6] [INFO] [1798839193.485494900] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 75%
-[fake_action_node-6] [INFO] [1798839193.684904063] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 100%
-[fake_action_node-6] [INFO] [1798839193.886419026] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
-[plansys2_node-1] [INFO] [1798839193.902814623] [executor]: [trace]     2.052 END (move-hauler-steep h_tracked cellar_yard north_terrace):5001 planned 25.001 late -22.949
-[plansys2_node-1] [INFO] [1798839193.918039420] [executor]: [trace]     2.067 START (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4):25002 planned 25.002 late -22.935
-[plansys2_node-1] [INFO] [1798839193.921324519] [executor]: [trace]     2.070 PERFORM (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4):25002: by harvest_vineyard_row_on_trailer_action_node
-[fake_action_node-4] [INFO] [1798839194.121987682] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 25%
-[fake_action_node-4] [INFO] [1798839194.323362345] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 50%
-[fake_action_node-4] [INFO] [1798839194.522507308] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 75%
-[fake_action_node-4] [INFO] [1798839194.721956771] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 100%
-[fake_action_node-4] [INFO] [1798839194.922702034] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
-[plansys2_node-1] [INFO] [1798839194.940864130] [executor]: [trace]     3.090 END (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4):25002 planned 40.002 late -36.912
-[plansys2_node-1] [INFO] [1798839194.943710630] [executor]: [trace]     3.093 START (move-hauler-steep h_tracked north_terrace valley_plot):40003 planned 40.003 late -36.910
-[plansys2_node-1] [INFO] [1798839194.947892229] [executor]: [trace]     3.097 START (move-picker-steep p2 north_terrace valley_plot):40003 planned 40.003 late -36.906
-[plansys2_node-1] [INFO] [1798839194.956051628] [executor]: [trace]     3.105 PERFORM (move-hauler-steep h_tracked north_terrace valley_plot):40003: by move_hauler_steep_action_node
-[plansys2_node-1] [INFO] [1798839194.956698428] [executor]: [trace]     3.106 PERFORM (move-picker-steep p2 north_terrace valley_plot):40003: by move_picker_steep_action_node
-[fake_action_node-6] [INFO] [1798839195.146791992] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 25%
-[fake_action_node-3] [INFO] [1798839195.149838692] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 25%
-[fake_action_node-6] [INFO] [1798839195.346883534] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 50%
-[fake_action_node-3] [INFO] [1798839195.349837031] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 50%
-[fake_action_node-6] [INFO] [1798839195.546973445] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 75%
-[fake_action_node-3] [INFO] [1798839195.549908342] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 75%
-[fake_action_node-6] [INFO] [1798839195.746797356] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 100%
-[fake_action_node-3] [INFO] [1798839195.749776653] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 100%
-[fake_action_node-6] [INFO] [1798839195.946965767] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
-[fake_action_node-3] [INFO] [1798839195.950142264] [move_picker_steep_action_node]: [move-picker-steep] COMPLETED
-[plansys2_node-1] [INFO] [1798839195.957119657] [executor]: [trace]     4.106 END (move-hauler-steep h_tracked north_terrace valley_plot):40003 planned 60.003 late -55.897
-[plansys2_node-1] [INFO] [1798839195.959499955] [executor]: [trace]     4.108 START (move-hauler-flat h_tracked valley_plot fermentation_hall):60004 planned 60.004 late -55.896
-[plansys2_node-1] [INFO] [1798839195.962971352] [executor]: [trace]     4.112 END (move-picker-steep p2 north_terrace valley_plot):40003 planned 60.003 late -55.891
-[plansys2_node-1] [INFO] [1798839195.975016940] [executor]: [trace]     4.124 PERFORM (move-hauler-flat h_tracked valley_plot fermentation_hall):60004: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839196.161920264] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839196.361963874] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839196.562041885] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839196.761614797] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839196.962429707] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839196.979082391] [executor]: [trace]     5.128 END (move-hauler-flat h_tracked valley_plot fermentation_hall):60004 planned 70.004 late -64.876
-[plansys2_node-1] [INFO] [1798839196.983846187] [executor]: [trace]     5.133 START (unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo):70005 planned 70.005 late -64.872
-[plansys2_node-1] [INFO] [1798839196.995588375] [executor]: [trace]     5.144 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo):70005: by unload_crate_into_tank_action_node
-[fake_action_node-10] [INFO] [1798839197.187937494] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 25%
-[fake_action_node-10] [INFO] [1798839197.388133504] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 50%
-[fake_action_node-10] [INFO] [1798839197.587099616] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 75%
-[fake_action_node-10] [INFO] [1798839197.786884627] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 100%
-[fake_action_node-10] [INFO] [1798839197.987060938] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
-[plansys2_node-1] [INFO] [1798839197.999940826] [executor]: [trace]     6.149 END (unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo):70005 planned 76.005 late -69.856
-[plansys2_node-1] [INFO] [1798839198.003586723] [executor]: [trace]     6.152 START (move-hauler-flat h_tracked fermentation_hall valley_plot):76006 planned 76.006 late -69.854
-[plansys2_node-1] [INFO] [1798839198.015273011] [executor]: [trace]     6.164 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):76006: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839198.206423831] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839198.406519242] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839198.607523852] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839198.807350763] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839199.008538173] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839199.026758355] [executor]: [trace]     7.176 END (move-hauler-flat h_tracked fermentation_hall valley_plot):76006 planned 86.006 late -78.830
-[plansys2_node-1] [INFO] [1798839199.040041443] [executor]: [trace]     7.189 START (move-hauler-flat h_tracked valley_plot wash_station):86007 planned 86.007 late -78.818
-[plansys2_node-1] [INFO] [1798839199.055824028] [executor]: [trace]     7.205 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):86007: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839199.244195550] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839199.445632959] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839199.644257972] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839199.844182983] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839200.046778291] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839200.057453681] [executor]: [trace]     8.206 END (move-hauler-flat h_tracked valley_plot wash_station):86007 planned 96.007 late -87.801
-[plansys2_node-1] [INFO] [1798839200.059346379] [executor]: [trace]     8.208 START (wash-crate h_tracked tr_tracked c4 wash_station):96008 planned 96.008 late -87.800
-[plansys2_node-1] [INFO] [1798839200.075395264] [executor]: [trace]     8.224 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):96008: by wash_crate_action_node
-[fake_action_node-9] [INFO] [1798839200.261842788] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
-[fake_action_node-9] [INFO] [1798839200.463031398] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
-[fake_action_node-9] [INFO] [1798839200.661895810] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
-[fake_action_node-9] [INFO] [1798839200.861834421] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
-[fake_action_node-9] [INFO] [1798839201.062484631] [wash_crate_action_node]: [wash-crate] COMPLETED
-[plansys2_node-1] [INFO] [1798839201.078653616] [executor]: [trace]     9.227 END (wash-crate h_tracked tr_tracked c4 wash_station):96008 planned 104.008 late -94.781
-[plansys2_node-1] [INFO] [1798839201.081665713] [executor]: [trace]     9.231 START (move-hauler-flat h_tracked wash_station valley_plot):104009 planned 104.009 late -94.778
-[plansys2_node-1] [INFO] [1798839201.096473499] [executor]: [trace]     9.245 PERFORM (move-hauler-flat h_tracked wash_station valley_plot):104009: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839201.285381720] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839201.484526832] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839201.685691142] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839201.884466554] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839202.085815163] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839202.102902947] [executor]: [trace]    10.252 END (move-hauler-flat h_tracked wash_station valley_plot):104009 planned 114.009 late -103.757
-[plansys2_node-1] [INFO] [1798839202.114219937] [executor]: [trace]    10.263 START (move-hauler-steep h_tracked valley_plot south_terrace):114010 planned 114.010 late -103.747
-[plansys2_node-1] [INFO] [1798839202.136064816] [executor]: [trace]    10.285 PERFORM (move-hauler-steep h_tracked valley_plot south_terrace):114010: by move_hauler_steep_action_node
-[fake_action_node-6] [INFO] [1798839202.320340642] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 25%
-[fake_action_node-6] [INFO] [1798839202.520395253] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 50%
-[fake_action_node-6] [INFO] [1798839202.720010064] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 75%
-[fake_action_node-6] [INFO] [1798839202.918894976] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 100%
-[fake_action_node-6] [INFO] [1798839203.119344586] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
-[plansys2_node-1] [INFO] [1798839203.137184270] [executor]: [trace]    11.286 END (move-hauler-steep h_tracked valley_plot south_terrace):114010 planned 134.010 late -122.724
-[plansys2_node-1] [INFO] [1798839203.141541365] [executor]: [trace]    11.290 START (harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4):134011 planned 134.011 late -122.721
-[plansys2_node-1] [INFO] [1798839203.155314652] [executor]: [trace]    11.304 PERFORM (harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4):134011: by harvest_vineyard_row_on_trailer_action_node
-[fake_action_node-4] [INFO] [1798839203.344321376] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 25%
-[fake_action_node-4] [INFO] [1798839203.545343256] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 50%
-[fake_action_node-4] [INFO] [1798839203.744492937] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 75%
-[fake_action_node-4] [INFO] [1798839203.944115718] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 100%
-[fake_action_node-4] [INFO] [1798839204.144710598] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
-[plansys2_node-1] [INFO] [1798839204.162555488] [executor]: [trace]    12.311 END (harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4):134011 planned 149.011 late -136.700
-[plansys2_node-1] [INFO] [1798839204.166690085] [executor]: [trace]    12.316 START (move-hauler-steep h_tracked south_terrace fermentation_hall):149012 planned 149.012 late -136.696
-[plansys2_node-1] [INFO] [1798839204.175670880] [executor]: [trace]    12.325 PERFORM (move-hauler-steep h_tracked south_terrace fermentation_hall):149012: by move_hauler_steep_action_node
-[fake_action_node-6] [INFO] [1798839204.369074664] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 25%
-[fake_action_node-6] [INFO] [1798839204.569426745] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 50%
-[fake_action_node-6] [INFO] [1798839204.769520525] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 75%
-[fake_action_node-6] [INFO] [1798839204.969089206] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 100%
-[fake_action_node-6] [INFO] [1798839205.169807486] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
-[plansys2_node-1] [INFO] [1798839205.177267182] [executor]: [trace]    13.326 END (move-hauler-steep h_tracked south_terrace fermentation_hall):149012 planned 169.012 late -155.686
-[plansys2_node-1] [INFO] [1798839205.180675980] [executor]: [trace]    13.330 START (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera):169013 planned 169.013 late -155.683
-[plansys2_node-1] [INFO] [1798839205.195457771] [executor]: [trace]    13.344 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera):169013: by unload_crate_into_tank_action_node
-[fake_action_node-10] [INFO] [1798839205.383880858] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 25%
-[fake_action_node-10] [INFO] [1798839205.585536538] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 50%
-[fake_action_node-10] [INFO] [1798839205.784293319] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 75%
-[fake_action_node-10] [INFO] [1798839205.983851900] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 100%
-[fake_action_node-10] [INFO] [1798839206.187020678] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
-[plansys2_node-1] [INFO] [1798839206.206204967] [executor]: [trace]    14.355 END (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera):169013 planned 175.013 late -160.658
-[plansys2_node-1] [INFO] [1798839206.209224265] [executor]: [trace]    14.358 START (move-hauler-flat h_tracked fermentation_hall valley_plot):175014 planned 175.014 late -160.656
-[plansys2_node-1] [INFO] [1798839206.215371162] [executor]: [trace]    14.364 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):175014: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839206.411251245] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839206.611606425] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839206.811281606] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839207.011273486] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839207.211383567] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839207.218598562] [executor]: [trace]    15.367 END (move-hauler-flat h_tracked fermentation_hall valley_plot):175014 planned 185.014 late -169.647
-[plansys2_node-1] [INFO] [1798839207.222451460] [executor]: [trace]    15.371 START (move-hauler-flat h_tracked valley_plot wash_station):185015 planned 185.015 late -169.644
-[plansys2_node-1] [INFO] [1798839207.235267452] [executor]: [trace]    15.384 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):185015: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839207.425871539] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839207.624778820] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839207.824626300] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839208.024923781] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839208.227025560] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839208.245272649] [executor]: [trace]    16.394 END (move-hauler-flat h_tracked valley_plot wash_station):185015 planned 195.015 late -178.621
-[plansys2_node-1] [INFO] [1798839208.250251746] [executor]: [trace]    16.399 START (wash-crate h_tracked tr_tracked c4 wash_station):195016 planned 195.016 late -178.617
-[plansys2_node-1] [INFO] [1798839208.255584543] [executor]: [trace]    16.404 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):195016: by wash_crate_action_node
-[fake_action_node-9] [INFO] [1798839208.454162524] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
-[fake_action_node-9] [INFO] [1798839208.654173705] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
-[fake_action_node-9] [INFO] [1798839208.854286086] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
-[fake_action_node-9] [INFO] [1798839209.054772066] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
-[fake_action_node-9] [INFO] [1798839209.256295045] [wash_crate_action_node]: [wash-crate] COMPLETED
-[plansys2_node-1] [INFO] [1798839209.281386330] [executor]: [trace]    17.430 END (wash-crate h_tracked tr_tracked c4 wash_station):195016 planned 203.016 late -185.586
-[plansys2_node-1] [INFO] [1798839209.287079127] [executor]: [trace]    17.436 START (move-hauler-flat h_tracked wash_station valley_plot):203017 planned 203.017 late -185.581
-[plansys2_node-1] [INFO] [1798839209.295631522] [executor]: [trace]    17.444 PERFORM (move-hauler-flat h_tracked wash_station valley_plot):203017: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839209.490775705] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839209.690627986] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839209.890722767] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839210.090494147] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839210.292483827] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839210.297286424] [executor]: [trace]    18.446 END (move-hauler-flat h_tracked wash_station valley_plot):203017 planned 213.017 late -194.571
-[plansys2_node-1] [INFO] [1798839210.300906622] [executor]: [trace]    18.450 START (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4):213018 planned 213.018 late -194.568
-[plansys2_node-1] [INFO] [1798839210.316571512] [executor]: [trace]    18.465 PERFORM (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4):213018: by harvest_vineyard_row_on_trailer_action_node
-[fake_action_node-4] [INFO] [1798839210.504592900] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 25%
-[fake_action_node-4] [INFO] [1798839210.703627081] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 50%
-[fake_action_node-4] [INFO] [1798839210.903352662] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 75%
-[fake_action_node-4] [INFO] [1798839211.102936543] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 100%
-[fake_action_node-4] [INFO] [1798839211.304266722] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
-[plansys2_node-1] [INFO] [1798839211.329145907] [executor]: [trace]    19.478 END (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4):213018 planned 228.018 late -208.540
-[plansys2_node-1] [INFO] [1798839211.337004903] [executor]: [trace]    19.486 START (move-hauler-flat h_tracked valley_plot fermentation_hall):228019 planned 228.019 late -208.533
-[plansys2_node-1] [INFO] [1798839211.340683101] [executor]: [trace]    19.489 PERFORM (move-hauler-flat h_tracked valley_plot fermentation_hall):228019: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839211.542367236] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839211.741179070] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839211.941302203] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839212.141032236] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839212.341868069] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839212.358249155] [executor]: [trace]    20.507 END (move-hauler-flat h_tracked valley_plot fermentation_hall):228019 planned 238.019 late -217.512
-[plansys2_node-1] [INFO] [1798839212.361992052] [executor]: [trace]    20.511 START (unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato):238020 planned 238.020 late -217.509
-[plansys2_node-1] [INFO] [1798839212.375779240] [executor]: [trace]    20.525 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato):238020: by unload_crate_into_tank_action_node
-[fake_action_node-10] [INFO] [1798839212.564896982] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 25%
-[fake_action_node-10] [INFO] [1798839212.764883316] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 50%
-[fake_action_node-10] [INFO] [1798839212.965030549] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 75%
-[fake_action_node-10] [INFO] [1798839213.164933782] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 100%
-[fake_action_node-10] [INFO] [1798839213.365433214] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
-[plansys2_node-1] [INFO] [1798839213.381980701] [executor]: [trace]    21.531 END (unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato):238020 planned 244.020 late -222.489
-[plansys2_node-1] [INFO] [1798839213.385337698] [executor]: [trace]    21.534 START (move-hauler-flat h_tracked fermentation_hall valley_plot):244021 planned 244.021 late -222.487
-[plansys2_node-1] [INFO] [1798839213.395353489] [executor]: [trace]    21.544 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):244021: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839213.589182128] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839213.788214562] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839213.988212995] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839214.188034728] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839214.388521961] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839214.397705453] [executor]: [trace]    22.547 END (move-hauler-flat h_tracked fermentation_hall valley_plot):244021 planned 254.021 late -231.474
-[plansys2_node-1] [INFO] [1798839214.400592651] [executor]: [trace]    22.549 START (move-hauler-flat h_tracked valley_plot wash_station):254022 planned 254.022 late -231.473
-[plansys2_node-1] [INFO] [1798839214.415485038] [executor]: [trace]    22.564 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):254022: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839214.603376481] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839214.803459414] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839215.002949948] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839215.202875081] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839215.403519914] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839215.418457101] [executor]: [trace]    23.567 END (move-hauler-flat h_tracked valley_plot wash_station):254022 planned 264.022 late -240.455
-[plansys2_node-1] [INFO] [1798839215.420834999] [executor]: [trace]    23.570 START (wash-crate h_tracked tr_tracked c4 wash_station):264023 planned 264.023 late -240.453
-[plansys2_node-1] [INFO] [1798839215.435300887] [executor]: [trace]    23.584 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):264023: by wash_crate_action_node
-[fake_action_node-9] [INFO] [1798839215.623729130] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
-[fake_action_node-9] [INFO] [1798839215.823709963] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
-[fake_action_node-9] [INFO] [1798839216.023368096] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
-[fake_action_node-9] [INFO] [1798839216.223427929] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
-[fake_action_node-9] [INFO] [1798839216.424983961] [wash_crate_action_node]: [wash-crate] COMPLETED
-[plansys2_node-1] [INFO] [1798839216.441305048] [executor]: [trace]    24.590 END (wash-crate h_tracked tr_tracked c4 wash_station):264023 planned 272.023 late -247.433
-[plansys2_node-1] [INFO] [1798839216.445384544] [executor]: [trace]    24.594 START (move-hauler-flat h_tracked wash_station valley_plot):272024 planned 272.024 late -247.430
-[plansys2_node-1] [INFO] [1798839216.455643536] [executor]: [trace]    24.604 PERFORM (move-hauler-flat h_tracked wash_station valley_plot):272024: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839216.649664374] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839216.848545308] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839217.048669441] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839217.248627574] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839217.449084107] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839217.458596699] [executor]: [trace]    25.607 END (move-hauler-flat h_tracked wash_station valley_plot):272024 planned 282.024 late -256.417
-[plansys2_node-1] [INFO] [1798839217.465138193] [executor]: [trace]    25.614 START (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4):282025 planned 282.025 late -256.411
-[plansys2_node-1] [INFO] [1798839217.477018683] [executor]: [trace]    25.626 PERFORM (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4):282025: by harvest_vineyard_row_on_trailer_action_node
-[fake_action_node-4] [INFO] [1798839217.668259924] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 25%
-[fake_action_node-4] [INFO] [1798839217.868624157] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 50%
-[fake_action_node-4] [INFO] [1798839218.067882390] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 75%
-[fake_action_node-4] [INFO] [1798839218.267955423] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 100%
-[fake_action_node-4] [INFO] [1798839218.471626953] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
-[plansys2_node-1] [INFO] [1798839218.489847438] [executor]: [trace]    26.639 END (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4):282025 planned 297.025 late -270.386
-[plansys2_node-1] [INFO] [1798839218.492828036] [executor]: [trace]    26.642 START (move-hauler-flat h_tracked valley_plot fermentation_hall):297026 planned 297.026 late -270.384
-[plansys2_node-1] [INFO] [1798839218.495252634] [executor]: [trace]    26.644 PERFORM (move-hauler-flat h_tracked valley_plot fermentation_hall):297026: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839218.695484167] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839218.895498500] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839219.095481633] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839219.295169266] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839219.495379759] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839219.517196329] [executor]: [trace]    27.666 END (move-hauler-flat h_tracked valley_plot fermentation_hall):297026 planned 307.026 late -279.360
-[plansys2_node-1] [INFO] [1798839219.520380954] [executor]: [trace]    27.669 START (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto):307027 planned 307.027 late -279.358
-[plansys2_node-1] [INFO] [1798839219.535246171] [executor]: [trace]    27.684 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto):307027: by unload_crate_into_tank_action_node
-[fake_action_node-10] [INFO] [1798839219.723954846] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 25%
-[fake_action_node-10] [INFO] [1798839219.923391806] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 50%
-[fake_action_node-10] [INFO] [1798839220.123581271] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 75%
-[fake_action_node-10] [INFO] [1798839220.323451034] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 100%
-[fake_action_node-10] [INFO] [1798839220.523731201] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
-[plansys2_node-1] [INFO] [1798839220.552355724] [executor]: [trace]    28.701 END (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto):307027 planned 313.027 late -284.326
-[plansys2_node-1] [INFO] [1798839220.555197047] [executor]: [trace]    28.704 START (move-hauler-flat h_tracked fermentation_hall valley_plot):313028 planned 313.028 late -284.324
-[plansys2_node-1] [INFO] [1798839220.575639006] [executor]: [trace]    28.724 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):313028: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839220.759155142] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839220.959091705] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839221.158198862] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839221.358044925] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839221.560326207] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839221.586507112] [executor]: [trace]    29.735 END (move-hauler-flat h_tracked fermentation_hall valley_plot):313028 planned 323.028 late -293.293
-[plansys2_node-1] [INFO] [1798839221.600050817] [executor]: [trace]    29.749 START (move-hauler-flat h_tracked valley_plot wash_station):323029 planned 323.029 late -293.280
-[plansys2_node-1] [INFO] [1798839221.604773854] [executor]: [trace]    29.754 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):323029: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839221.806282830] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839222.004988284] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839222.205281750] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839222.405289914] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839222.605340779] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839222.618233180] [executor]: [trace]    30.767 END (move-hauler-flat h_tracked valley_plot wash_station):323029 planned 333.029 late -302.262
-[plansys2_node-1] [INFO] [1798839222.620475897] [executor]: [trace]    30.769 START (wash-crate h_tracked tr_tracked c4 wash_station):333030 planned 333.030 late -302.261
-[plansys2_node-1] [INFO] [1798839222.635368114] [executor]: [trace]    30.784 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):333030: by wash_crate_action_node
-[fake_action_node-9] [INFO] [1798839222.823384784] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
-[fake_action_node-9] [INFO] [1798839223.023389048] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
-[fake_action_node-9] [INFO] [1798839223.223840916] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
-[fake_action_node-9] [INFO] [1798839223.423441176] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
-[fake_action_node-9] [INFO] [1798839223.625828659] [wash_crate_action_node]: [wash-crate] COMPLETED
-[plansys2_node-1] [INFO] [1798839223.651518860] [executor]: [trace]    31.800 END (wash-crate h_tracked tr_tracked c4 wash_station):333030 planned 341.030 late -309.230
-[plansys2_node-1] [INFO] [1798839223.659434422] [executor]: [trace]    31.808 START (move-hauler-flat h_tracked wash_station cellar_yard):341031 planned 341.031 late -309.223
-[plansys2_node-1] [INFO] [1798839223.662202144] [executor]: [trace]    31.811 PERFORM (move-hauler-flat h_tracked wash_station cellar_yard):341031: by move_hauler_flat_action_node
-[fake_action_node-5] [INFO] [1798839223.862768365] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 25%
-[fake_action_node-5] [INFO] [1798839224.063772037] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 50%
-[fake_action_node-5] [INFO] [1798839224.263440509] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 75%
-[fake_action_node-5] [INFO] [1798839224.463013282] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 100%
-[fake_action_node-5] [INFO] [1798839224.662887554] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
-[plansys2_node-1] [INFO] [1798839224.678444052] [executor]: [trace]    32.827 END (move-hauler-flat h_tracked wash_station cellar_yard):341031 planned 351.031 late -318.204
-[plansys2_node-1] [INFO] [1798839224.683609551] [executor]: [trace]    32.832 START (unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):351032 planned 351.032 late -318.200
-[plansys2_node-1] [INFO] [1798839224.695460849] [executor]: [trace]    32.844 PERFORM (unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):351032: by unload_crate_from_trailer_action_node
-[fake_action_node-8] [INFO] [1798839224.887073623] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 25%
-[fake_action_node-8] [INFO] [1798839225.087182595] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 50%
-[fake_action_node-8] [INFO] [1798839225.286968967] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 75%
-[fake_action_node-8] [INFO] [1798839225.486942540] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 100%
-[fake_action_node-8] [INFO] [1798839225.687541512] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] COMPLETED
-[plansys2_node-1] [INFO] [1798839225.699357710] [executor]: [trace]    33.848 END (unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):351032 planned 356.032 late -322.184
-[plansys2_node-1] [INFO] [1798839225.715497908] [executor]: [trace]    33.864 PLAN_END: succeeded
+[INFO] [plansys2_node-1]: process started with pid [670]
+[INFO] [fake_action_node-2]: process started with pid [671]
+[INFO] [fake_action_node-3]: process started with pid [672]
+[INFO] [fake_action_node-4]: process started with pid [673]
+[INFO] [fake_action_node-5]: process started with pid [674]
+[INFO] [fake_action_node-6]: process started with pid [675]
+[INFO] [fake_action_node-7]: process started with pid [676]
+[INFO] [fake_action_node-8]: process started with pid [677]
+[INFO] [fake_action_node-9]: process started with pid [678]
+[INFO] [fake_action_node-10]: process started with pid [679]
+[plansys2_node-1] [INFO] [1798883368.656178634] [plansys2]: Set PlanSys2 to execute with normal priority
+[plansys2_node-1] [INFO] [1798883368.975558216] [planner]: [planner] Configuring...
+[plansys2_node-1] [INFO] [1798883368.981672716] [planner]: Created solver : KAIROS of type plansys2/KairosPlanSolver
+[plansys2_node-1] [INFO] [1798883368.981720516] [planner]: [planner] Solver Timeout 15
+[plansys2_node-1] [INFO] [1798883368.989168716] [planner]: [planner] Configured
+[plansys2_node-1] [INFO] [1798883368.990093215] [domain_expert]: [domain_expert] Configuring...
+[plansys2_node-1] [INFO] [1798883368.998663115] [domain_expert]: [domain_expert] Configured
+[plansys2_node-1] [INFO] [1798883368.998942915] [problem_expert]: [problem_expert] Configuring...
+[plansys2_node-1] [INFO] [1798883369.005399215] [problem_expert]: [problem_expert] Configured
+[plansys2_node-1] [INFO] [1798883369.005620415] [executor]: [executor] Configuring...
+[plansys2_node-1] [INFO] [1798883369.115990709] [executor]: [executor] Configured
+[plansys2_node-1] [INFO] [1798883369.116271809] [domain_expert]: [domain_expert] Activating...
+[plansys2_node-1] [INFO] [1798883369.116293409] [domain_expert]: [domain_expert] Activated
+[plansys2_node-1] [INFO] [1798883369.116845509] [problem_expert]: [problem_expert] Activating...
+[plansys2_node-1] [INFO] [1798883369.116931009] [problem_expert]: [problem_expert] Activated
+[plansys2_node-1] [INFO] [1798883369.117113309] [planner]: [planner] Activating...
+[plansys2_node-1] [INFO] [1798883369.117234209] [planner]: [planner] Activated
+[plansys2_node-1] [INFO] [1798883369.117464609] [executor]: [executor] Activating...
+[plansys2_node-1] [INFO] [1798883369.117494009] [executor]: [executor] Activated
+[plansys2_node-1] [INFO] [1798883418.833099659] [planner.kairos]: Plan with 35 actions, makespan 356.032, first in 19.7 ms, returned after 124.6 ms (no improvement)
+[plansys2_node-1] [INFO] [1798883418.959682145] [planner.kairos]: Plan with 35 actions, makespan 356.032, first in 14.2 ms, returned after 118.5 ms (no improvement)
+[plansys2_node-1] [INFO] [1798883418.963444644] [executor]: Received goal request with order
+[plansys2_node-1] [INFO] [1798883418.963927744] [executor]: Accepted new goal
+[plansys2_node-1] [INFO] [1798883419.355600100] [executor]: [trace]     0.001 PLAN_START: each action as soon as it can, 35 actions, STNBTBuilder
+[plansys2_node-1] [INFO] [1798883419.361411500] [executor]: [trace]     0.007 START (load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):0 planned 0.000 late +0.007
+[plansys2_node-1] [INFO] [1798883419.366172899] [executor]: [trace]     0.012 START (move-picker-steep p1 valley_plot south_terrace):0 planned 0.000 late +0.012
+[plansys2_node-1] [INFO] [1798883419.388183697] [executor]: [trace]     0.034 PERFORM (load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):0: by load_crate_onto_trailer_action_node
+[plansys2_node-1] [INFO] [1798883419.388566897] [executor]: [trace]     0.034 PERFORM (move-picker-steep p1 valley_plot south_terrace):0: by move_picker_steep_action_node
+[fake_action_node-7] [INFO] [1798883419.565380477] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 25%
+[fake_action_node-3] [INFO] [1798883419.569780276] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 25%
+[fake_action_node-7] [INFO] [1798883419.764552254] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 50%
+[fake_action_node-3] [INFO] [1798883419.768866554] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 50%
+[fake_action_node-7] [INFO] [1798883419.964457532] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 75%
+[fake_action_node-3] [INFO] [1798883419.968872132] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 75%
+[fake_action_node-7] [INFO] [1798883420.164355910] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 100%
+[fake_action_node-3] [INFO] [1798883420.168733509] [move_picker_steep_action_node]: [move-picker-steep] Executing (p1 valley_plot south_terrace ) - Progress: 100%
+[fake_action_node-7] [INFO] [1798883420.364638087] [load_crate_onto_trailer_action_node]: [load-crate-onto-trailer] COMPLETED
+[fake_action_node-3] [INFO] [1798883420.368923087] [move_picker_steep_action_node]: [move-picker-steep] COMPLETED
+[plansys2_node-1] [INFO] [1798883420.382043785] [executor]: [trace]     1.028 END (load-crate-onto-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):0 planned 5.000 late -3.972
+[plansys2_node-1] [INFO] [1798883420.385080185] [executor]: [trace]     1.031 START (move-hauler-steep h_tracked cellar_yard north_terrace):5001 planned 5.001 late -3.970
+[plansys2_node-1] [INFO] [1798883420.389251684] [executor]: [trace]     1.035 END (move-picker-steep p1 valley_plot south_terrace):0 planned 20.000 late -18.965
+[plansys2_node-1] [INFO] [1798883420.397837883] [executor]: [trace]     1.043 PERFORM (move-hauler-steep h_tracked cellar_yard north_terrace):5001: by move_hauler_steep_action_node
+[fake_action_node-6] [INFO] [1798883420.588651062] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 25%
+[fake_action_node-6] [INFO] [1798883420.788336540] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 50%
+[fake_action_node-6] [INFO] [1798883420.988927517] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 75%
+[fake_action_node-6] [INFO] [1798883421.189622595] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked cellar_yard north_terrace ) - Progress: 100%
+[fake_action_node-6] [INFO] [1798883421.388954072] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
+[plansys2_node-1] [INFO] [1798883421.400963871] [executor]: [trace]     2.047 END (move-hauler-steep h_tracked cellar_yard north_terrace):5001 planned 25.001 late -22.954
+[plansys2_node-1] [INFO] [1798883421.407619170] [executor]: [trace]     2.053 START (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4):25002 planned 25.002 late -22.949
+[plansys2_node-1] [INFO] [1798883421.418007069] [executor]: [trace]     2.064 PERFORM (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4):25002: by harvest_vineyard_row_on_trailer_action_node
+[fake_action_node-4] [INFO] [1798883421.611237251] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 25%
+[fake_action_node-4] [INFO] [1798883421.810167134] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 50%
+[fake_action_node-4] [INFO] [1798883422.010120217] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 75%
+[fake_action_node-4] [INFO] [1798883422.211590600] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4 ) - Progress: 100%
+[fake_action_node-4] [INFO] [1798883422.410420583] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
+[plansys2_node-1] [INFO] [1798883422.422095682] [executor]: [trace]     3.068 END (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_n2 north_terrace nebbiolo c4):25002 planned 40.002 late -36.934
+[plansys2_node-1] [INFO] [1798883422.424933282] [executor]: [trace]     3.071 START (move-hauler-steep h_tracked north_terrace valley_plot):40003 planned 40.003 late -36.932
+[plansys2_node-1] [INFO] [1798883422.429277482] [executor]: [trace]     3.075 START (move-picker-steep p2 north_terrace valley_plot):40003 planned 40.003 late -36.928
+[plansys2_node-1] [INFO] [1798883422.438071081] [executor]: [trace]     3.084 PERFORM (move-hauler-steep h_tracked north_terrace valley_plot):40003: by move_hauler_steep_action_node
+[plansys2_node-1] [INFO] [1798883422.438415281] [executor]: [trace]     3.084 PERFORM (move-picker-steep p2 north_terrace valley_plot):40003: by move_picker_steep_action_node
+[fake_action_node-6] [INFO] [1798883422.627692565] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 25%
+[fake_action_node-3] [INFO] [1798883422.631416265] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 25%
+[fake_action_node-6] [INFO] [1798883422.827673648] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 50%
+[fake_action_node-3] [INFO] [1798883422.831188748] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 50%
+[fake_action_node-6] [INFO] [1798883423.027626231] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 75%
+[fake_action_node-3] [INFO] [1798883423.031250531] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 75%
+[fake_action_node-6] [INFO] [1798883423.228807914] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked north_terrace valley_plot ) - Progress: 100%
+[fake_action_node-3] [INFO] [1798883423.232246114] [move_picker_steep_action_node]: [move-picker-steep] Executing (p2 north_terrace valley_plot ) - Progress: 100%
+[fake_action_node-6] [INFO] [1798883423.429666097] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
+[fake_action_node-3] [INFO] [1798883423.433122196] [move_picker_steep_action_node]: [move-picker-steep] COMPLETED
+[plansys2_node-1] [INFO] [1798883423.446857895] [executor]: [trace]     4.092 END (move-hauler-steep h_tracked north_terrace valley_plot):40003 planned 60.003 late -55.911
+[plansys2_node-1] [INFO] [1798883423.453617795] [executor]: [trace]     4.099 START (move-hauler-flat h_tracked valley_plot fermentation_hall):60004 planned 60.004 late -55.905
+[plansys2_node-1] [INFO] [1798883423.459584794] [executor]: [trace]     4.105 END (move-picker-steep p2 north_terrace valley_plot):40003 planned 60.003 late -55.898
+[plansys2_node-1] [INFO] [1798883423.460229494] [executor]: [trace]     4.106 PERFORM (move-hauler-flat h_tracked valley_plot fermentation_hall):60004: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883423.657259177] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883423.857219860] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883424.058383643] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883424.257656727] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883424.458237309] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883424.486014907] [executor]: [trace]     5.132 END (move-hauler-flat h_tracked valley_plot fermentation_hall):60004 planned 70.004 late -64.872
+[plansys2_node-1] [INFO] [1798883424.495527306] [executor]: [trace]     5.141 START (unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo):70005 planned 70.005 late -64.864
+[plansys2_node-1] [INFO] [1798883424.519032304] [executor]: [trace]     5.165 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo):70005: by unload_crate_into_tank_action_node
+[fake_action_node-10] [INFO] [1798883424.702496089] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 25%
+[fake_action_node-10] [INFO] [1798883424.901363372] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 50%
+[fake_action_node-10] [INFO] [1798883425.102442255] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 75%
+[fake_action_node-10] [INFO] [1798883425.302405738] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo ) - Progress: 100%
+[fake_action_node-10] [INFO] [1798883425.503812221] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
+[plansys2_node-1] [INFO] [1798883425.526203719] [executor]: [trace]     6.172 END (unload-crate-into-tank h_tracked tr_tracked c4 t1 fermentation_hall nebbiolo):70005 planned 76.005 late -69.833
+[plansys2_node-1] [INFO] [1798883425.528980719] [executor]: [trace]     6.175 START (move-hauler-flat h_tracked fermentation_hall valley_plot):76006 planned 76.006 late -69.831
+[plansys2_node-1] [INFO] [1798883425.538237118] [executor]: [trace]     6.184 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):76006: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883425.731268501] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883425.932472284] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883426.131540867] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883426.331306250] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883426.531678933] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883426.539971733] [executor]: [trace]     7.186 END (move-hauler-flat h_tracked fermentation_hall valley_plot):76006 planned 86.006 late -78.820
+[plansys2_node-1] [INFO] [1798883426.542980033] [executor]: [trace]     7.189 START (move-hauler-flat h_tracked valley_plot wash_station):86007 planned 86.007 late -78.818
+[plansys2_node-1] [INFO] [1798883426.558203731] [executor]: [trace]     7.204 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):86007: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883426.745397315] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883426.945216098] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883427.146414481] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883427.346326064] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883427.545763847] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883427.562868046] [executor]: [trace]     8.209 END (move-hauler-flat h_tracked valley_plot wash_station):86007 planned 96.007 late -87.798
+[plansys2_node-1] [INFO] [1798883427.565526946] [executor]: [trace]     8.211 START (wash-crate h_tracked tr_tracked c4 wash_station):96008 planned 96.008 late -87.797
+[plansys2_node-1] [INFO] [1798883427.578253945] [executor]: [trace]     8.224 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):96008: by wash_crate_action_node
+[fake_action_node-9] [INFO] [1798883427.769163328] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
+[fake_action_node-9] [INFO] [1798883427.969101311] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
+[fake_action_node-9] [INFO] [1798883428.170192294] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
+[fake_action_node-9] [INFO] [1798883428.370303077] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
+[fake_action_node-9] [INFO] [1798883428.569776560] [wash_crate_action_node]: [wash-crate] COMPLETED
+[plansys2_node-1] [INFO] [1798883428.583969259] [executor]: [trace]     9.230 END (wash-crate h_tracked tr_tracked c4 wash_station):96008 planned 104.008 late -94.778
+[plansys2_node-1] [INFO] [1798883428.589353759] [executor]: [trace]     9.235 START (move-hauler-flat h_tracked wash_station valley_plot):104009 planned 104.009 late -94.774
+[plansys2_node-1] [INFO] [1798883428.598553458] [executor]: [trace]     9.244 PERFORM (move-hauler-flat h_tracked wash_station valley_plot):104009: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883428.792601742] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883428.992243425] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883429.192282808] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883429.392331491] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883429.592548913] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883429.601159715] [executor]: [trace]    10.247 END (move-hauler-flat h_tracked wash_station valley_plot):104009 planned 114.009 late -103.762
+[plansys2_node-1] [INFO] [1798883429.606238917] [executor]: [trace]    10.252 START (move-hauler-steep h_tracked valley_plot south_terrace):114010 planned 114.010 late -103.758
+[plansys2_node-1] [INFO] [1798883429.618161621] [executor]: [trace]    10.264 PERFORM (move-hauler-steep h_tracked valley_plot south_terrace):114010: by move_hauler_steep_action_node
+[fake_action_node-6] [INFO] [1798883429.810542681] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 25%
+[fake_action_node-6] [INFO] [1798883430.010296244] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 50%
+[fake_action_node-6] [INFO] [1798883430.211558108] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 75%
+[fake_action_node-6] [INFO] [1798883430.411063471] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked valley_plot south_terrace ) - Progress: 100%
+[fake_action_node-6] [INFO] [1798883430.611970934] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
+[plansys2_node-1] [INFO] [1798883430.624983538] [executor]: [trace]    11.271 END (move-hauler-steep h_tracked valley_plot south_terrace):114010 planned 134.010 late -122.739
+[plansys2_node-1] [INFO] [1798883430.638071642] [executor]: [trace]    11.284 START (harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4):134011 planned 134.011 late -122.727
+[plansys2_node-1] [INFO] [1798883430.658989049] [executor]: [trace]    11.305 PERFORM (harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4):134011: by harvest_vineyard_row_on_trailer_action_node
+[fake_action_node-4] [INFO] [1798883430.844843408] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 25%
+[fake_action_node-4] [INFO] [1798883431.044466271] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 50%
+[fake_action_node-4] [INFO] [1798883431.245954334] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 75%
+[fake_action_node-4] [INFO] [1798883431.444968397] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p1 h_tracked tr_tracked row_s2 south_terrace barbera c4 ) - Progress: 100%
+[fake_action_node-4] [INFO] [1798883431.644676960] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
+[plansys2_node-1] [INFO] [1798883431.663325966] [executor]: [trace]    12.309 END (harvest-vineyard-row-on-trailer p1 h_tracked tr_tracked row_s2 south_terrace barbera c4):134011 planned 149.011 late -136.702
+[plansys2_node-1] [INFO] [1798883431.666619967] [executor]: [trace]    12.312 START (move-hauler-steep h_tracked south_terrace fermentation_hall):149012 planned 149.012 late -136.700
+[plansys2_node-1] [INFO] [1798883431.678275070] [executor]: [trace]    12.324 PERFORM (move-hauler-steep h_tracked south_terrace fermentation_hall):149012: by move_hauler_steep_action_node
+[fake_action_node-6] [INFO] [1798883431.870036331] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 25%
+[fake_action_node-6] [INFO] [1798883432.070458194] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 50%
+[fake_action_node-6] [INFO] [1798883432.269712057] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 75%
+[fake_action_node-6] [INFO] [1798883432.468993420] [move_hauler_steep_action_node]: [move-hauler-steep] Executing (h_tracked south_terrace fermentation_hall ) - Progress: 100%
+[fake_action_node-6] [INFO] [1798883432.671310483] [move_hauler_steep_action_node]: [move-hauler-steep] COMPLETED
+[plansys2_node-1] [INFO] [1798883432.689937189] [executor]: [trace]    13.336 END (move-hauler-steep h_tracked south_terrace fermentation_hall):149012 planned 169.012 late -155.676
+[plansys2_node-1] [INFO] [1798883432.702666093] [executor]: [trace]    13.348 START (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera):169013 planned 169.013 late -155.665
+[plansys2_node-1] [INFO] [1798883432.718411398] [executor]: [trace]    13.364 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera):169013: by unload_crate_into_tank_action_node
+[fake_action_node-10] [INFO] [1798883432.907418558] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 25%
+[fake_action_node-10] [INFO] [1798883433.107308721] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 50%
+[fake_action_node-10] [INFO] [1798883433.307769284] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 75%
+[fake_action_node-10] [INFO] [1798883433.507539447] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall barbera ) - Progress: 100%
+[fake_action_node-10] [INFO] [1798883433.709356811] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
+[plansys2_node-1] [INFO] [1798883433.733767918] [executor]: [trace]    14.379 END (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall barbera):169013 planned 175.013 late -160.634
+[plansys2_node-1] [INFO] [1798883433.739587320] [executor]: [trace]    14.385 START (move-hauler-flat h_tracked fermentation_hall valley_plot):175014 planned 175.014 late -160.629
+[plansys2_node-1] [INFO] [1798883433.741705721] [executor]: [trace]    14.387 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):175014: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883433.941996484] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883434.142321847] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883434.343432411] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883434.542285073] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883434.744518137] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883434.764318043] [executor]: [trace]    15.410 END (move-hauler-flat h_tracked fermentation_hall valley_plot):175014 planned 185.014 late -169.604
+[plansys2_node-1] [INFO] [1798883434.771863946] [executor]: [trace]    15.418 START (move-hauler-flat h_tracked valley_plot wash_station):185015 planned 185.015 late -169.597
+[plansys2_node-1] [INFO] [1798883434.778953448] [executor]: [trace]    15.425 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):185015: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883434.974984210] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883435.174445473] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883435.375538336] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883435.575844899] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883435.774785362] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883435.780667864] [executor]: [trace]    16.426 END (move-hauler-flat h_tracked valley_plot wash_station):185015 planned 195.015 late -178.589
+[plansys2_node-1] [INFO] [1798883435.782630365] [executor]: [trace]    16.428 START (wash-crate h_tracked tr_tracked c4 wash_station):195016 planned 195.016 late -178.588
+[plansys2_node-1] [INFO] [1798883435.797872069] [executor]: [trace]    16.444 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):195016: by wash_crate_action_node
+[fake_action_node-9] [INFO] [1798883435.985020528] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
+[fake_action_node-9] [INFO] [1798883436.184696191] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
+[fake_action_node-9] [INFO] [1798883436.385175754] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
+[fake_action_node-9] [INFO] [1798883436.584806517] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
+[fake_action_node-9] [INFO] [1798883436.785116481] [wash_crate_action_node]: [wash-crate] COMPLETED
+[plansys2_node-1] [INFO] [1798883436.801272886] [executor]: [trace]    17.447 END (wash-crate h_tracked tr_tracked c4 wash_station):195016 planned 203.016 late -185.569
+[plansys2_node-1] [INFO] [1798883436.804542687] [executor]: [trace]    17.450 START (move-hauler-flat h_tracked wash_station valley_plot):203017 planned 203.017 late -185.567
+[plansys2_node-1] [INFO] [1798883436.818419791] [executor]: [trace]    17.464 PERFORM (move-hauler-flat h_tracked wash_station valley_plot):203017: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883437.007182151] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883437.208064314] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883437.408169177] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883437.607568799] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883437.807361678] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883437.820266677] [executor]: [trace]    18.466 END (move-hauler-flat h_tracked wash_station valley_plot):203017 planned 213.017 late -194.551
+[plansys2_node-1] [INFO] [1798883437.824103476] [executor]: [trace]    18.470 START (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4):213018 planned 213.018 late -194.548
+[plansys2_node-1] [INFO] [1798883437.838132375] [executor]: [trace]    18.484 PERFORM (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4):213018: by harvest_vineyard_row_on_trailer_action_node
+[fake_action_node-4] [INFO] [1798883438.026638254] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 25%
+[fake_action_node-4] [INFO] [1798883438.226668733] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 50%
+[fake_action_node-4] [INFO] [1798883438.426961611] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 75%
+[fake_action_node-4] [INFO] [1798883438.626945590] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v2 valley_plot moscato c4 ) - Progress: 100%
+[fake_action_node-4] [INFO] [1798883438.828748068] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
+[plansys2_node-1] [INFO] [1798883438.854720866] [executor]: [trace]    19.500 END (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v2 valley_plot moscato c4):213018 planned 228.018 late -208.518
+[plansys2_node-1] [INFO] [1798883438.858659865] [executor]: [trace]    19.504 START (move-hauler-flat h_tracked valley_plot fermentation_hall):228019 planned 228.019 late -208.515
+[plansys2_node-1] [INFO] [1798883438.878014963] [executor]: [trace]    19.524 PERFORM (move-hauler-flat h_tracked valley_plot fermentation_hall):228019: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883439.061335343] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883439.261048522] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883439.462400700] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883439.662593879] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883439.863276257] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883439.888155955] [executor]: [trace]    20.534 END (move-hauler-flat h_tracked valley_plot fermentation_hall):228019 planned 238.019 late -217.485
+[plansys2_node-1] [INFO] [1798883439.896039954] [executor]: [trace]    20.542 START (unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato):238020 planned 238.020 late -217.478
+[plansys2_node-1] [INFO] [1798883439.918502551] [executor]: [trace]    20.564 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato):238020: by unload_crate_into_tank_action_node
+[fake_action_node-10] [INFO] [1798883440.100482532] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 25%
+[fake_action_node-10] [INFO] [1798883440.300402310] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 50%
+[fake_action_node-10] [INFO] [1798883440.499856189] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 75%
+[fake_action_node-10] [INFO] [1798883440.700853567] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t3 fermentation_hall moscato ) - Progress: 100%
+[fake_action_node-10] [INFO] [1798883440.900159046] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
+[plansys2_node-1] [INFO] [1798883440.922620044] [executor]: [trace]    21.568 END (unload-crate-into-tank h_tracked tr_tracked c4 t3 fermentation_hall moscato):238020 planned 244.020 late -222.452
+[plansys2_node-1] [INFO] [1798883440.925092843] [executor]: [trace]    21.571 START (move-hauler-flat h_tracked fermentation_hall valley_plot):244021 planned 244.021 late -222.450
+[plansys2_node-1] [INFO] [1798883440.939475042] [executor]: [trace]    21.585 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):244021: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883441.128850222] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883441.328622700] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883441.528691179] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883441.728840957] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883441.930554736] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883441.945008234] [executor]: [trace]    22.591 END (move-hauler-flat h_tracked fermentation_hall valley_plot):244021 planned 254.021 late -231.430
+[plansys2_node-1] [INFO] [1798883441.951261233] [executor]: [trace]    22.597 START (move-hauler-flat h_tracked valley_plot wash_station):254022 planned 254.022 late -231.425
+[plansys2_node-1] [INFO] [1798883441.957960133] [executor]: [trace]    22.604 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):254022: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883442.154102512] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883442.354453990] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883442.555536969] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883442.754486347] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883442.954902826] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883442.959844125] [executor]: [trace]    23.606 END (move-hauler-flat h_tracked valley_plot wash_station):254022 planned 264.022 late -240.416
+[plansys2_node-1] [INFO] [1798883442.961759925] [executor]: [trace]    23.607 START (wash-crate h_tracked tr_tracked c4 wash_station):264023 planned 264.023 late -240.416
+[plansys2_node-1] [INFO] [1798883442.979262723] [executor]: [trace]    23.625 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):264023: by wash_crate_action_node
+[fake_action_node-9] [INFO] [1798883443.164782103] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
+[fake_action_node-9] [INFO] [1798883443.364070682] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
+[fake_action_node-9] [INFO] [1798883443.563894060] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
+[fake_action_node-9] [INFO] [1798883443.763808239] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
+[fake_action_node-9] [INFO] [1798883443.964215917] [wash_crate_action_node]: [wash-crate] COMPLETED
+[plansys2_node-1] [INFO] [1798883443.980925516] [executor]: [trace]    24.627 END (wash-crate h_tracked tr_tracked c4 wash_station):264023 planned 272.023 late -247.396
+[plansys2_node-1] [INFO] [1798883443.983731115] [executor]: [trace]    24.629 START (move-hauler-flat h_tracked wash_station valley_plot):272024 planned 272.024 late -247.395
+[plansys2_node-1] [INFO] [1798883443.998202514] [executor]: [trace]    24.644 PERFORM (move-hauler-flat h_tracked wash_station valley_plot):272024: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883444.186211194] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883444.386213472] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883444.587645950] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883444.785963329] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883444.986675308] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883445.000273906] [executor]: [trace]    25.646 END (move-hauler-flat h_tracked wash_station valley_plot):272024 planned 282.024 late -256.378
+[plansys2_node-1] [INFO] [1798883445.004585906] [executor]: [trace]    25.650 START (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4):282025 planned 282.025 late -256.375
+[plansys2_node-1] [INFO] [1798883445.019712004] [executor]: [trace]    25.665 PERFORM (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4):282025: by harvest_vineyard_row_on_trailer_action_node
+[fake_action_node-4] [INFO] [1798883445.208026584] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 25%
+[fake_action_node-4] [INFO] [1798883445.407370963] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 50%
+[fake_action_node-4] [INFO] [1798883445.608558750] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 75%
+[fake_action_node-4] [INFO] [1798883445.808115253] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] Executing (p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4 ) - Progress: 100%
+[fake_action_node-4] [INFO] [1798883446.007527955] [harvest_vineyard_row_on_trailer_action_node]: [harvest-vineyard-row-on-trailer] COMPLETED
+[plansys2_node-1] [INFO] [1798883446.023127555] [executor]: [trace]    26.669 END (harvest-vineyard-row-on-trailer p2 h_tracked tr_tracked row_v1 valley_plot dolcetto c4):282025 planned 297.025 late -270.356
+[plansys2_node-1] [INFO] [1798883446.025973755] [executor]: [trace]    26.672 START (move-hauler-flat h_tracked valley_plot fermentation_hall):297026 planned 297.026 late -270.354
+[plansys2_node-1] [INFO] [1798883446.037948356] [executor]: [trace]    26.684 PERFORM (move-hauler-flat h_tracked valley_plot fermentation_hall):297026: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883446.229435458] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883446.428424760] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883446.628625263] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883446.828630565] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot fermentation_hall ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883447.029417467] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883447.044317868] [executor]: [trace]    27.690 END (move-hauler-flat h_tracked valley_plot fermentation_hall):297026 planned 307.026 late -279.336
+[plansys2_node-1] [INFO] [1798883447.051452368] [executor]: [trace]    27.697 START (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto):307027 planned 307.027 late -279.330
+[plansys2_node-1] [INFO] [1798883447.058409468] [executor]: [trace]    27.704 PERFORM (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto):307027: by unload_crate_into_tank_action_node
+[fake_action_node-10] [INFO] [1798883447.255502270] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 25%
+[fake_action_node-10] [INFO] [1798883447.456004672] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 50%
+[fake_action_node-10] [INFO] [1798883447.656906075] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 75%
+[fake_action_node-10] [INFO] [1798883447.856911177] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] Executing (h_tracked tr_tracked c4 t2 fermentation_hall dolcetto ) - Progress: 100%
+[fake_action_node-10] [INFO] [1798883448.056167180] [unload_crate_into_tank_action_node]: [unload-crate-into-tank] COMPLETED
+[plansys2_node-1] [INFO] [1798883448.065090980] [executor]: [trace]    28.711 END (unload-crate-into-tank h_tracked tr_tracked c4 t2 fermentation_hall dolcetto):307027 planned 313.027 late -284.316
+[plansys2_node-1] [INFO] [1798883448.069636680] [executor]: [trace]    28.715 START (move-hauler-flat h_tracked fermentation_hall valley_plot):313028 planned 313.028 late -284.313
+[plansys2_node-1] [INFO] [1798883448.077963280] [executor]: [trace]    28.724 PERFORM (move-hauler-flat h_tracked fermentation_hall valley_plot):313028: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883448.273199382] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883448.472775985] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883448.672720787] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883448.873756589] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked fermentation_hall valley_plot ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883449.074181992] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883449.085568992] [executor]: [trace]    29.731 END (move-hauler-flat h_tracked fermentation_hall valley_plot):313028 planned 323.028 late -293.297
+[plansys2_node-1] [INFO] [1798883449.091950692] [executor]: [trace]    29.738 START (move-hauler-flat h_tracked valley_plot wash_station):323029 planned 323.029 late -293.291
+[plansys2_node-1] [INFO] [1798883449.098250692] [executor]: [trace]    29.744 PERFORM (move-hauler-flat h_tracked valley_plot wash_station):323029: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883449.294434794] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883449.493930297] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883449.694956399] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883449.894691401] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked valley_plot wash_station ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883450.094985504] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883450.102886104] [executor]: [trace]    30.749 END (move-hauler-flat h_tracked valley_plot wash_station):323029 planned 333.029 late -302.280
+[plansys2_node-1] [INFO] [1798883450.106685204] [executor]: [trace]    30.752 START (wash-crate h_tracked tr_tracked c4 wash_station):333030 planned 333.030 late -302.278
+[plansys2_node-1] [INFO] [1798883450.118373404] [executor]: [trace]    30.764 PERFORM (wash-crate h_tracked tr_tracked c4 wash_station):333030: by wash_crate_action_node
+[fake_action_node-9] [INFO] [1798883450.312412806] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 25%
+[fake_action_node-9] [INFO] [1798883450.511308509] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 50%
+[fake_action_node-9] [INFO] [1798883450.711341311] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 75%
+[fake_action_node-9] [INFO] [1798883450.911466814] [wash_crate_action_node]: [wash-crate] Executing (h_tracked tr_tracked c4 wash_station ) - Progress: 100%
+[fake_action_node-9] [INFO] [1798883451.113682216] [wash_crate_action_node]: [wash-crate] COMPLETED
+[plansys2_node-1] [INFO] [1798883451.135082016] [executor]: [trace]    31.781 END (wash-crate h_tracked tr_tracked c4 wash_station):333030 planned 341.030 late -309.249
+[plansys2_node-1] [INFO] [1798883451.144976516] [executor]: [trace]    31.791 START (move-hauler-flat h_tracked wash_station cellar_yard):341031 planned 341.031 late -309.240
+[plansys2_node-1] [INFO] [1798883451.148135616] [executor]: [trace]    31.794 PERFORM (move-hauler-flat h_tracked wash_station cellar_yard):341031: by move_hauler_flat_action_node
+[fake_action_node-5] [INFO] [1798883451.349767619] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 25%
+[fake_action_node-5] [INFO] [1798883451.548634021] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 50%
+[fake_action_node-5] [INFO] [1798883451.748669224] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 75%
+[fake_action_node-5] [INFO] [1798883451.948741926] [move_hauler_flat_action_node]: [move-hauler-flat] Executing (h_tracked wash_station cellar_yard ) - Progress: 100%
+[fake_action_node-5] [INFO] [1798883452.149087528] [move_hauler_flat_action_node]: [move-hauler-flat] COMPLETED
+[plansys2_node-1] [INFO] [1798883452.159926429] [executor]: [trace]    32.806 END (move-hauler-flat h_tracked wash_station cellar_yard):341031 planned 351.031 late -318.225
+[plansys2_node-1] [INFO] [1798883452.164633529] [executor]: [trace]    32.810 START (unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):351032 planned 351.032 late -318.222
+[plansys2_node-1] [INFO] [1798883452.178305729] [executor]: [trace]    32.824 PERFORM (unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):351032: by unload_crate_from_trailer_action_node
+[fake_action_node-8] [INFO] [1798883452.368251631] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 25%
+[fake_action_node-8] [INFO] [1798883452.568952033] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 50%
+[fake_action_node-8] [INFO] [1798883452.769146636] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 75%
+[fake_action_node-8] [INFO] [1798883452.967806438] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] Executing (h_tracked tr_tracked c4 cellar_yard n0 n1 ) - Progress: 100%
+[fake_action_node-8] [INFO] [1798883453.168474241] [unload_crate_from_trailer_action_node]: [unload-crate-from-trailer] COMPLETED
+[plansys2_node-1] [INFO] [1798883453.183482541] [executor]: [trace]    33.829 END (unload-crate-from-trailer h_tracked tr_tracked c4 cellar_yard n0 n1):351032 planned 356.032 late -322.203
+[plansys2_node-1] [INFO] [1798883453.198065341] [executor]: [trace]    33.844 PLAN_END: succeeded
